@@ -1,83 +1,156 @@
 """
-Script para criar as tabelas no banco e inserir dados de teste.
+Popula o banco com dados de teste.
 Execute: python seed.py
+Login de teste → CPF: 10000000003 | Senha: 123456
 """
-from datetime import date, timedelta
+from datetime import date
 from app.db.session import engine, SessionLocal, Base
-from app.models.models import Usuario, Aluno, Disciplina, Nota, Boleto
+from app.models.models import Aluno, Disciplina, Desempenho, SituacaoAcademica, Financeiro
 from app.services.auth_service import hash_senha
 
 
 def criar_tabelas():
-    print("Criando tabelas no banco...")
+    print("Criando tabelas...")
     Base.metadata.create_all(bind=engine)
-    print("Tabelas criadas!")
+    print("Tabelas OK!")
+
+
+def limpar_banco(db):
+    db.query(Desempenho).delete()
+    db.query(SituacaoAcademica).delete()
+    db.query(Financeiro).delete()
+    db.query(Aluno).delete()
+    db.query(Disciplina).delete()
+    db.commit()
 
 
 def popular_banco():
     db = SessionLocal()
     try:
-        # Verifica se já tem dados
-        if db.query(Usuario).first():
-            print("Banco ja possui dados. Pulando seed.")
-            return
-
-        print("Inserindo dados de teste...")
-
-        # Usuário/Aluno de teste
-        usuario = Usuario(
-            nome="Pedro Teste",
-            email="pedro@unifor.br",
-            senha_hash=hash_senha("123456"),
-            tipo="aluno",
-        )
-        db.add(usuario)
-        db.flush()
-
-        aluno = Aluno(
-            usuario_id=usuario.id,
-            matricula="2021001",
-            curso="Ciencia da Computacao",
-            periodo=8,
-        )
-        db.add(aluno)
-        db.flush()
+        limpar_banco(db)
 
         # Disciplinas
         disciplinas = [
-            Disciplina(nome="Inteligencia Artificial", codigo="CC801", carga_horaria=80, professor="Prof. Silva"),
-            Disciplina(nome="Engenharia de Software", codigo="CC802", carga_horaria=60, professor="Prof. Costa"),
-            Disciplina(nome="Banco de Dados II", codigo="CC803", carga_horaria=60, professor="Prof. Almeida"),
+            Disciplina(
+                codDisciplina="S983",
+                nome="Primeiros Socorros",
+                professor="Prof. Tatiana Martins",
+                horario="M6AB",
+                data_prova_av1=date(2026, 3, 10),
+                data_prova_av2=date(2026, 5, 22),
+                data_prova_av3=date(2026, 6, 25),
+                carga_horaria=36,
+                tipo_disciplina="Optativa",
+                tipo_avaliacao="Unica",
+            ),
+            Disciplina(
+                codDisciplina="S961",
+                nome="Histologia",
+                professor="Prof. Olivia Ferreira",
+                horario="N3CD",
+                data_prova_av1=date(2026, 3, 17),
+                data_prova_av2=date(2026, 5, 25),
+                data_prova_av3=date(2026, 6, 25),
+                carga_horaria=36,
+                tipo_disciplina="Optativa",
+                tipo_avaliacao="Tradicional",
+            ),
+            Disciplina(
+                codDisciplina="S981",
+                nome="Epidemiologia",
+                professor="Prof. Rafaela Martins",
+                horario="T5AB",
+                data_prova_av1=date(2026, 3, 21),
+                data_prova_av2=date(2026, 5, 16),
+                data_prova_av3=date(2026, 6, 20),
+                carga_horaria=72,
+                tipo_disciplina="Optativa",
+                tipo_avaliacao="Unica",
+            ),
         ]
         for d in disciplinas:
             db.add(d)
         db.flush()
 
-        # Notas
-        notas = [
-            Nota(aluno_id=aluno.id, disciplina_id=disciplinas[0].id, nota1=8.5, nota2=7.0, nota3=9.0, media=8.2, situacao="cursando"),
-            Nota(aluno_id=aluno.id, disciplina_id=disciplinas[1].id, nota1=6.0, nota2=7.5, nota3=None, media=None, situacao="cursando"),
-            Nota(aluno_id=aluno.id, disciplina_id=disciplinas[2].id, nota1=9.0, nota2=8.0, nota3=8.5, media=8.5, situacao="aprovado"),
-        ]
-        for n in notas:
-            db.add(n)
+        # Aluno de teste
+        aluno = Aluno(
+            nome="Lucas Silva Gomes",
+            CPF="10000000003",
+            senha=hash_senha("123456"),
+            curso="Medicina",
+            semestre_atual="2026.1",
+            status_aluno="Ativo",
+        )
+        db.add(aluno)
+        db.flush()
 
-        # Boletos
-        hoje = date.today()
-        boletos = [
-            Boleto(aluno_id=aluno.id, descricao="Mensalidade Maio/2025", valor=1250.00, vencimento=hoje + timedelta(days=10), status="pendente"),
-            Boleto(aluno_id=aluno.id, descricao="Mensalidade Abril/2025", valor=1250.00, vencimento=hoje - timedelta(days=5), status="vencido"),
-            Boleto(aluno_id=aluno.id, descricao="Mensalidade Marco/2025", valor=1250.00, vencimento=hoje - timedelta(days=35), status="pago"),
+        # Desempenho
+        desempenhos = [
+            Desempenho(
+                codigo_disciplina="S983",
+                matricula_aluno=aluno.id,
+                nota_av1=2.6,
+                nota_av2=3.1,
+                nota_av3=9.9,
+                frequencia=64.11,
+                num_faltas=13,
+                semestre_letivo=1,
+                situacao="REPROVADO",
+            ),
+            Desempenho(
+                codigo_disciplina="S961",
+                matricula_aluno=aluno.id,
+                nota_av1=3.3,
+                nota_av2=9.0,
+                nota_av3=9.6,
+                frequencia=97.27,
+                num_faltas=1,
+                semestre_letivo=1,
+                situacao="APROVADO",
+            ),
+            Desempenho(
+                codigo_disciplina="S981",
+                matricula_aluno=aluno.id,
+                nota_av1=9.9,
+                nota_av2=4.7,
+                nota_av3=8.0,
+                frequencia=66.38,
+                num_faltas=24,
+                semestre_letivo=1,
+                situacao="REPROVADO",
+            ),
         ]
-        for b in boletos:
-            db.add(b)
+        for d in desempenhos:
+            db.add(d)
+
+        # Situação acadêmica
+        db.add(SituacaoAcademica(
+            fk_matricula_aluno=aluno.id,
+            carga_horaria_obrigatoria_obtida=851,
+            carga_horaria_obrigatoria_exigida=3000,
+            carga_horaria_optativa_exigida=200,
+            carga_horaria_optativa_obtida=131,
+        ))
+
+        # Financeiro
+        db.add(Financeiro(
+            fk_matricula_aluno=aluno.id,
+            mes_referencia="04/2026",
+            valor_integral=1467.18,
+            valor_desconto=0.0,
+            status_pagamento="Pago",
+        ))
+        db.add(Financeiro(
+            fk_matricula_aluno=aluno.id,
+            mes_referencia="03/2026",
+            valor_integral=1467.18,
+            valor_desconto=0.0,
+            status_pagamento="Atrasado",
+        ))
 
         db.commit()
-        print("Dados de teste inseridos!")
-        print("")
-        print("Credenciais para testar:")
-        print("  Email: pedro@unifor.br")
-        print("  Senha: 123456")
+        print("✅ Banco populado com sucesso!")
+        print("   Login de teste → CPF: 10000000003 | Senha: 123456")
 
     except Exception as e:
         db.rollback()

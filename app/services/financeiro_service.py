@@ -1,44 +1,65 @@
 from sqlalchemy.orm import Session
 from fastapi import HTTPException, status
-from datetime import date
 
-from app.models.models import Aluno, Boleto
-from app.schemas.schemas import ResumoFinanceiroOutput
+from app.models.models import Aluno, Financeiro
+from app.schemas.schemas import FinanceiroOutput, ResumoFinanceiroOutput
+
+# TODO RF07: O documento técnico prevê PUT /financeiro/mensalidades/{id}/vencimento
+# para alterar data de vencimento. Porém a tabela Financeiro no banco atual NÃO possui
+# coluna data_vencimento. Este RF não pode ser implementado sem alteração do schema.
+# Pendência: alinhar com João Gabriel (responsável pelo BD) para adicionar a coluna.
 
 
-def get_aluno_by_usuario_id(db: Session, usuario_id: int) -> Aluno:
-    aluno = db.query(Aluno).filter(Aluno.usuario_id == usuario_id).first()
+def _get_aluno(db: Session, aluno_id: int) -> Aluno:
+    aluno = db.query(Aluno).filter(Aluno.id == aluno_id).first()
     if not aluno:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Aluno não encontrado")
     return aluno
 
 
-def get_boletos(db: Session, usuario_id: int) -> list:
-    aluno = get_aluno_by_usuario_id(db, usuario_id)
-    return db.query(Boleto).filter(Boleto.aluno_id == aluno.id).all()
+def _to_output(f: Financeiro) -> FinanceiroOutput:
+    return FinanceiroOutput(
+        id=f.id,
+        mes_referencia=f.mes_referencia,
+        valor_integral=f.valor_integral,
+        valor_desconto=f.valor_desconto,
+        valor_final=f.valor_integral - f.valor_desconto,
+        status_pagamento=f.status_pagamento,
+    )
 
 
-def get_boletos_pendentes(db: Session, usuario_id: int) -> list:
-    aluno = get_aluno_by_usuario_id(db, usuario_id)
-    return db.query(Boleto).filter(
-        Boleto.aluno_id == aluno.id,
-        Boleto.status == "pendente"
+def get_mensalidades(db: Session, aluno_id: int) -> list:
+    _get_aluno(db, aluno_id)
+    faturas = (
+        db.query(Financeiro)
+        .filter(Financeiro.fk_matricula_aluno == aluno_id)
+        .order_by(Financeiro.mes_referencia.desc())
+        .all()
+    )
+    return [_to_output(f) for f in faturas]
+
+
+def get_mensalidades_pendentes(db: Session, aluno_id: int) -> list:
+    _get_aluno(db, aluno_id)
+    faturas = db.query(Financeiro).filter(
+        Financeiro.fk_matricula_aluno == aluno_id,
+        Financeiro.status_pagamento.in_(["Aberto", "Atrasado"]),
     ).all()
+    return [_to_output(f) for f in faturas]
 
 
-def get_resumo_financeiro(db: Session, usuario_id: int) -> ResumoFinanceiroOutput:
-    aluno = get_aluno_by_usuario_id(db, usuario_id)
-    boletos = db.query(Boleto).filter(Boleto.aluno_id == aluno.id).all()
+def get_resumo_financeiro(db: Session, aluno_id: int) -> ResumoFinanceiroOutput:
+    _get_aluno(db, aluno_id)
+    faturas = db.query(Financeiro).filter(Financeiro.fk_matricula_aluno == aluno_id).all()
 
-    hoje = date.today()
-    total_pendente = sum(b.valor for b in boletos if b.status == "pendente")
-    total_vencido = sum(b.valor for b in boletos if b.status == "vencido" or
-                        (b.status == "pendente" and b.vencimento < hoje))
-    abertos = len([b for b in boletos if b.status in ("pendente", "vencido")])
+    total_pago = sum(f.valor_integral - f.valor_desconto for f in faturas if f.status_pagamento == "Pago")
+    total_aberto = sum(f.valor_integral - f.valor_desconto for f in faturas if f.status_pagamento == "Aberto")
+    total_atrasado = sum(f.valor_integral - f.valor_desconto for f in faturas if f.status_pagamento == "Atrasado")
 
     return ResumoFinanceiroOutput(
-        total_pendente=total_pendente,
-        total_vencido=total_vencido,
-        boletos_abertos=abertos,
-        boletos=boletos,
+        total_pago=total_pago,
+        total_aberto=total_aberto,
+        total_atrasado=total_atrasado,
+        qtd_mensalidades=len(faturas),
+        mensalidades=[_to_output(f) for f in faturas],
     )

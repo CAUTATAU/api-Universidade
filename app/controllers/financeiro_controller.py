@@ -4,31 +4,37 @@ from typing import List
 
 from app.db.session import get_db
 from app.core.security import get_current_user
-from app.schemas.schemas import BoletoOutput, ResumoFinanceiroOutput
+from app.schemas.schemas import FinanceiroOutput, ResumoFinanceiroOutput
 from app.services import financeiro_service
 
 router = APIRouter()
 
 
-@router.get("/boletos", response_model=List[BoletoOutput], summary="Todos os boletos do aluno")
-def boletos(db: Session = Depends(get_db), current_user: dict = Depends(get_current_user)):
-    """
-    Endpoint 7 — Retorna todos os boletos (pagos, pendentes e vencidos).
-    """
-    return financeiro_service.get_boletos(db, int(current_user["sub"]))
+@router.get(
+    "/mensalidades",
+    response_model=List[FinanceiroOutput],
+    summary="Todas as mensalidades do aluno",
+    description="Retorna todas as mensalidades (pagas, em aberto e atrasadas), ordenadas da mais recente.",
+)
+def mensalidades(db: Session = Depends(get_db), current_user: dict = Depends(get_current_user)):
+    return financeiro_service.get_mensalidades(db, int(current_user["sub"]))
 
 
-@router.get("/boletos/pendentes", response_model=List[BoletoOutput], summary="Boletos pendentes")
-def boletos_pendentes(db: Session = Depends(get_db), current_user: dict = Depends(get_current_user)):
-    """
-    Endpoint 8 — Retorna apenas os boletos com status pendente.
-    """
-    return financeiro_service.get_boletos_pendentes(db, int(current_user["sub"]))
+@router.get(
+    "/mensalidades/pendentes",
+    response_model=List[FinanceiroOutput],
+    summary="Mensalidades pendentes",
+    description="Retorna apenas as mensalidades com status 'Aberto' ou 'Atrasado'.",
+)
+def mensalidades_pendentes(db: Session = Depends(get_db), current_user: dict = Depends(get_current_user)):
+    return financeiro_service.get_mensalidades_pendentes(db, int(current_user["sub"]))
 
 
-@router.get("/resumo", response_model=ResumoFinanceiroOutput, summary="Resumo financeiro do aluno")
+@router.get(
+    "/resumo",
+    response_model=ResumoFinanceiroOutput,
+    summary="Resumo financeiro do aluno",
+    description="Retorna totais por status (pago, aberto, atrasado) e lista completa de mensalidades.",
+)
 def resumo(db: Session = Depends(get_db), current_user: dict = Depends(get_current_user)):
-    """
-    Endpoint 9 — Retorna o resumo financeiro com totais pendentes e vencidos.
-    """
     return financeiro_service.get_resumo_financeiro(db, int(current_user["sub"]))

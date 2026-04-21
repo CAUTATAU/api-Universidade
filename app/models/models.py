@@ -1,73 +1,81 @@
-from sqlalchemy import Column, Integer, String, Float, Date, ForeignKey, Enum, DateTime
+from sqlalchemy import Column, Integer, String, Float, ForeignKey, Enum, Date
 from sqlalchemy.orm import relationship
-from sqlalchemy.sql import func
 
 from app.db.session import Base
 
 
-class Usuario(Base):
-    __tablename__ = "usuarios"
-
-    id = Column(Integer, primary_key=True, index=True)
-    nome = Column(String(100), nullable=False)
-    email = Column(String(150), unique=True, index=True, nullable=False)
-    senha_hash = Column(String(255), nullable=False)
-    tipo = Column(Enum("aluno", "admin"), default="aluno", nullable=False)
-    criado_em = Column(DateTime, server_default=func.now())
-
-    aluno = relationship("Aluno", back_populates="usuario", uselist=False)
-
-
 class Aluno(Base):
-    __tablename__ = "alunos"
+    __tablename__ = "Aluno"
 
-    id = Column(Integer, primary_key=True, index=True)
-    usuario_id = Column(Integer, ForeignKey("usuarios.id"), unique=True, nullable=False)
-    matricula = Column(String(20), unique=True, nullable=False)
-    curso = Column(String(100), nullable=False)
-    periodo = Column(Integer, nullable=False)
+    id = Column(Integer, primary_key=True, index=True, autoincrement=True)
+    nome = Column(String(255), nullable=False)
+    CPF = Column(String(14), unique=True, nullable=False)
+    senha = Column(String(255), nullable=False)
+    curso = Column(String(255), nullable=False)
+    semestre_atual = Column(String(255), nullable=False)
+    status_aluno = Column(String(20))
 
-    usuario = relationship("Usuario", back_populates="aluno")
-    notas = relationship("Nota", back_populates="aluno")
-    boletos = relationship("Boleto", back_populates="aluno")
+    desempenhos = relationship("Desempenho", back_populates="aluno")
+    situacao_academica = relationship("SituacaoAcademica", back_populates="aluno", uselist=False)
+    financeiros = relationship("Financeiro", back_populates="aluno")
 
 
 class Disciplina(Base):
-    __tablename__ = "disciplinas"
+    __tablename__ = "Disciplina"
 
-    id = Column(Integer, primary_key=True, index=True)
+    codDisciplina = Column(String(20), primary_key=True)
     nome = Column(String(100), nullable=False)
-    codigo = Column(String(20), unique=True, nullable=False)
-    carga_horaria = Column(Integer, nullable=False)
     professor = Column(String(100))
+    horario = Column(String(50))
+    data_prova_av1 = Column(Date)
+    data_prova_av2 = Column(Date)
+    data_prova_av3 = Column(Date)
+    carga_horaria = Column(Integer, nullable=False)
+    tipo_disciplina = Column(String(20))
+    tipo_avaliacao = Column(String(20))
 
-    notas = relationship("Nota", back_populates="disciplina")
-
-
-class Nota(Base):
-    __tablename__ = "notas"
-
-    id = Column(Integer, primary_key=True, index=True)
-    aluno_id = Column(Integer, ForeignKey("alunos.id"), nullable=False)
-    disciplina_id = Column(Integer, ForeignKey("disciplinas.id"), nullable=False)
-    nota1 = Column(Float)
-    nota2 = Column(Float)
-    nota3 = Column(Float)
-    media = Column(Float)
-    situacao = Column(Enum("aprovado", "reprovado", "cursando"), default="cursando")
-
-    aluno = relationship("Aluno", back_populates="notas")
-    disciplina = relationship("Disciplina", back_populates="notas")
+    desempenhos = relationship("Desempenho", back_populates="disciplina")
 
 
-class Boleto(Base):
-    __tablename__ = "boletos"
+class Desempenho(Base):
+    __tablename__ = "Desempenho"
 
-    id = Column(Integer, primary_key=True, index=True)
-    aluno_id = Column(Integer, ForeignKey("alunos.id"), nullable=False)
-    descricao = Column(String(200), nullable=False)
-    valor = Column(Float, nullable=False)
-    vencimento = Column(Date, nullable=False)
-    status = Column(Enum("pendente", "pago", "vencido"), default="pendente")
+    id = Column(Integer, primary_key=True, autoincrement=True)
+    codigo_disciplina = Column(String(20), ForeignKey("Disciplina.codDisciplina"), nullable=False)
+    matricula_aluno = Column(Integer, ForeignKey("Aluno.id"), nullable=False)
+    nota_av1 = Column(Float)
+    nota_av2 = Column(Float)
+    nota_av3 = Column(Float)
+    frequencia = Column(Float)
+    num_faltas = Column(Integer)
+    semestre_letivo = Column(Integer, nullable=False)
+    situacao = Column(String(20))
 
-    aluno = relationship("Aluno", back_populates="boletos")
+    aluno = relationship("Aluno", back_populates="desempenhos")
+    disciplina = relationship("Disciplina", back_populates="desempenhos")
+
+
+class SituacaoAcademica(Base):
+    __tablename__ = "Situacao_Academica"
+
+    id = Column(Integer, primary_key=True, autoincrement=True)
+    fk_matricula_aluno = Column(Integer, ForeignKey("Aluno.id"), nullable=False)
+    carga_horaria_obrigatoria_obtida = Column(Integer, nullable=False)
+    carga_horaria_obrigatoria_exigida = Column(Integer, nullable=False)
+    carga_horaria_optativa_exigida = Column(Integer, nullable=False)
+    carga_horaria_optativa_obtida = Column(Integer, nullable=False)
+
+    aluno = relationship("Aluno", back_populates="situacao_academica")
+
+
+class Financeiro(Base):
+    __tablename__ = "Financeiro"
+
+    id = Column(Integer, primary_key=True, autoincrement=True)
+    fk_matricula_aluno = Column(Integer, ForeignKey("Aluno.id"), nullable=False)
+    mes_referencia = Column(String(10))
+    valor_integral = Column(Float, nullable=False)
+    valor_desconto = Column(Float, nullable=False)
+    status_pagamento = Column(String(20))
+
+    aluno = relationship("Aluno", back_populates="financeiros")

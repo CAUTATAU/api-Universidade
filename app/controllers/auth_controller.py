@@ -8,17 +8,21 @@ from app.services import auth_service
 router = APIRouter()
 
 
-@router.post("/register", summary="Cadastrar novo aluno", status_code=201)
+@router.post(
+    "/register",
+    summary="Cadastrar novo aluno",
+    description="Registra um novo aluno no sistema. O CPF deve ser único.",
+    status_code=201,
+)
 def register(dados: RegisterInput, db: Session = Depends(get_db)):
-    """
-    Endpoint 1 — Registra um novo usuário/aluno no sistema.
-    """
-    return auth_service.registrar_usuario(db, dados)
+    return auth_service.registrar_aluno(db, dados)
 
 
-@router.post("/login", response_model=TokenOutput, summary="Login e geração de token JWT")
+@router.post(
+    "/login",
+    response_model=TokenOutput,
+    summary="Login e geração de token JWT",
+    description="Autentica o aluno com CPF e senha. Retorna um Bearer Token para uso nos demais endpoints.",
+)
 def login(dados: LoginInput, db: Session = Depends(get_db)):
-    """
-    Endpoint 2 — Autentica o usuário e retorna um JWT Bearer Token.
-    """
-    return auth_service.login_usuario(db, dados)
+    return auth_service.login_aluno(db, dados)

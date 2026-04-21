@@ -4,9 +4,9 @@ from fastapi.middleware.cors import CORSMiddleware
 from app.controllers import auth_controller, aluno_controller, financeiro_controller
 
 app = FastAPI(
-    title="Assistente Virtual Universitário - API",
-    description="API para o sistema de assistente virtual com WhatsApp e IA",
-    version="1.0.0",
+    title="Agente Universitário — API",
+    description="API REST do assistente virtual universitário integrado ao WhatsApp via Strands Agents.",
+    version="2.0.0",
 )
 
 app.add_middleware(
@@ -24,4 +24,4 @@ app.include_router(financeiro_controller.router, prefix="/financeiro", tags=["Fi
 
 @app.get("/", tags=["Health"])
 def root():
-    return {"status": "ok", "message": "API do Assistente Virtual Universitário rodando!"}
+    return {"status": "ok", "message": "Agente Universitário — API v2.0.0 rodando!"}
