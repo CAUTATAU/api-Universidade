@@ -1,0 +1,52 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+# Virtual envs
+.venv/
+venv/
+env/
+ENV/
+
+# DB local / dev
+*.db
+*.sqlite
+*.sqlite3
+tcc_dev.db
+
+# Configs locais
+.env
+.env.local
+.env.*.local
+
+# IDE / local tools
+.idea/
+.vscode/
+.claude/
+
+# Git
+.git/
+.gitignore
+.gitattributes
+
+# Docs e arquivos que nao precisam entrar na imagem
+README.md
+ESCOPO.md
+TESTES_THUNDER_CLIENT.md
+Login.jsx
+
+# Tests
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Docker metadata
+Dockerfile
+.dockerignore
+
+# Sistema
+.DS_Store
+Thumbs.db
