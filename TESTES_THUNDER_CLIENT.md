@@ -47,26 +47,18 @@ Cria um novo usuário no sistema.
 ```json
 {
   "nome": "Maria Souza",
-  "email": "maria@unifor.br",
+  "cpf": "10000000003",
   "senha": "senha123",
-  "matricula": "2021002",
   "curso": "Sistemas de Informacao",
-  "periodo": 5
+  "semestre_atual": "2026.1"
 }
 ```
 
 **Resposta esperada (201):**
 ```json
 {
-  "message": "Usuário registrado com sucesso",
-  "id": 2
-}
-```
-
-**Teste de erro — e-mail duplicado (repetir a mesma requisição):**
-```json
-{
-  "detail": "E-mail já cadastrado"
+  "message": "Aluno registrado com sucesso",
+  "matricula": 2
 }
 ```
 
@@ -83,7 +75,7 @@ Cria um novo usuário no sistema.
 - **Body (JSON):**
 ```json
 {
-  "email": "pedro@unifor.br",
+  "matricula": 1,
   "senha": "123456"
 }
 ```
@@ -92,7 +84,12 @@ Cria um novo usuário no sistema.
 ```json
 {
   "access_token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...",
-  "token_type": "bearer"
+  "token_type": "bearer",
+  "aluno": {
+    "matricula": 1,
+    "nome": "Lucas Silva Gomes",
+    "curso": "Medicina"
+  }
 }
 ```
 
@@ -101,14 +98,14 @@ Cria um novo usuário no sistema.
 **Teste de erro — senha errada:**
 ```json
 {
-  "email": "pedro@unifor.br",
+  "matricula": 1,
   "senha": "errada"
 }
 ```
 Resposta esperada (401):
 ```json
 {
-  "detail": "E-mail ou senha incorretos"
+  "detail": "Matrícula ou senha incorretos"
 }
 ```
 
@@ -126,7 +123,7 @@ Em cada requisição abaixo:
 
 ## 4. Perfil do aluno
 
-Retorna os dados cadastrais do aluno autenticado.
+Retorna os dados cadastrais do aluno autenticado. A matrícula vem do token Bearer, não de parâmetro.
 
 - **Método:** `GET`
 - **URL:** `http://localhost:8000/aluno/perfil`
@@ -135,16 +132,12 @@ Retorna os dados cadastrais do aluno autenticado.
 **Resposta esperada (200):**
 ```json
 {
-  "id": 1,
-  "matricula": "2021001",
-  "curso": "Ciencia da Computacao",
-  "periodo": 8,
-  "usuario": {
-    "id": 1,
-    "nome": "Pedro Teste",
-    "email": "pedro@unifor.br",
-    "tipo": "aluno"
-  }
+  "matricula": 1,
+  "nome": "Lucas Silva Gomes",
+  "CPF": "10000000001",
+  "curso": "Medicina",
+  "semestre_atual": "2026.1",
+  "status_aluno": "Ativo"
 }
 ```
 

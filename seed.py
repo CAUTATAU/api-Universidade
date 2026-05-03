@@ -1,9 +1,10 @@
 """
 Popula o banco com dados de teste.
 Execute: python seed.py
-Login de teste → CPF: 10000000003 | Senha: 123456
+Login de teste → Matrícula: 1 | Senha: 123456
 """
 from datetime import date
+from sqlalchemy import text
 from app.db.session import engine, SessionLocal, Base
 from app.models.models import Aluno, Disciplina, Desempenho, SituacaoAcademica, Financeiro
 from app.services.auth_service import hash_senha
@@ -22,6 +23,8 @@ def limpar_banco(db):
     db.query(Aluno).delete()
     db.query(Disciplina).delete()
     db.commit()
+    # Reseta autoincrement para que Aluno.id comece em 1 novamente
+    db.execute(text("ALTER TABLE Aluno AUTO_INCREMENT = 1"))
 
 
 def popular_banco():
@@ -72,10 +75,10 @@ def popular_banco():
             db.add(d)
         db.flush()
 
-        # Aluno de teste
+        # Aluno de teste (matrícula = id autoincrement, será 1 após limpar_banco)
         aluno = Aluno(
             nome="Lucas Silva Gomes",
-            CPF="10000000003",
+            CPF="10000000001",
             senha=hash_senha("123456"),
             curso="Medicina",
             semestre_atual="2026.1",
@@ -150,7 +153,7 @@ def popular_banco():
 
         db.commit()
         print("✅ Banco populado com sucesso!")
-        print("   Login de teste → CPF: 10000000003 | Senha: 123456")
+        print(f"   Login de teste → Matrícula: {aluno.id} | Senha: 123456")
 
     except Exception as e:
         db.rollback()

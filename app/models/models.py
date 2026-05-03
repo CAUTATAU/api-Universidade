@@ -9,7 +9,7 @@ class Aluno(Base):
 
     id = Column(Integer, primary_key=True, index=True, autoincrement=True)
     nome = Column(String(255), nullable=False)
-    CPF = Column(String(14), unique=True, nullable=False)
+    CPF = Column(String(14), nullable=False)
     senha = Column(String(255), nullable=False)
     curso = Column(String(255), nullable=False)
     semestre_atual = Column(String(255), nullable=False)
