@@ -28,7 +28,7 @@ DROP TABLE IF EXISTS Aluno;
 CREATE TABLE Aluno (
     id              INT PRIMARY KEY NOT NULL AUTO_INCREMENT,
     nome            VARCHAR(255) NOT NULL,
-    CPF             VARCHAR(14) NOT NULL UNIQUE,
+    CPF             VARCHAR(14) NOT NULL,
     senha           VARCHAR(255) NOT NULL,
     curso           VARCHAR(255) NOT NULL,
     semestre_atual  VARCHAR(255) NOT NULL,

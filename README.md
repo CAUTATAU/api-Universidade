@@ -91,6 +91,15 @@ cp .env.example .env
 python seed.py
 ```
 
+Para uma carga completa no RDS ou em um banco vazio, use:
+
+```bash
+mysql -h SEU_ENDPOINT_RDS -P 3306 -u SEU_USUARIO -p < database/init.sql
+mysql -h SEU_ENDPOINT_RDS -P 3306 -u SEU_USUARIO -p tcc_universidade < insert_rds.sql
+```
+
+O arquivo `insert_rds.sql` limpa as tabelas, reseta `Aluno.id` para começar em 1 e popula 500 alunos com senha de teste `123456`.
+
 ### 7. Suba o servidor
 
 ```bash
@@ -106,8 +115,8 @@ Acesse: **http://localhost:8000/docs** → Swagger UI completo ✅
 ### Auth (sem token)
 | Método | Rota | Descrição |
 |--------|------|-----------|
-| POST | `/auth/register` | Cadastrar novo aluno |
-| POST | `/auth/login` | Login → retorna JWT |
+| POST | `/auth/register` | Cadastrar novo aluno; CPF é cadastral, matrícula é gerada automaticamente |
+| POST | `/auth/login` | Login com matrícula e senha → retorna JWT e dados básicos do aluno |
 
 ### Acadêmico (🔒 requer Bearer Token)
 | Método | Rota | Descrição |
@@ -129,14 +138,25 @@ Acesse: **http://localhost:8000/docs** → Swagger UI completo ✅
 ## 🧪 Testando no Swagger
 
 1. Acesse http://localhost:8000/docs
-2. Chame `POST /auth/login` com:
+2. Para cadastrar um novo aluno, chame `POST /auth/register` com:
    ```json
-   { "email": "pedro@unifor.br", "senha": "123456" }
+   {
+     "nome": "Maria Souza",
+     "cpf": "10000000003",
+     "senha": "senha123",
+     "curso": "Sistemas de Informacao",
+     "semestre_atual": "2026.1"
+   }
    ```
-3. Copie o `access_token` retornado
-4. Clique em **Authorize 🔒** (canto superior direito)
-5. Cole o token e clique em **Authorize**
-6. Agora todos os endpoints protegidos funcionam!
+   A resposta retorna a `matricula` gerada automaticamente.
+3. Chame `POST /auth/login` com:
+   ```json
+   { "matricula": 1, "senha": "123456" }
+   ```
+4. Copie o `access_token` retornado
+5. Clique em **Authorize 🔒** (canto superior direito)
+6. Cole o token e clique em **Authorize**
+7. Agora todos os endpoints protegidos funcionam sem enviar matrícula em parâmetro ou body.
 
 ---
 

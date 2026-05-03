@@ -3,7 +3,7 @@ from passlib.context import CryptContext
 from fastapi import HTTPException, status
 
 from app.models.models import Aluno
-from app.schemas.schemas import RegisterInput, LoginInput, TokenOutput
+from app.schemas.schemas import RegisterInput, LoginInput, TokenOutput, AlunoBasicInfo
 from app.core.security import create_access_token
 
 pwd_context = CryptContext(schemes=["bcrypt"], deprecated="auto")
@@ -22,12 +22,6 @@ def verificar_senha(senha: str, hash: str) -> bool:
 
 
 def registrar_aluno(db: Session, dados: RegisterInput) -> dict:
-    if db.query(Aluno).filter(Aluno.CPF == dados.cpf).first():
-        raise HTTPException(
-            status_code=status.HTTP_400_BAD_REQUEST,
-            detail="CPF já cadastrado",
-        )
-
     aluno = Aluno(
         nome=dados.nome,
         CPF=dados.cpf,
@@ -40,16 +34,16 @@ def registrar_aluno(db: Session, dados: RegisterInput) -> dict:
     db.commit()
     db.refresh(aluno)
 
-    return {"message": "Aluno registrado com sucesso", "id": aluno.id}
+    return {"message": "Aluno registrado com sucesso", "matricula": aluno.id}
 
 
 def login_aluno(db: Session, dados: LoginInput) -> TokenOutput:
-    aluno = db.query(Aluno).filter(Aluno.CPF == dados.cpf).first()
+    aluno = db.query(Aluno).filter(Aluno.id == dados.matricula).first()
 
     if not aluno or not verificar_senha(dados.senha, aluno.senha):
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,
-            detail="CPF ou senha incorretos",
+            detail="Matrícula ou senha incorretos",
         )
 
     token = create_access_token(data={
@@ -57,4 +51,7 @@ def login_aluno(db: Session, dados: LoginInput) -> TokenOutput:
         "nome": aluno.nome,
         "curso": aluno.curso,
     })
-    return TokenOutput(access_token=token)
+    return TokenOutput(
+        access_token=token,
+        aluno=AlunoBasicInfo(matricula=aluno.id, nome=aluno.nome, curso=aluno.curso),
+    )

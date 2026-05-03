@@ -6,34 +6,41 @@ from datetime import date
 # ─── AUTH ────────────────────────────────────────────────────────────────────
 
 class LoginInput(BaseModel):
-    cpf: str = Field(..., examples=["10000000003"], description="CPF do aluno (apenas números)")
+    matricula: int = Field(..., examples=[1], description="Matrícula do aluno")
     senha: str = Field(..., examples=["123456"])
 
 
 class RegisterInput(BaseModel):
     nome: str = Field(..., examples=["Lucas Silva Gomes"])
-    cpf: str = Field(..., examples=["10000000003"])
+    cpf: str = Field(..., examples=["10000000003"], description="CPF do aluno (apenas números)")
     senha: str = Field(..., examples=["123456"], min_length=6)
     curso: str = Field(..., examples=["Medicina"])
     semestre_atual: str = Field(..., examples=["2026.1"])
 
 
+class AlunoBasicInfo(BaseModel):
+    matricula: int
+    nome: str
+    curso: str
+
+
 class TokenOutput(BaseModel):
     access_token: str
     token_type: str = "bearer"
+    aluno: AlunoBasicInfo
 
 
 # ─── ALUNO ───────────────────────────────────────────────────────────────────
 
 class AlunoOutput(BaseModel):
-    id: int
+    matricula: int = Field(validation_alias="id")
     nome: str
     CPF: str
     curso: str
     semestre_atual: str
-    status_aluno: Optional[str]
+    status_aluno: Optional[str] = None
 
-    model_config = {"from_attributes": True}
+    model_config = {"from_attributes": True, "populate_by_name": True}
 
 
 # ─── DISCIPLINA ──────────────────────────────────────────────────────────────

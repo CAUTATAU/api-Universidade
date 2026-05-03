@@ -11,7 +11,7 @@ router = APIRouter()
 @router.post(
     "/register",
     summary="Cadastrar novo aluno",
-    description="Registra um novo aluno no sistema. O CPF deve ser único.",
+    description="Registra um novo aluno. A matrícula é gerada automaticamente.",
     status_code=201,
 )
 def register(dados: RegisterInput, db: Session = Depends(get_db)):
@@ -22,7 +22,7 @@ def register(dados: RegisterInput, db: Session = Depends(get_db)):
     "/login",
     response_model=TokenOutput,
     summary="Login e geração de token JWT",
-    description="Autentica o aluno com CPF e senha. Retorna um Bearer Token para uso nos demais endpoints.",
+    description="Autentica o aluno com matrícula e senha. Retorna Bearer Token e dados do aluno.",
 )
 def login(dados: LoginInput, db: Session = Depends(get_db)):
     return auth_service.login_aluno(db, dados)
