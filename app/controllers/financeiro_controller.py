@@ -24,7 +24,7 @@ def mensalidades(db: Session = Depends(get_db), current_user: dict = Depends(get
     "/mensalidades/pendentes",
     response_model=List[FinanceiroOutput],
     summary="Mensalidades pendentes",
-    description="Retorna apenas as mensalidades com status 'Aberto' ou 'Atrasado'.",
+    description="Retorna apenas as mensalidades com status 'Em aberto' ou 'Atrasado'.",
 )
 def mensalidades_pendentes(db: Session = Depends(get_db), current_user: dict = Depends(get_current_user)):
     return financeiro_service.get_mensalidades_pendentes(db, int(current_user["sub"]))

@@ -43,7 +43,7 @@ def get_mensalidades_pendentes(db: Session, aluno_id: int) -> list:
     _get_aluno(db, aluno_id)
     faturas = db.query(Financeiro).filter(
         Financeiro.fk_matricula_aluno == aluno_id,
-        Financeiro.status_pagamento.in_(["Aberto", "Atrasado"]),
+        Financeiro.status_pagamento.in_(["Aberto", "Em aberto", "Atrasado"]),
     ).all()
     return [_to_output(f) for f in faturas]
 
@@ -53,7 +53,11 @@ def get_resumo_financeiro(db: Session, aluno_id: int) -> ResumoFinanceiroOutput:
     faturas = db.query(Financeiro).filter(Financeiro.fk_matricula_aluno == aluno_id).all()
 
     total_pago = sum(f.valor_integral - f.valor_desconto for f in faturas if f.status_pagamento == "Pago")
-    total_aberto = sum(f.valor_integral - f.valor_desconto for f in faturas if f.status_pagamento == "Aberto")
+    total_aberto = sum(
+        f.valor_integral - f.valor_desconto
+        for f in faturas
+        if f.status_pagamento in ("Aberto", "Em aberto")
+    )
     total_atrasado = sum(f.valor_integral - f.valor_desconto for f in faturas if f.status_pagamento == "Atrasado")
 
     return ResumoFinanceiroOutput(

@@ -754,7 +754,7 @@ VALUES
 -- ALUNOS
 
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Tatiana Ribeiro Almeida', '10000000001', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Ciência da Computação', '2026.1', 'Trancado');
+VALUES ('Tatiana Ribeiro Almeida', '10000000001', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Ciência da Computação', '2024.1', 'Trancado');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -763,7 +763,7 @@ VALUES
 INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor_desconto, status_pagamento)
             VALUES (1, '04/2026', 1168.39, 0.0, 'Pago');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Tatiana Carvalho Almeida', '10000000002', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Engenharia de Software', '2026.1', 'Formado');
+VALUES ('Tatiana Carvalho Almeida', '10000000002', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Engenharia de Software', '2024.2', 'Formado');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -775,7 +775,7 @@ INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor
                         VALUES ('T360', 2, 4.5, 3.5, 5.2, 90.18, 4, 5, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('T182', 2, 8.7, 7.6, 9.3, 65.18, 25, 8, 'REPROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Lucas Silva Gomes', '10000000003', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Medicina', '2026.1', 'Ativo');
+VALUES ('Lucas Silva Gomes', '10000000003', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Medicina', '2025.1', 'Ativo');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -788,7 +788,7 @@ INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor
                         VALUES ('S981', 3, 9.9, 4.7, 8.0, 66.38, 24, 3, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S631', 3, 8.7, 6.6, 6.7, 73.15, 10, 1, 'REPROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Rafaela Ribeiro Lima', '10000000004', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Ciência da Computação', '2026.1', 'Ativo');
+VALUES ('Rafaela Ribeiro Lima', '10000000004', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Ciência da Computação', '2025.2', 'Ativo');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -812,7 +812,7 @@ INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor
                         VALUES ('T445', 5, 7.0, 6.5, 2.9, 91.69, 3, 2, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('T687', 5, 4.9, 2.5, 5.3, 95.28, 2, 2, 'REPROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Yasmin Silva Gomes', '10000000006', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Farmácia', '2026.1', 'Ativo');
+VALUES ('Yasmin Silva Gomes', '10000000006', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Farmácia', '2024.1', 'Ativo');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -824,20 +824,20 @@ INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor
                         VALUES ('S587', 6, 8.2, 4.0, 5.6, 97.58, 1, 1, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S340', 6, 7.5, 7.2, 2.8, 74.35, 18, 1, 'REPROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Fernanda Oliveira Rodrigues', '10000000007', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Análise e Desenvolvimento de Sistemas', '2026.1', 'Ativo');
+VALUES ('Fernanda Oliveira Rodrigues', '10000000007', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Análise e Desenvolvimento de Sistemas', '2024.2', 'Ativo');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
 VALUES
 (7, 250, 3000, 200, 27);
 INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor_desconto, status_pagamento)
-            VALUES (7, '04/2026', 1422.48, 0.0, 'Aberto');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
+            VALUES (7, '04/2026', 1422.48, 0.0, 'Em aberto');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('T322', 7, 2.8, 9.4, 5.2, 69.27, 22, 1, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('T290', 7, 3.9, 3.5, 2.8, 97.19, 2, 1, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('T849', 7, 5.9, 5.2, 10.0, 84.58, 11, 1, 'APROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('T385', 7, 7.8, 6.4, 6.9, 63.16, 13, 1, 'REPROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Vinicius Gomes Oliveira', '10000000008', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Nutrição', '2026.1', 'Ativo');
+VALUES ('Vinicius Gomes Oliveira', '10000000008', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Nutrição', '2025.1', 'Ativo');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -850,7 +850,7 @@ INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor
                         VALUES ('S955', 8, 7.4, 9.7, 7.8, 96.97, 2, 2, 'APROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S766', 8, 9.3, 4.3, 4.3, 75.28, 9, 2, 'REPROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Wagner Rodrigues Oliveira', '10000000009', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Engenharia de Software', '2026.1', 'Ativo');
+VALUES ('Wagner Rodrigues Oliveira', '10000000009', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Engenharia de Software', '2025.2', 'Ativo');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -876,7 +876,7 @@ INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor
                         VALUES ('S486', 10, 4.6, 9.2, 6.2, 65.63, 25, 3, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S350', 10, 5.3, 9.2, 8.1, 81.37, 13, 4, 'APROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Helena Ferreira Rodrigues', '10000000011', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Fisioterapia', '2026.1', 'Formado');
+VALUES ('Helena Ferreira Rodrigues', '10000000011', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Fisioterapia', '2024.1', 'Formado');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -888,7 +888,7 @@ INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor
                         VALUES ('S631', 11, 7.8, 6.1, 10.0, 63.81, 13, 7, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S660', 11, 5.5, 8.6, 8.5, 97.07, 2, 8, 'APROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Daniela Pereira Gomes', '10000000012', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Medicina', '2026.1', 'Ativo');
+VALUES ('Daniela Pereira Gomes', '10000000012', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Medicina', '2024.2', 'Ativo');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -900,7 +900,7 @@ INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor
                         VALUES ('S203', 12, 7.6, 4.4, 8.9, 69.33, 22, 8, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S755', 12, 2.6, 6.4, 4.6, 76.23, 17, 7, 'REPROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Igor Almeida Pereira', '10000000013', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Psicologia', '2026.1', 'Ativo');
+VALUES ('Igor Almeida Pereira', '10000000013', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Psicologia', '2025.1', 'Ativo');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -913,7 +913,7 @@ INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor
                         VALUES ('S882', 13, 6.7, 6.3, 8.3, 70.06, 22, 1, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S350', 13, 7.8, 4.1, 9.6, 85.88, 10, 7, 'APROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Lara Ribeiro Rodrigues', '10000000014', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Nutrição', '2026.1', 'Ativo');
+VALUES ('Lara Ribeiro Rodrigues', '10000000014', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Nutrição', '2025.2', 'Ativo');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -936,20 +936,20 @@ VALUES
 INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor_desconto, status_pagamento)
             VALUES (15, '04/2026', 1403.22, 0.0, 'Pago');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Tiago Pereira Ferreira', '10000000016', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Medicina', '2026.1', 'Ativo');
+VALUES ('Tiago Pereira Ferreira', '10000000016', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Medicina', '2024.1', 'Ativo');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
 VALUES
 (16, 774, 3000, 200, 93);
 INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor_desconto, status_pagamento)
-            VALUES (16, '04/2026', 1187.24, 0.0, 'Aberto');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
+            VALUES (16, '04/2026', 1187.24, 0.0, 'Em aberto');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S803', 16, 6.4, 5.1, 4.7, 79.95, 7, 1, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S631', 16, 9.9, 2.5, 8.1, 86.12, 5, 3, 'APROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S811', 16, 5.2, 4.7, 8.0, 92.87, 5, 3, 'APROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S981', 16, 9.4, 2.7, 5.7, 65.53, 25, 3, 'REPROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Olivia Lima Ribeiro', '10000000017', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Análise e Desenvolvimento de Sistemas', '2026.1', 'Formado');
+VALUES ('Olivia Lima Ribeiro', '10000000017', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Análise e Desenvolvimento de Sistemas', '2024.2', 'Formado');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -961,7 +961,7 @@ INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor
                         VALUES ('T273', 17, 4.4, 8.2, 7.7, 70.3, 11, 5, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('T778', 17, 5.2, 8.8, 4.8, 98.45, 1, 7, 'REPROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Quintino Oliveira Oliveira', '10000000018', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Engenharia de Software', '2026.1', 'Ativo');
+VALUES ('Quintino Oliveira Oliveira', '10000000018', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Engenharia de Software', '2025.1', 'Ativo');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -974,14 +974,14 @@ INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor
                         VALUES ('T296', 18, 2.8, 7.7, 5.8, 82.68, 12, 1, 'APROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('T822', 18, 6.8, 3.9, 3.0, 81.52, 7, 1, 'REPROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Wagner Ferreira Ferreira', '10000000019', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Sistemas de Informação', '2026.1', 'Ativo');
+VALUES ('Wagner Ferreira Ferreira', '10000000019', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Sistemas de Informação', '2025.2', 'Ativo');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
 VALUES
 (19, 672, 3000, 200, 54);
 INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor_desconto, status_pagamento)
-            VALUES (19, '04/2026', 984.01, 0.0, 'Aberto');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
+            VALUES (19, '04/2026', 984.01, 0.0, 'Em aberto');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('T166', 19, 4.3, 9.3, 3.8, 64.28, 13, 1, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('T714', 19, 9.5, 2.4, 2.9, 88.59, 4, 2, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('T324', 19, 2.5, 6.0, 5.8, 71.5, 10, 2, 'REPROVADO');
@@ -993,9 +993,9 @@ INSERT INTO Situacao_Academica
 VALUES
 (20, 2208, 3000, 200, 64);
 INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor_desconto, status_pagamento)
-            VALUES (20, '04/2026', 1447.69, 0.0, 'Aberto');
+            VALUES (20, '04/2026', 1447.69, 0.0, 'Em aberto');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Lara Alves Lima', '10000000021', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Fisioterapia', '2026.1', 'Ativo');
+VALUES ('Lara Alves Lima', '10000000021', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Fisioterapia', '2024.1', 'Ativo');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -1007,7 +1007,7 @@ INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor
                         VALUES ('S990', 21, 7.0, 3.5, 3.2, 60.29, 29, 1, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S423', 21, 4.9, 5.1, 9.7, 72.08, 20, 1, 'REPROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Pedro Gomes Martins', '10000000022', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Fisioterapia', '2026.1', 'Formado');
+VALUES ('Pedro Gomes Martins', '10000000022', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Fisioterapia', '2024.2', 'Formado');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -1020,7 +1020,7 @@ INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor
                         VALUES ('S235', 22, 5.0, 9.0, 3.1, 94.67, 4, 4, 'APROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S882', 22, 3.1, 5.5, 5.4, 99.3, 1, 3, 'REPROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Eduardo Ferreira Pereira', '10000000023', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Medicina', '2026.1', 'Ativo');
+VALUES ('Eduardo Ferreira Pereira', '10000000023', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Medicina', '2025.1', 'Ativo');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -1033,7 +1033,7 @@ INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor
                         VALUES ('S600', 23, 8.8, 2.8, 6.6, 86.92, 9, 2, 'APROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S703', 23, 3.3, 9.8, 5.8, 63.79, 26, 3, 'REPROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Igor Ferreira Alves', '10000000024', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Farmácia', '2026.1', 'Ativo');
+VALUES ('Igor Ferreira Alves', '10000000024', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Farmácia', '2025.2', 'Ativo');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -1058,7 +1058,7 @@ INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor
                         VALUES ('S229', 25, 3.2, 6.5, 2.5, 86.16, 5, 1, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S961', 25, 8.3, 8.9, 7.3, 65.2, 13, 2, 'REPROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Ursula Alves Ribeiro', '10000000026', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Ciência da Computação', '2026.1', 'Formado');
+VALUES ('Ursula Alves Ribeiro', '10000000026', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Ciência da Computação', '2024.1', 'Formado');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -1072,7 +1072,7 @@ INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor
                         VALUES ('T290', 26, 4.6, 5.0, 8.4, 93.21, 5, 2, 'APROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('T387', 26, 6.1, 8.5, 4.5, 78.3, 16, 1, 'APROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Igor Rodrigues Ferreira', '10000000027', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Sistemas de Informação', '2026.1', 'Ativo');
+VALUES ('Igor Rodrigues Ferreira', '10000000027', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Sistemas de Informação', '2024.2', 'Ativo');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -1084,7 +1084,7 @@ INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor
                         VALUES ('T646', 27, 3.9, 2.7, 5.6, 93.43, 5, 4, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('T302', 27, 2.4, 4.8, 3.1, 70.69, 11, 3, 'REPROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Yasmin Gomes Rodrigues', '10000000028', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Psicologia', '2026.1', 'Formado');
+VALUES ('Yasmin Gomes Rodrigues', '10000000028', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Psicologia', '2025.1', 'Formado');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -1097,7 +1097,7 @@ INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor
                         VALUES ('S266', 28, 6.0, 5.6, 8.0, 90.74, 7, 7, 'APROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S350', 28, 5.4, 5.5, 5.6, 68.82, 22, 7, 'REPROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Fernanda Carvalho Carvalho', '10000000029', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Engenharia de Software', '2026.1', 'Formado');
+VALUES ('Fernanda Carvalho Carvalho', '10000000029', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Engenharia de Software', '2025.2', 'Formado');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -1121,7 +1121,7 @@ INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor
                         VALUES ('S112', 30, 3.0, 2.5, 3.3, 66.23, 24, 1, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S826', 30, 6.1, 9.5, 6.9, 84.89, 11, 1, 'APROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Pedro Silva Ferreira', '10000000031', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Enfermagem', '2026.1', 'Trancado');
+VALUES ('Pedro Silva Ferreira', '10000000031', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Enfermagem', '2024.1', 'Trancado');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -1130,7 +1130,7 @@ VALUES
 INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor_desconto, status_pagamento)
             VALUES (31, '04/2026', 1646.46, 0.0, 'Pago');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Daniela Almeida Alves', '10000000032', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Enfermagem', '2026.1', 'Ativo');
+VALUES ('Daniela Almeida Alves', '10000000032', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Enfermagem', '2024.2', 'Ativo');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -1142,7 +1142,7 @@ INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor
                         VALUES ('S235', 32, 2.1, 6.4, 2.9, 64.84, 25, 1, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S766', 32, 6.1, 6.2, 7.1, 97.77, 1, 1, 'APROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Bruno Ferreira Ferreira', '10000000033', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Fisioterapia', '2026.1', 'Formado');
+VALUES ('Bruno Ferreira Ferreira', '10000000033', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Fisioterapia', '2025.1', 'Formado');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -1154,7 +1154,7 @@ INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor
                         VALUES ('S981', 33, 2.4, 5.7, 9.8, 99.0, 1, 4, 'APROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S983', 33, 5.9, 6.4, 5.1, 60.24, 14, 7, 'REPROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Nicolas Silva Gomes', '10000000034', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Ciência da Computação', '2026.1', 'Formado');
+VALUES ('Nicolas Silva Gomes', '10000000034', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Ciência da Computação', '2025.2', 'Formado');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -1181,19 +1181,19 @@ INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor
                         VALUES ('T433', 35, 5.7, 7.5, 6.2, 69.02, 11, 1, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('T351', 35, 5.0, 7.6, 3.2, 82.35, 6, 1, 'REPROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Gabriel Alves Ribeiro', '10000000036', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Engenharia de Software', '2026.1', 'Ativo');
+VALUES ('Gabriel Alves Ribeiro', '10000000036', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Engenharia de Software', '2024.1', 'Ativo');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
 VALUES
 (36, 1336, 3000, 200, 17);
 INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor_desconto, status_pagamento)
-            VALUES (36, '04/2026', 1345.38, 0.0, 'Aberto');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
+            VALUES (36, '04/2026', 1345.38, 0.0, 'Em aberto');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('T210', 36, 2.1, 5.6, 4.3, 87.92, 9, 2, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('T845', 36, 2.2, 6.0, 9.0, 64.9, 25, 4, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('T166', 36, 7.5, 8.2, 9.6, 68.7, 11, 3, 'REPROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Samuel Silva Ribeiro', '10000000037', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Ciência da Computação', '2026.1', 'Formado');
+VALUES ('Samuel Silva Ribeiro', '10000000037', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Ciência da Computação', '2024.2', 'Formado');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -1207,20 +1207,20 @@ INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor
                         VALUES ('T753', 37, 5.4, 8.7, 6.6, 60.71, 14, 2, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('T387', 37, 7.0, 8.8, 7.5, 80.06, 14, 8, 'APROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Xavier Almeida Gomes', '10000000038', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Nutrição', '2026.1', 'Ativo');
+VALUES ('Xavier Almeida Gomes', '10000000038', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Nutrição', '2025.1', 'Ativo');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
 VALUES
 (38, 1804, 3000, 200, 55);
 INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor_desconto, status_pagamento)
-            VALUES (38, '04/2026', 1072.7, 0.0, 'Aberto');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
+            VALUES (38, '04/2026', 1072.7, 0.0, 'Em aberto');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S755', 38, 3.9, 8.9, 6.8, 96.59, 2, 5, 'APROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S961', 38, 6.6, 8.9, 7.8, 95.71, 2, 3, 'APROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S703', 38, 6.6, 8.1, 6.0, 84.4, 11, 3, 'APROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S486', 38, 3.6, 7.0, 8.0, 61.8, 28, 1, 'REPROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Olivia Pereira Carvalho', '10000000039', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Fisioterapia', '2026.1', 'Formado');
+VALUES ('Olivia Pereira Carvalho', '10000000039', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Fisioterapia', '2025.2', 'Formado');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -1240,13 +1240,13 @@ INSERT INTO Situacao_Academica
 VALUES
 (40, 101, 3000, 200, 69);
 INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor_desconto, status_pagamento)
-            VALUES (40, '04/2026', 1583.82, 0.0, 'Aberto');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
+            VALUES (40, '04/2026', 1583.82, 0.0, 'Em aberto');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S576', 40, 7.0, 3.7, 7.3, 68.0, 12, 1, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S660', 40, 7.9, 3.6, 8.3, 60.09, 29, 1, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S293', 40, 3.4, 8.3, 3.7, 96.73, 2, 1, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S340', 40, 6.0, 6.2, 9.2, 70.3, 21, 1, 'REPROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Lara Silva Lima', '10000000041', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Psicologia', '2026.1', 'Ativo');
+VALUES ('Lara Silva Lima', '10000000041', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Psicologia', '2024.1', 'Ativo');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -1260,19 +1260,19 @@ INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor
                         VALUES ('S229', 41, 4.0, 4.4, 2.1, 95.01, 2, 4, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S576', 41, 9.3, 3.9, 7.6, 74.93, 9, 4, 'REPROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Nicolas Pereira Ferreira', '10000000042', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Enfermagem', '2026.1', 'Ativo');
+VALUES ('Nicolas Pereira Ferreira', '10000000042', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Enfermagem', '2024.2', 'Ativo');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
 VALUES
 (42, 920, 3000, 200, 149);
 INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor_desconto, status_pagamento)
-            VALUES (42, '04/2026', 1302.28, 0.0, 'Aberto');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
+            VALUES (42, '04/2026', 1302.28, 0.0, 'Em aberto');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S235', 42, 7.9, 8.9, 9.9, 71.46, 21, 3, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S118', 42, 4.1, 5.4, 3.9, 89.66, 7, 2, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S490', 42, 5.2, 8.3, 7.4, 83.1, 6, 2, 'APROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Ana Gomes Almeida', '10000000043', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Fisioterapia', '2026.1', 'Ativo');
+VALUES ('Ana Gomes Almeida', '10000000043', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Fisioterapia', '2025.1', 'Ativo');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -1284,7 +1284,7 @@ INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor
                         VALUES ('S603', 43, 2.4, 10.0, 7.2, 61.72, 14, 5, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S660', 43, 2.6, 6.5, 3.8, 94.4, 4, 3, 'REPROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Tiago Lima Souza', '10000000044', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Sistemas de Informação', '2026.1', 'Formado');
+VALUES ('Tiago Lima Souza', '10000000044', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Sistemas de Informação', '2025.2', 'Formado');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -1309,7 +1309,7 @@ INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor
                         VALUES ('S660', 45, 2.1, 2.2, 4.9, 67.18, 24, 6, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S203', 45, 4.7, 9.7, 2.2, 79.58, 15, 3, 'REPROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Zeca Ribeiro Souza', '10000000046', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Psicologia', '2026.1', 'Trancado');
+VALUES ('Zeca Ribeiro Souza', '10000000046', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Psicologia', '2024.1', 'Trancado');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -1318,7 +1318,7 @@ VALUES
 INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor_desconto, status_pagamento)
             VALUES (46, '04/2026', 1214.73, 0.0, 'Atrasado');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Olivia Gomes Rodrigues', '10000000047', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Sistemas de Informação', '2026.1', 'Formado');
+VALUES ('Olivia Gomes Rodrigues', '10000000047', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Sistemas de Informação', '2024.2', 'Formado');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -1331,7 +1331,7 @@ INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor
                         VALUES ('T766', 47, 2.6, 8.4, 9.1, 74.09, 19, 6, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('T322', 47, 8.8, 9.2, 2.5, 79.83, 15, 2, 'APROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Ana Alves Carvalho', '10000000048', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Fisioterapia', '2026.1', 'Ativo');
+VALUES ('Ana Alves Carvalho', '10000000048', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Fisioterapia', '2025.1', 'Ativo');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -1343,7 +1343,7 @@ INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor
                         VALUES ('S983', 48, 7.9, 7.6, 3.1, 98.93, 0, 1, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S266', 48, 5.7, 9.8, 2.6, 95.39, 3, 4, 'APROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Lucas Santos Santos', '10000000049', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Medicina', '2026.1', 'Ativo');
+VALUES ('Lucas Santos Santos', '10000000049', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Medicina', '2025.2', 'Ativo');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -1363,12 +1363,12 @@ INSERT INTO Situacao_Academica
 VALUES
 (50, 1270, 3000, 200, 45);
 INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor_desconto, status_pagamento)
-            VALUES (50, '04/2026', 1538.36, 0.0, 'Aberto');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
+            VALUES (50, '04/2026', 1538.36, 0.0, 'Em aberto');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S623', 50, 8.2, 6.4, 3.3, 93.99, 2, 1, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S983', 50, 4.6, 9.9, 6.8, 89.12, 4, 4, 'APROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S990', 50, 3.8, 3.6, 3.5, 90.92, 7, 4, 'REPROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Juliana Santos Ribeiro', '10000000051', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Ciência da Computação', '2026.1', 'Trancado');
+VALUES ('Juliana Santos Ribeiro', '10000000051', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Ciência da Computação', '2024.1', 'Trancado');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -1377,7 +1377,7 @@ VALUES
 INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor_desconto, status_pagamento)
             VALUES (51, '04/2026', 1249.3, 0.0, 'Atrasado');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Vinicius Ribeiro Oliveira', '10000000052', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Medicina', '2026.1', 'Ativo');
+VALUES ('Vinicius Ribeiro Oliveira', '10000000052', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Medicina', '2024.2', 'Ativo');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -1389,27 +1389,27 @@ INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor
                         VALUES ('S235', 52, 9.7, 7.0, 7.0, 78.81, 15, 1, 'APROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S882', 52, 9.4, 5.0, 4.8, 83.61, 12, 2, 'APROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Yasmin Gomes Santos', '10000000053', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Medicina', '2026.1', 'Ativo');
+VALUES ('Yasmin Gomes Santos', '10000000053', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Medicina', '2025.1', 'Ativo');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
 VALUES
 (53, 2248, 3000, 200, 133);
 INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor_desconto, status_pagamento)
-            VALUES (53, '04/2026', 1295.45, 0.0, 'Aberto');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
+            VALUES (53, '04/2026', 1295.45, 0.0, 'Em aberto');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S990', 53, 4.9, 9.2, 3.2, 92.97, 5, 2, 'APROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S623', 53, 7.2, 8.8, 4.7, 88.48, 4, 6, 'APROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S576', 53, 9.2, 9.4, 6.4, 90.84, 3, 3, 'APROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S340', 53, 3.7, 5.0, 5.2, 82.34, 13, 3, 'REPROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Eduardo Rodrigues Carvalho', '10000000054', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Engenharia de Software', '2026.1', 'Ativo');
+VALUES ('Eduardo Rodrigues Carvalho', '10000000054', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Engenharia de Software', '2025.2', 'Ativo');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
 VALUES
 (54, 167, 3000, 200, 174);
 INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor_desconto, status_pagamento)
-            VALUES (54, '04/2026', 1070.58, 0.0, 'Aberto');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
+            VALUES (54, '04/2026', 1070.58, 0.0, 'Em aberto');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('T373', 54, 8.1, 8.9, 3.4, 84.95, 5, 1, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('T783', 54, 6.1, 7.7, 3.5, 98.08, 1, 1, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('T222', 54, 3.7, 9.2, 6.0, 77.64, 16, 1, 'APROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
@@ -1429,7 +1429,7 @@ INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor
                         VALUES ('S266', 55, 3.1, 3.4, 8.5, 80.83, 14, 1, 'APROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S703', 55, 8.3, 7.5, 9.5, 66.58, 24, 1, 'REPROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Ana Almeida Santos', '10000000056', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Nutrição', '2026.1', 'Trancado');
+VALUES ('Ana Almeida Santos', '10000000056', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Nutrição', '2024.1', 'Trancado');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -1438,7 +1438,7 @@ VALUES
 INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor_desconto, status_pagamento)
             VALUES (56, '04/2026', 1035.24, 0.0, 'Atrasado');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Carlos Carvalho Oliveira', '10000000057', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Psicologia', '2026.1', 'Ativo');
+VALUES ('Carlos Carvalho Oliveira', '10000000057', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Psicologia', '2024.2', 'Ativo');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -1450,7 +1450,7 @@ INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor
                         VALUES ('S981', 57, 6.6, 8.8, 9.5, 69.85, 22, 1, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S660', 57, 6.2, 3.7, 7.8, 81.93, 13, 2, 'APROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Bruno Pereira Oliveira', '10000000058', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Psicologia', '2026.1', 'Trancado');
+VALUES ('Bruno Pereira Oliveira', '10000000058', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Psicologia', '2025.1', 'Trancado');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -1459,7 +1459,7 @@ VALUES
 INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor_desconto, status_pagamento)
             VALUES (58, '04/2026', 1378.38, 0.0, 'Atrasado');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Lucas Oliveira Ribeiro', '10000000059', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Fisioterapia', '2026.1', 'Ativo');
+VALUES ('Lucas Oliveira Ribeiro', '10000000059', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Fisioterapia', '2025.2', 'Ativo');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -1478,18 +1478,18 @@ INSERT INTO Situacao_Academica
 VALUES
 (60, 197, 3000, 200, 137);
 INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor_desconto, status_pagamento)
-            VALUES (60, '04/2026', 1212.25, 0.0, 'Aberto');
+            VALUES (60, '04/2026', 1212.25, 0.0, 'Em aberto');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Samuel Martins Costa', '10000000061', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Medicina', '2026.1', 'Trancado');
+VALUES ('Samuel Martins Costa', '10000000061', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Medicina', '2024.1', 'Trancado');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
 VALUES
 (61, 1788, 3000, 200, 161);
 INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor_desconto, status_pagamento)
-            VALUES (61, '04/2026', 1544.39, 0.0, 'Aberto');
+            VALUES (61, '04/2026', 1544.39, 0.0, 'Em aberto');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Juliana Ribeiro Ferreira', '10000000062', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Sistemas de Informação', '2026.1', 'Ativo');
+VALUES ('Juliana Ribeiro Ferreira', '10000000062', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Sistemas de Informação', '2024.2', 'Ativo');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -1502,20 +1502,20 @@ INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor
                         VALUES ('T759', 62, 9.2, 2.2, 3.2, 86.06, 10, 2, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('T803', 62, 7.5, 6.2, 4.7, 70.76, 21, 3, 'REPROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Tatiana Ferreira Gomes', '10000000063', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Enfermagem', '2026.1', 'Ativo');
+VALUES ('Tatiana Ferreira Gomes', '10000000063', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Enfermagem', '2025.1', 'Ativo');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
 VALUES
 (63, 1731, 3000, 200, 104);
 INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor_desconto, status_pagamento)
-            VALUES (63, '04/2026', 1586.9, 0.0, 'Aberto');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
+            VALUES (63, '04/2026', 1586.9, 0.0, 'Em aberto');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S340', 63, 9.5, 4.4, 4.2, 84.86, 11, 5, 'APROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S229', 63, 2.6, 7.9, 8.4, 89.66, 4, 2, 'APROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S660', 63, 3.3, 9.8, 7.0, 60.71, 28, 1, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S118', 63, 7.2, 2.5, 3.5, 67.91, 23, 1, 'REPROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Mariana Ferreira Silva', '10000000064', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Engenharia de Software', '2026.1', 'Ativo');
+VALUES ('Mariana Ferreira Silva', '10000000064', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Engenharia de Software', '2025.2', 'Ativo');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -1542,7 +1542,7 @@ INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor
                         VALUES ('T933', 65, 3.4, 9.3, 2.1, 76.48, 8, 1, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('T808', 65, 2.4, 4.1, 4.0, 73.64, 19, 3, 'REPROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Igor Almeida Silva', '10000000066', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Ciência da Computação', '2026.1', 'Ativo');
+VALUES ('Igor Almeida Silva', '10000000066', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Ciência da Computação', '2024.1', 'Ativo');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -1556,7 +1556,7 @@ INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor
                         VALUES ('T114', 66, 5.5, 8.9, 3.7, 69.81, 22, 1, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('T247', 66, 8.5, 2.8, 6.9, 92.05, 3, 3, 'APROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Gabriel Alves Carvalho', '10000000067', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Enfermagem', '2026.1', 'Ativo');
+VALUES ('Gabriel Alves Carvalho', '10000000067', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Enfermagem', '2024.2', 'Ativo');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -1569,7 +1569,7 @@ INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor
                         VALUES ('S882', 67, 2.2, 2.5, 7.9, 99.08, 1, 1, 'APROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S740', 67, 6.6, 2.8, 7.3, 99.24, 0, 3, 'APROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Daniela Rodrigues Ferreira', '10000000068', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Sistemas de Informação', '2026.1', 'Formado');
+VALUES ('Daniela Rodrigues Ferreira', '10000000068', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Sistemas de Informação', '2025.1', 'Formado');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -1582,14 +1582,14 @@ INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor
                         VALUES ('T704', 68, 8.0, 6.0, 2.8, 86.13, 10, 6, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('T192', 68, 3.1, 9.4, 2.7, 66.18, 24, 7, 'REPROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Yasmin Ribeiro Carvalho', '10000000069', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Análise e Desenvolvimento de Sistemas', '2026.1', 'Ativo');
+VALUES ('Yasmin Ribeiro Carvalho', '10000000069', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Análise e Desenvolvimento de Sistemas', '2025.2', 'Ativo');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
 VALUES
 (69, 2937, 3000, 200, 160);
 INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor_desconto, status_pagamento)
-            VALUES (69, '04/2026', 966.05, 0.0, 'Aberto');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
+            VALUES (69, '04/2026', 966.05, 0.0, 'Em aberto');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('T738', 69, 5.2, 10.0, 7.6, 66.12, 12, 7, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('T210', 69, 9.5, 6.9, 6.3, 98.57, 1, 6, 'APROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('T849', 69, 9.9, 2.2, 6.3, 81.35, 13, 7, 'APROVADO');
@@ -1606,7 +1606,7 @@ INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor
                         VALUES ('S587', 70, 8.1, 5.9, 9.3, 81.63, 7, 2, 'APROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S599', 70, 10.0, 5.6, 9.7, 97.02, 1, 1, 'APROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Daniela Rodrigues Martins', '10000000071', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Psicologia', '2026.1', 'Trancado');
+VALUES ('Daniela Rodrigues Martins', '10000000071', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Psicologia', '2024.1', 'Trancado');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -1615,7 +1615,7 @@ VALUES
 INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor_desconto, status_pagamento)
             VALUES (71, '04/2026', 1187.8, 0.0, 'Atrasado');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Rafaela Martins Carvalho', '10000000072', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Farmácia', '2026.1', 'Ativo');
+VALUES ('Rafaela Martins Carvalho', '10000000072', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Farmácia', '2024.2', 'Ativo');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -1628,7 +1628,7 @@ INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor
                         VALUES ('S983', 72, 8.3, 9.8, 9.8, 77.87, 8, 6, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S235', 72, 2.2, 5.1, 8.1, 86.61, 10, 2, 'APROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Igor Lima Gomes', '10000000073', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Psicologia', '2026.1', 'Trancado');
+VALUES ('Igor Lima Gomes', '10000000073', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Psicologia', '2025.1', 'Trancado');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -1637,7 +1637,7 @@ VALUES
 INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor_desconto, status_pagamento)
             VALUES (73, '04/2026', 1618.34, 0.0, 'Atrasado');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Daniela Gomes Santos', '10000000074', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Medicina', '2026.1', 'Ativo');
+VALUES ('Daniela Gomes Santos', '10000000074', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Medicina', '2025.2', 'Ativo');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -1663,7 +1663,7 @@ INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor
                         VALUES ('S623', 75, 3.7, 2.6, 7.4, 95.91, 1, 3, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S961', 75, 8.0, 5.2, 7.9, 65.99, 12, 7, 'REPROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Gabriel Alves Oliveira', '10000000076', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Psicologia', '2026.1', 'Ativo');
+VALUES ('Gabriel Alves Oliveira', '10000000076', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Psicologia', '2024.1', 'Ativo');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -1675,7 +1675,7 @@ INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor
                         VALUES ('S229', 76, 3.7, 3.6, 6.7, 88.02, 4, 5, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S490', 76, 8.3, 7.3, 7.2, 85.4, 5, 5, 'APROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Wagner Santos Pereira', '10000000077', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Ciência da Computação', '2026.1', 'Trancado');
+VALUES ('Wagner Santos Pereira', '10000000077', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Ciência da Computação', '2024.2', 'Trancado');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -1684,7 +1684,7 @@ VALUES
 INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor_desconto, status_pagamento)
             VALUES (77, '04/2026', 1562.99, 0.0, 'Pago');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Yasmin Gomes Martins', '10000000078', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Fisioterapia', '2026.1', 'Ativo');
+VALUES ('Yasmin Gomes Martins', '10000000078', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Fisioterapia', '2025.1', 'Ativo');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -1697,7 +1697,7 @@ INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor
                         VALUES ('S882', 78, 4.6, 4.5, 6.6, 63.63, 26, 4, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S112', 78, 8.9, 8.7, 9.7, 73.88, 19, 6, 'REPROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Xavier Lima Santos', '10000000079', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Sistemas de Informação', '2026.1', 'Ativo');
+VALUES ('Xavier Lima Santos', '10000000079', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Sistemas de Informação', '2025.2', 'Ativo');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -1723,7 +1723,7 @@ INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor
                         VALUES ('S703', 80, 9.6, 7.3, 2.8, 77.24, 16, 1, 'APROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S397', 80, 7.2, 7.0, 4.0, 84.91, 11, 1, 'APROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Yasmin Pereira Souza', '10000000081', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Ciência da Computação', '2026.1', 'Formado');
+VALUES ('Yasmin Pereira Souza', '10000000081', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Ciência da Computação', '2024.1', 'Formado');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -1735,7 +1735,7 @@ INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor
                         VALUES ('T812', 81, 3.2, 6.6, 7.7, 94.5, 4, 4, 'APROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('T622', 81, 9.3, 6.4, 4.4, 81.67, 13, 8, 'APROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Daniela Gomes Lima', '10000000082', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Ciência da Computação', '2026.1', 'Ativo');
+VALUES ('Daniela Gomes Lima', '10000000082', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Ciência da Computação', '2024.2', 'Ativo');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -1748,7 +1748,7 @@ INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor
                         VALUES ('T308', 82, 4.7, 8.2, 7.2, 92.74, 3, 2, 'APROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('T920', 82, 2.4, 3.9, 4.4, 65.51, 25, 2, 'REPROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Olivia Ribeiro Alves', '10000000083', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Sistemas de Informação', '2026.1', 'Formado');
+VALUES ('Olivia Ribeiro Alves', '10000000083', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Sistemas de Informação', '2025.1', 'Formado');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -1761,7 +1761,7 @@ INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor
                         VALUES ('T849', 83, 6.8, 9.2, 9.0, 61.69, 28, 1, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('T365', 83, 6.5, 3.2, 8.0, 82.68, 12, 6, 'APROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Carlos Lima Souza', '10000000084', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Engenharia de Software', '2026.1', 'Formado');
+VALUES ('Carlos Lima Souza', '10000000084', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Engenharia de Software', '2025.2', 'Formado');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -1781,9 +1781,9 @@ INSERT INTO Situacao_Academica
 VALUES
 (85, 1678, 3000, 200, 50);
 INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor_desconto, status_pagamento)
-            VALUES (85, '04/2026', 1443.51, 0.0, 'Aberto');
+            VALUES (85, '04/2026', 1443.51, 0.0, 'Em aberto');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Ana Pereira Almeida', '10000000086', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Ciência da Computação', '2026.1', 'Ativo');
+VALUES ('Ana Pereira Almeida', '10000000086', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Ciência da Computação', '2024.1', 'Ativo');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -1795,7 +1795,7 @@ INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor
                         VALUES ('T607', 86, 9.9, 4.5, 7.1, 89.68, 7, 2, 'APROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('T296', 86, 9.6, 8.9, 2.1, 61.58, 28, 3, 'REPROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Vinicius Martins Gomes', '10000000087', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Medicina', '2026.1', 'Ativo');
+VALUES ('Vinicius Martins Gomes', '10000000087', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Medicina', '2024.2', 'Ativo');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -1807,7 +1807,7 @@ INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor
                         VALUES ('S990', 87, 2.6, 2.2, 4.7, 68.33, 23, 4, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S770', 87, 6.2, 9.4, 7.1, 62.49, 14, 1, 'REPROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Zeca Costa Costa', '10000000088', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Medicina', '2026.1', 'Formado');
+VALUES ('Zeca Costa Costa', '10000000088', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Medicina', '2025.1', 'Formado');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -1819,14 +1819,14 @@ INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor
                         VALUES ('S461', 88, 8.3, 6.2, 3.1, 67.95, 12, 4, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S826', 88, 2.5, 6.0, 4.9, 75.83, 17, 3, 'REPROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Igor Ribeiro Alves', '10000000089', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Enfermagem', '2026.1', 'Ativo');
+VALUES ('Igor Ribeiro Alves', '10000000089', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Enfermagem', '2025.2', 'Ativo');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
 VALUES
 (89, 1452, 3000, 200, 111);
 INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor_desconto, status_pagamento)
-            VALUES (89, '04/2026', 1670.79, 0.0, 'Aberto');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
+            VALUES (89, '04/2026', 1670.79, 0.0, 'Em aberto');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S327', 89, 6.9, 6.4, 9.8, 87.15, 5, 3, 'APROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S486', 89, 5.9, 6.7, 2.9, 61.78, 28, 1, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S600', 89, 6.0, 4.6, 6.2, 73.86, 19, 1, 'REPROVADO');
@@ -1843,7 +1843,7 @@ INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor
                         VALUES ('S423', 90, 6.7, 7.1, 2.3, 62.39, 27, 2, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S826', 90, 5.9, 3.4, 7.3, 69.39, 22, 2, 'REPROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Samuel Silva Alves', '10000000091', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Engenharia de Software', '2026.1', 'Formado');
+VALUES ('Samuel Silva Alves', '10000000091', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Engenharia de Software', '2024.1', 'Formado');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -1856,7 +1856,7 @@ INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor
                         VALUES ('T656', 91, 8.8, 8.1, 8.2, 71.01, 10, 3, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('T970', 91, 8.8, 7.5, 3.0, 65.68, 12, 6, 'REPROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Pedro Lima Ferreira', '10000000092', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Sistemas de Informação', '2026.1', 'Ativo');
+VALUES ('Pedro Lima Ferreira', '10000000092', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Sistemas de Informação', '2024.2', 'Ativo');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -1869,7 +1869,7 @@ INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor
                         VALUES ('T314', 92, 6.4, 7.9, 4.6, 60.26, 14, 1, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('T400', 92, 4.8, 4.2, 5.9, 78.5, 15, 1, 'APROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Tiago Oliveira Alves', '10000000093', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Psicologia', '2026.1', 'Ativo');
+VALUES ('Tiago Oliveira Alves', '10000000093', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Psicologia', '2025.1', 'Ativo');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -1881,7 +1881,7 @@ INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor
                         VALUES ('S770', 93, 6.2, 2.2, 7.4, 98.18, 1, 1, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S266', 93, 2.8, 6.5, 5.1, 92.06, 6, 1, 'REPROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Ursula Pereira Silva', '10000000094', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Enfermagem', '2026.1', 'Trancado');
+VALUES ('Ursula Pereira Silva', '10000000094', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Enfermagem', '2025.2', 'Trancado');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -1897,13 +1897,13 @@ INSERT INTO Situacao_Academica
 VALUES
 (95, 2079, 3000, 200, 78);
 INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor_desconto, status_pagamento)
-            VALUES (95, '04/2026', 981.83, 0.0, 'Aberto');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
+            VALUES (95, '04/2026', 981.83, 0.0, 'Em aberto');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('T632', 95, 7.5, 5.2, 3.8, 99.08, 0, 4, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('T822', 95, 7.0, 4.6, 3.5, 88.54, 4, 1, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('T210', 95, 2.2, 9.0, 8.9, 62.03, 27, 2, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('T803', 95, 4.4, 5.4, 4.4, 60.75, 28, 2, 'REPROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Rafaela Almeida Carvalho', '10000000096', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Engenharia de Software', '2026.1', 'Ativo');
+VALUES ('Rafaela Almeida Carvalho', '10000000096', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Engenharia de Software', '2024.1', 'Ativo');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -1916,7 +1916,7 @@ INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor
                         VALUES ('T920', 96, 5.8, 9.1, 5.6, 98.96, 1, 4, 'APROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('T191', 96, 2.7, 8.2, 9.7, 84.02, 12, 3, 'APROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Helena Martins Pereira', '10000000097', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Psicologia', '2026.1', 'Trancado');
+VALUES ('Helena Martins Pereira', '10000000097', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Psicologia', '2024.2', 'Trancado');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -1925,7 +1925,7 @@ VALUES
 INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor_desconto, status_pagamento)
             VALUES (97, '04/2026', 1167.8, 0.0, 'Atrasado');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Ursula Souza Ferreira', '10000000098', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Engenharia de Software', '2026.1', 'Ativo');
+VALUES ('Ursula Souza Ferreira', '10000000098', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Engenharia de Software', '2025.1', 'Ativo');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -1937,14 +1937,14 @@ INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor
                         VALUES ('T296', 98, 3.9, 2.8, 3.5, 99.21, 1, 6, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('T274', 98, 7.4, 4.8, 4.6, 60.62, 14, 8, 'REPROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Fernanda Ribeiro Silva', '10000000099', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Psicologia', '2026.1', 'Trancado');
+VALUES ('Fernanda Ribeiro Silva', '10000000099', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Psicologia', '2025.2', 'Trancado');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
 VALUES
 (99, 2479, 3000, 200, 174);
 INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor_desconto, status_pagamento)
-            VALUES (99, '04/2026', 1163.81, 0.0, 'Aberto');
+            VALUES (99, '04/2026', 1163.81, 0.0, 'Em aberto');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
 VALUES ('Pedro Costa Carvalho', '10000000100', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Medicina', '2026.1', 'Ativo');
 
@@ -1959,7 +1959,7 @@ INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor
                         VALUES ('S490', 100, 3.0, 8.7, 6.7, 75.37, 9, 2, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S266', 100, 6.3, 5.1, 7.2, 65.7, 25, 2, 'REPROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Olivia Alves Ferreira', '10000000101', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Farmácia', '2026.1', 'Ativo');
+VALUES ('Olivia Alves Ferreira', '10000000101', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Farmácia', '2024.1', 'Ativo');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -1971,7 +1971,7 @@ INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor
                         VALUES ('S350', 101, 3.7, 6.2, 4.5, 74.51, 18, 1, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S703', 101, 7.6, 9.1, 6.9, 85.45, 10, 1, 'APROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Fernanda Silva Santos', '10000000102', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Análise e Desenvolvimento de Sistemas', '2026.1', 'Ativo');
+VALUES ('Fernanda Silva Santos', '10000000102', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Análise e Desenvolvimento de Sistemas', '2024.2', 'Ativo');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -1983,7 +1983,7 @@ INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor
                         VALUES ('T365', 102, 4.1, 3.4, 4.6, 79.76, 15, 2, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('T593', 102, 7.5, 2.0, 3.5, 87.57, 9, 4, 'REPROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Eduardo Silva Souza', '10000000103', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Psicologia', '2026.1', 'Ativo');
+VALUES ('Eduardo Silva Souza', '10000000103', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Psicologia', '2025.1', 'Ativo');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -1997,14 +1997,14 @@ INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor
                         VALUES ('S740', 103, 7.9, 8.1, 2.6, 77.18, 8, 2, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S882', 103, 9.3, 7.4, 7.6, 64.55, 26, 3, 'REPROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Tatiana Ribeiro Lima', '10000000104', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Medicina', '2026.1', 'Ativo');
+VALUES ('Tatiana Ribeiro Lima', '10000000104', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Medicina', '2025.2', 'Ativo');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
 VALUES
 (104, 47, 3000, 200, 40);
 INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor_desconto, status_pagamento)
-            VALUES (104, '04/2026', 1450.66, 0.0, 'Aberto');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
+            VALUES (104, '04/2026', 1450.66, 0.0, 'Em aberto');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S333', 104, 6.8, 7.1, 8.2, 63.55, 26, 1, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S631', 104, 2.5, 7.8, 4.5, 62.11, 14, 1, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S599', 104, 2.5, 2.2, 4.4, 60.03, 14, 1, 'REPROVADO');
@@ -2023,45 +2023,45 @@ INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor
                         VALUES ('T738', 105, 6.2, 4.5, 8.4, 60.7, 14, 3, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('T218', 105, 2.9, 7.7, 8.5, 85.37, 5, 7, 'APROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Helena Lima Silva', '10000000106', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Farmácia', '2026.1', 'Ativo');
+VALUES ('Helena Lima Silva', '10000000106', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Farmácia', '2024.1', 'Ativo');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
 VALUES
 (106, 2416, 3000, 200, 72);
 INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor_desconto, status_pagamento)
-            VALUES (106, '04/2026', 1144.01, 0.0, 'Aberto');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
+            VALUES (106, '04/2026', 1144.01, 0.0, 'Em aberto');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S802', 106, 8.5, 2.8, 9.5, 92.55, 5, 1, 'APROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S882', 106, 5.1, 9.0, 7.9, 98.1, 1, 7, 'APROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S820', 106, 2.3, 3.2, 2.5, 88.76, 4, 1, 'REPROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Lucas Souza Carvalho', '10000000107', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Psicologia', '2026.1', 'Ativo');
+VALUES ('Lucas Souza Carvalho', '10000000107', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Psicologia', '2024.2', 'Ativo');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
 VALUES
 (107, 2559, 3000, 200, 146);
 INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor_desconto, status_pagamento)
-            VALUES (107, '04/2026', 1603.95, 0.0, 'Aberto');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
+            VALUES (107, '04/2026', 1603.95, 0.0, 'Em aberto');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S961', 107, 8.3, 3.3, 9.2, 89.76, 4, 4, 'APROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S293', 107, 8.7, 9.0, 9.8, 95.18, 3, 3, 'APROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S350', 107, 3.1, 2.1, 6.3, 68.08, 23, 7, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S631', 107, 2.3, 5.7, 5.4, 95.41, 2, 1, 'REPROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Rafaela Costa Santos', '10000000108', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Engenharia de Software', '2026.1', 'Ativo');
+VALUES ('Rafaela Costa Santos', '10000000108', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Engenharia de Software', '2025.1', 'Ativo');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
 VALUES
 (108, 485, 3000, 200, 125);
 INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor_desconto, status_pagamento)
-            VALUES (108, '04/2026', 1172.51, 0.0, 'Aberto');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
+            VALUES (108, '04/2026', 1172.51, 0.0, 'Em aberto');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('T264', 108, 9.4, 9.8, 3.0, 98.12, 1, 2, 'APROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('T870', 108, 7.5, 9.1, 4.3, 74.26, 19, 1, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('T445', 108, 6.8, 7.0, 7.1, 89.07, 4, 2, 'APROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('T734', 108, 8.6, 9.7, 7.0, 71.15, 21, 1, 'REPROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Carlos Gomes Santos', '10000000109', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Enfermagem', '2026.1', 'Ativo');
+VALUES ('Carlos Gomes Santos', '10000000109', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Enfermagem', '2025.2', 'Ativo');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -2086,7 +2086,7 @@ INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor
                         VALUES ('T778', 110, 6.4, 9.8, 4.0, 69.7, 11, 4, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('T432', 110, 4.4, 5.6, 5.5, 90.7, 3, 2, 'REPROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Rafaela Gomes Alves', '10000000111', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Farmácia', '2026.1', 'Trancado');
+VALUES ('Rafaela Gomes Alves', '10000000111', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Farmácia', '2024.1', 'Trancado');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -2095,19 +2095,19 @@ VALUES
 INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor_desconto, status_pagamento)
             VALUES (111, '04/2026', 1506.85, 0.0, 'Atrasado');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Olivia Ribeiro Ribeiro', '10000000112', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Análise e Desenvolvimento de Sistemas', '2026.1', 'Ativo');
+VALUES ('Olivia Ribeiro Ribeiro', '10000000112', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Análise e Desenvolvimento de Sistemas', '2024.2', 'Ativo');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
 VALUES
 (112, 1674, 3000, 200, 2);
 INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor_desconto, status_pagamento)
-            VALUES (112, '04/2026', 1067.46, 0.0, 'Aberto');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
+            VALUES (112, '04/2026', 1067.46, 0.0, 'Em aberto');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('T593', 112, 5.4, 8.5, 7.1, 66.55, 24, 2, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('T970', 112, 8.4, 2.4, 7.7, 98.9, 0, 1, 'APROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('T209', 112, 2.7, 5.3, 6.3, 97.28, 1, 5, 'REPROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Wagner Ferreira Souza', '10000000113', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Nutrição', '2026.1', 'Formado');
+VALUES ('Wagner Ferreira Souza', '10000000113', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Nutrição', '2025.1', 'Formado');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -2121,7 +2121,7 @@ INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor
                         VALUES ('S981', 113, 2.3, 6.7, 7.2, 93.12, 5, 3, 'APROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S660', 113, 8.9, 2.2, 5.4, 90.34, 7, 5, 'APROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Fernanda Alves Costa', '10000000114', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Nutrição', '2026.1', 'Formado');
+VALUES ('Fernanda Alves Costa', '10000000114', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Nutrição', '2025.2', 'Formado');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -2147,21 +2147,21 @@ INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor
                         VALUES ('T191', 115, 3.2, 9.3, 8.3, 82.0, 13, 3, 'APROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('T349', 115, 2.3, 3.2, 2.8, 76.4, 8, 5, 'REPROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Vinicius Pereira Silva', '10000000116', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Engenharia de Software', '2026.1', 'Ativo');
+VALUES ('Vinicius Pereira Silva', '10000000116', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Engenharia de Software', '2024.1', 'Ativo');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
 VALUES
 (116, 2886, 3000, 200, 115);
 INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor_desconto, status_pagamento)
-            VALUES (116, '04/2026', 1363.08, 0.0, 'Aberto');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
+            VALUES (116, '04/2026', 1363.08, 0.0, 'Em aberto');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('T734', 116, 6.4, 7.7, 3.9, 79.19, 15, 8, 'APROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('T870', 116, 8.6, 5.3, 9.8, 64.43, 26, 7, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('T237', 116, 8.1, 9.6, 3.9, 97.73, 2, 2, 'APROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('T822', 116, 3.2, 4.4, 6.7, 96.31, 1, 5, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('T191', 116, 2.4, 5.4, 7.8, 60.69, 28, 3, 'REPROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Carlos Pereira Pereira', '10000000117', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Ciência da Computação', '2026.1', 'Trancado');
+VALUES ('Carlos Pereira Pereira', '10000000117', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Ciência da Computação', '2024.2', 'Trancado');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -2170,7 +2170,7 @@ VALUES
 INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor_desconto, status_pagamento)
             VALUES (117, '04/2026', 1405.06, 0.0, 'Pago');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Xavier Alves Pereira', '10000000118', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Psicologia', '2026.1', 'Formado');
+VALUES ('Xavier Alves Pereira', '10000000118', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Psicologia', '2025.1', 'Formado');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -2183,7 +2183,7 @@ INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor
                         VALUES ('S770', 118, 3.7, 5.0, 2.7, 92.33, 3, 2, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S229', 118, 4.7, 6.1, 6.7, 60.94, 14, 6, 'REPROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Olivia Pereira Oliveira', '10000000119', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Medicina', '2026.1', 'Formado');
+VALUES ('Olivia Pereira Oliveira', '10000000119', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Medicina', '2025.2', 'Formado');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -2204,19 +2204,19 @@ VALUES
 INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor_desconto, status_pagamento)
             VALUES (120, '04/2026', 1345.91, 0.0, 'Pago');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Helena Almeida Martins', '10000000121', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Ciência da Computação', '2026.1', 'Ativo');
+VALUES ('Helena Almeida Martins', '10000000121', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Ciência da Computação', '2024.1', 'Ativo');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
 VALUES
 (121, 6, 3000, 200, 17);
 INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor_desconto, status_pagamento)
-            VALUES (121, '04/2026', 1749.41, 0.0, 'Aberto');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
+            VALUES (121, '04/2026', 1749.41, 0.0, 'Em aberto');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('T520', 121, 9.1, 5.2, 10.0, 70.17, 11, 1, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('T445', 121, 5.8, 3.8, 2.7, 88.63, 4, 1, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('T928', 121, 3.9, 4.5, 4.3, 93.45, 2, 1, 'REPROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Ana Rodrigues Almeida', '10000000122', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Engenharia de Software', '2026.1', 'Formado');
+VALUES ('Ana Rodrigues Almeida', '10000000122', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Engenharia de Software', '2024.2', 'Formado');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -2230,7 +2230,7 @@ INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor
                         VALUES ('T714', 122, 7.3, 5.3, 6.6, 60.53, 14, 3, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('T192', 122, 9.6, 7.3, 7.1, 82.99, 12, 4, 'APROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Vinicius Oliveira Pereira', '10000000123', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Análise e Desenvolvimento de Sistemas', '2026.1', 'Formado');
+VALUES ('Vinicius Oliveira Pereira', '10000000123', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Análise e Desenvolvimento de Sistemas', '2025.1', 'Formado');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -2242,7 +2242,7 @@ INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor
                         VALUES ('T365', 123, 4.7, 3.6, 9.6, 90.48, 7, 6, 'APROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('T687', 123, 8.2, 3.6, 5.1, 86.94, 5, 2, 'REPROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Mariana Gomes Almeida', '10000000124', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Farmácia', '2026.1', 'Ativo');
+VALUES ('Mariana Gomes Almeida', '10000000124', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Farmácia', '2025.2', 'Ativo');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -2266,7 +2266,7 @@ INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor
                         VALUES ('T360', 125, 9.6, 3.0, 4.0, 64.44, 13, 1, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('T247', 125, 6.3, 9.3, 3.8, 83.26, 6, 1, 'REPROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Tatiana Ferreira Pereira', '10000000126', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Engenharia de Software', '2026.1', 'Formado');
+VALUES ('Tatiana Ferreira Pereira', '10000000126', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Engenharia de Software', '2024.1', 'Formado');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -2280,7 +2280,7 @@ INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor
                         VALUES ('T423', 126, 6.2, 2.3, 4.9, 63.76, 13, 5, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('T870', 126, 4.5, 6.7, 3.9, 98.9, 1, 5, 'REPROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Ursula Silva Carvalho', '10000000127', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Nutrição', '2026.1', 'Ativo');
+VALUES ('Ursula Silva Carvalho', '10000000127', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Nutrição', '2024.2', 'Ativo');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -2294,19 +2294,19 @@ INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor
                         VALUES ('S486', 127, 9.4, 8.8, 4.8, 85.95, 10, 3, 'APROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S490', 127, 2.1, 6.1, 3.1, 84.81, 5, 3, 'REPROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Ursula Ribeiro Costa', '10000000128', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Ciência da Computação', '2026.1', 'Ativo');
+VALUES ('Ursula Ribeiro Costa', '10000000128', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Ciência da Computação', '2025.1', 'Ativo');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
 VALUES
 (128, 1174, 3000, 200, 83);
 INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor_desconto, status_pagamento)
-            VALUES (128, '04/2026', 1678.61, 0.0, 'Aberto');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
+            VALUES (128, '04/2026', 1678.61, 0.0, 'Em aberto');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('T766', 128, 5.6, 4.6, 4.9, 66.68, 24, 1, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('T477', 128, 5.5, 2.1, 5.9, 60.47, 14, 2, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('T360', 128, 8.6, 6.5, 5.7, 84.43, 6, 3, 'APROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Carlos Carvalho Silva', '10000000129', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Sistemas de Informação', '2026.1', 'Ativo');
+VALUES ('Carlos Carvalho Silva', '10000000129', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Sistemas de Informação', '2025.2', 'Ativo');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -2331,7 +2331,7 @@ INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor
                         VALUES ('S623', 130, 9.6, 6.6, 3.4, 94.78, 2, 3, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S603', 130, 9.0, 4.9, 6.7, 83.12, 6, 3, 'APROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Nicolas Souza Gomes', '10000000131', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Análise e Desenvolvimento de Sistemas', '2026.1', 'Formado');
+VALUES ('Nicolas Souza Gomes', '10000000131', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Análise e Desenvolvimento de Sistemas', '2024.1', 'Formado');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -2343,7 +2343,7 @@ INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor
                         VALUES ('T274', 131, 9.0, 8.1, 6.7, 74.71, 9, 1, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('T314', 131, 8.7, 2.6, 6.5, 66.88, 12, 8, 'REPROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Zeca Oliveira Carvalho', '10000000132', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Sistemas de Informação', '2026.1', 'Formado');
+VALUES ('Zeca Oliveira Carvalho', '10000000132', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Sistemas de Informação', '2024.2', 'Formado');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -2356,7 +2356,7 @@ INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor
                         VALUES ('T646', 132, 5.5, 7.9, 8.5, 72.62, 20, 6, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('T970', 132, 3.4, 6.7, 8.3, 93.74, 2, 6, 'APROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Ana Pereira Ferreira', '10000000133', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Engenharia de Software', '2026.1', 'Ativo');
+VALUES ('Ana Pereira Ferreira', '10000000133', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Engenharia de Software', '2025.1', 'Ativo');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -2370,7 +2370,7 @@ INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor
                         VALUES ('T759', 133, 8.0, 8.0, 5.3, 90.45, 7, 1, 'APROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('T520', 133, 8.7, 3.6, 7.8, 98.31, 1, 2, 'APROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Helena Lima Oliveira', '10000000134', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Engenharia de Software', '2026.1', 'Trancado');
+VALUES ('Helena Lima Oliveira', '10000000134', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Engenharia de Software', '2025.2', 'Trancado');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -2392,7 +2392,7 @@ INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor
                         VALUES ('S293', 135, 6.2, 8.9, 8.9, 75.87, 17, 6, 'APROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S703', 135, 8.1, 5.2, 2.6, 94.05, 4, 4, 'REPROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Wagner Ferreira Costa', '10000000136', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Fisioterapia', '2026.1', 'Ativo');
+VALUES ('Wagner Ferreira Costa', '10000000136', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Fisioterapia', '2024.1', 'Ativo');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -2405,7 +2405,7 @@ INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor
                         VALUES ('S266', 136, 7.7, 9.6, 4.2, 93.07, 5, 3, 'APROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S882', 136, 7.6, 5.5, 7.3, 85.82, 10, 1, 'APROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Wagner Ribeiro Ribeiro', '10000000137', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Farmácia', '2026.1', 'Ativo');
+VALUES ('Wagner Ribeiro Ribeiro', '10000000137', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Farmácia', '2024.2', 'Ativo');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -2417,19 +2417,19 @@ INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor
                         VALUES ('S229', 137, 7.0, 6.7, 2.4, 85.73, 5, 2, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S576', 137, 8.1, 6.3, 2.6, 71.44, 10, 1, 'REPROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Daniela Santos Alves', '10000000138', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Farmácia', '2026.1', 'Ativo');
+VALUES ('Daniela Santos Alves', '10000000138', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Farmácia', '2025.1', 'Ativo');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
 VALUES
 (138, 906, 3000, 200, 72);
 INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor_desconto, status_pagamento)
-            VALUES (138, '04/2026', 1342.6, 0.0, 'Aberto');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
+            VALUES (138, '04/2026', 1342.6, 0.0, 'Em aberto');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S599', 138, 2.1, 8.7, 5.9, 99.27, 0, 1, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S740', 138, 6.9, 8.4, 6.7, 88.99, 4, 3, 'APROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S660', 138, 9.5, 8.1, 8.9, 81.42, 13, 3, 'APROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Ursula Rodrigues Santos', '10000000139', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Ciência da Computação', '2026.1', 'Formado');
+VALUES ('Ursula Rodrigues Santos', '10000000139', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Ciência da Computação', '2025.2', 'Formado');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -2454,7 +2454,7 @@ INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor
                         VALUES ('S350', 140, 4.7, 4.9, 8.4, 64.82, 25, 8, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S882', 140, 5.2, 2.3, 4.6, 63.87, 26, 8, 'REPROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Tatiana Martins Martins', '10000000141', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Ciência da Computação', '2026.1', 'Ativo');
+VALUES ('Tatiana Martins Martins', '10000000141', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Ciência da Computação', '2024.1', 'Ativo');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -2466,7 +2466,7 @@ INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor
                         VALUES ('T209', 141, 2.9, 9.7, 7.5, 64.76, 13, 5, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('T387', 141, 9.2, 4.5, 9.9, 69.46, 22, 3, 'REPROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Lara Almeida Santos', '10000000142', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Psicologia', '2026.1', 'Formado');
+VALUES ('Lara Almeida Santos', '10000000142', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Psicologia', '2024.2', 'Formado');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -2479,7 +2479,7 @@ INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor
                         VALUES ('S660', 142, 9.9, 3.5, 4.9, 65.84, 25, 7, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S587', 142, 5.5, 8.8, 8.4, 91.2, 3, 3, 'APROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Lucas Carvalho Alves', '10000000143', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Engenharia de Software', '2026.1', 'Ativo');
+VALUES ('Lucas Carvalho Alves', '10000000143', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Engenharia de Software', '2025.1', 'Ativo');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -2493,14 +2493,14 @@ INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor
                         VALUES ('T518', 143, 7.0, 2.3, 7.2, 70.8, 21, 2, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('T191', 143, 7.8, 7.8, 7.4, 90.79, 7, 1, 'APROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Helena Ferreira Costa', '10000000144', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Psicologia', '2026.1', 'Ativo');
+VALUES ('Helena Ferreira Costa', '10000000144', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Psicologia', '2025.2', 'Ativo');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
 VALUES
 (144, 941, 3000, 200, 20);
 INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor_desconto, status_pagamento)
-            VALUES (144, '04/2026', 994.32, 0.0, 'Aberto');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
+            VALUES (144, '04/2026', 994.32, 0.0, 'Em aberto');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S755', 144, 7.4, 8.4, 4.1, 62.5, 27, 2, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S990', 144, 6.0, 9.0, 5.5, 74.9, 18, 2, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S203', 144, 7.8, 6.0, 6.7, 78.27, 16, 2, 'APROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
@@ -2519,32 +2519,32 @@ INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor
                         VALUES ('T420', 145, 3.6, 2.3, 2.5, 92.24, 3, 3, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('T210', 145, 7.5, 2.4, 4.9, 63.08, 27, 2, 'REPROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Quintino Carvalho Ribeiro', '10000000146', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Análise e Desenvolvimento de Sistemas', '2026.1', 'Ativo');
+VALUES ('Quintino Carvalho Ribeiro', '10000000146', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Análise e Desenvolvimento de Sistemas', '2024.1', 'Ativo');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
 VALUES
 (146, 69, 3000, 200, 99);
 INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor_desconto, status_pagamento)
-            VALUES (146, '04/2026', 1019.05, 0.0, 'Aberto');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
+            VALUES (146, '04/2026', 1019.05, 0.0, 'Em aberto');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('T433', 146, 7.1, 5.6, 4.2, 65.35, 12, 1, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('T218', 146, 9.3, 8.3, 3.2, 61.56, 14, 1, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('T134', 146, 9.6, 7.9, 4.5, 75.73, 9, 1, 'REPROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Vinicius Costa Santos', '10000000147', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Nutrição', '2026.1', 'Ativo');
+VALUES ('Vinicius Costa Santos', '10000000147', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Nutrição', '2024.2', 'Ativo');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
 VALUES
 (147, 1706, 3000, 200, 86);
 INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor_desconto, status_pagamento)
-            VALUES (147, '04/2026', 1620.17, 0.0, 'Aberto');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
+            VALUES (147, '04/2026', 1620.17, 0.0, 'Em aberto');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S538', 147, 7.8, 9.7, 4.6, 71.22, 10, 4, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S983', 147, 6.6, 2.4, 2.9, 68.77, 11, 2, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S990', 147, 2.4, 2.6, 7.3, 67.29, 24, 2, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S961', 147, 6.6, 5.3, 4.2, 88.09, 4, 1, 'REPROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Gabriel Ribeiro Ferreira', '10000000148', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Psicologia', '2026.1', 'Formado');
+VALUES ('Gabriel Ribeiro Ferreira', '10000000148', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Psicologia', '2025.1', 'Formado');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -2556,14 +2556,14 @@ INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor
                         VALUES ('S461', 148, 9.3, 2.5, 5.2, 68.28, 11, 4, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S811', 148, 3.8, 9.4, 8.3, 86.15, 10, 6, 'APROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Xavier Rodrigues Ferreira', '10000000149', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Ciência da Computação', '2026.1', 'Ativo');
+VALUES ('Xavier Rodrigues Ferreira', '10000000149', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Ciência da Computação', '2025.2', 'Ativo');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
 VALUES
 (149, 2526, 3000, 200, 141);
 INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor_desconto, status_pagamento)
-            VALUES (149, '04/2026', 1411.97, 0.0, 'Aberto');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
+            VALUES (149, '04/2026', 1411.97, 0.0, 'Em aberto');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('T436', 149, 7.6, 6.5, 6.5, 65.22, 13, 7, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('T972', 149, 6.3, 9.9, 6.6, 76.1, 9, 5, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('T454', 149, 2.5, 6.2, 8.9, 89.55, 4, 4, 'APROVADO');
@@ -2580,7 +2580,7 @@ INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor
                         VALUES ('T742', 150, 8.3, 4.3, 5.7, 94.2, 2, 5, 'APROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('T622', 150, 5.2, 8.1, 2.7, 80.31, 14, 6, 'REPROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Vinicius Ribeiro Rodrigues', '10000000151', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Sistemas de Informação', '2026.1', 'Ativo');
+VALUES ('Vinicius Ribeiro Rodrigues', '10000000151', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Sistemas de Informação', '2024.1', 'Ativo');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -2594,7 +2594,7 @@ INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor
                         VALUES ('T387', 151, 3.9, 7.7, 9.5, 76.15, 17, 6, 'APROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('T576', 151, 9.1, 5.9, 2.4, 94.52, 2, 2, 'REPROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Lara Costa Carvalho', '10000000152', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Sistemas de Informação', '2026.1', 'Formado');
+VALUES ('Lara Costa Carvalho', '10000000152', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Sistemas de Informação', '2024.2', 'Formado');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -2607,26 +2607,26 @@ INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor
                         VALUES ('T702', 152, 3.0, 7.6, 8.2, 88.11, 4, 8, 'APROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('T100', 152, 7.6, 9.9, 2.4, 76.26, 9, 8, 'REPROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Samuel Silva Ribeiro', '10000000153', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Enfermagem', '2026.1', 'Ativo');
+VALUES ('Samuel Silva Ribeiro', '10000000153', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Enfermagem', '2025.1', 'Ativo');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
 VALUES
 (153, 2006, 3000, 200, 160);
 INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor_desconto, status_pagamento)
-            VALUES (153, '04/2026', 1668.11, 0.0, 'Aberto');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
+            VALUES (153, '04/2026', 1668.11, 0.0, 'Em aberto');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S266', 153, 9.4, 7.9, 3.7, 84.47, 11, 5, 'APROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S576', 153, 5.6, 5.7, 7.6, 99.68, 0, 1, 'APROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S983', 153, 4.5, 3.5, 8.3, 77.2, 8, 4, 'REPROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Quintino Martins Ribeiro', '10000000154', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Análise e Desenvolvimento de Sistemas', '2026.1', 'Ativo');
+VALUES ('Quintino Martins Ribeiro', '10000000154', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Análise e Desenvolvimento de Sistemas', '2025.2', 'Ativo');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
 VALUES
 (154, 984, 3000, 200, 90);
 INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor_desconto, status_pagamento)
-            VALUES (154, '04/2026', 1524.47, 0.0, 'Aberto');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
+            VALUES (154, '04/2026', 1524.47, 0.0, 'Em aberto');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('T845', 154, 8.4, 6.6, 6.3, 97.25, 2, 1, 'APROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('T302', 154, 8.0, 5.5, 3.7, 71.06, 10, 3, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('T454', 154, 7.0, 8.0, 5.3, 73.79, 9, 3, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
@@ -2639,25 +2639,25 @@ INSERT INTO Situacao_Academica
 VALUES
 (155, 1588, 3000, 200, 140);
 INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor_desconto, status_pagamento)
-            VALUES (155, '04/2026', 1421.56, 0.0, 'Aberto');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
+            VALUES (155, '04/2026', 1421.56, 0.0, 'Em aberto');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S118', 155, 6.7, 3.1, 9.1, 60.23, 29, 1, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S293', 155, 9.1, 6.8, 9.7, 83.37, 12, 4, 'APROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S229', 155, 4.2, 6.0, 3.1, 67.32, 12, 3, 'REPROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Ana Costa Gomes', '10000000156', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Medicina', '2026.1', 'Ativo');
+VALUES ('Ana Costa Gomes', '10000000156', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Medicina', '2024.1', 'Ativo');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
 VALUES
 (156, 945, 3000, 200, 17);
 INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor_desconto, status_pagamento)
-            VALUES (156, '04/2026', 1718.46, 0.0, 'Aberto');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
+            VALUES (156, '04/2026', 1718.46, 0.0, 'Em aberto');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S118', 156, 2.5, 10.0, 3.1, 87.97, 9, 3, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S882', 156, 7.1, 4.7, 4.2, 81.49, 13, 1, 'APROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S802', 156, 7.8, 4.5, 6.7, 77.59, 16, 3, 'APROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S803', 156, 6.3, 6.4, 3.5, 99.84, 0, 2, 'REPROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Lucas Lima Carvalho', '10000000157', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Fisioterapia', '2026.1', 'Formado');
+VALUES ('Lucas Lima Carvalho', '10000000157', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Fisioterapia', '2024.2', 'Formado');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -2669,27 +2669,27 @@ INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor
                         VALUES ('S631', 157, 7.4, 9.5, 5.1, 81.86, 7, 7, 'APROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S820', 157, 4.1, 7.5, 6.3, 72.72, 10, 1, 'REPROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Lara Silva Silva', '10000000158', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Medicina', '2026.1', 'Ativo');
+VALUES ('Lara Silva Silva', '10000000158', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Medicina', '2025.1', 'Ativo');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
 VALUES
 (158, 2200, 3000, 200, 65);
 INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor_desconto, status_pagamento)
-            VALUES (158, '04/2026', 1410.67, 0.0, 'Aberto');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
+            VALUES (158, '04/2026', 1410.67, 0.0, 'Em aberto');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S599', 158, 3.7, 7.2, 4.6, 61.11, 14, 4, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S803', 158, 7.8, 9.8, 7.5, 86.71, 5, 3, 'APROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S623', 158, 5.1, 7.1, 5.2, 83.36, 6, 1, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S538', 158, 6.4, 4.3, 9.5, 72.57, 10, 1, 'REPROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Eduardo Alves Santos', '10000000159', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Fisioterapia', '2026.1', 'Trancado');
+VALUES ('Eduardo Alves Santos', '10000000159', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Fisioterapia', '2025.2', 'Trancado');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
 VALUES
 (159, 637, 3000, 200, 74);
 INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor_desconto, status_pagamento)
-            VALUES (159, '04/2026', 1604.72, 0.0, 'Aberto');
+            VALUES (159, '04/2026', 1604.72, 0.0, 'Em aberto');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
 VALUES ('Samuel Alves Oliveira', '10000000160', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Engenharia de Software', '2026.1', 'Ativo');
 
@@ -2703,19 +2703,19 @@ INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor
                         VALUES ('T759', 160, 3.8, 4.2, 9.9, 70.75, 21, 6, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('T351', 160, 7.2, 3.4, 8.3, 87.91, 4, 7, 'APROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Olivia Carvalho Almeida', '10000000161', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Enfermagem', '2026.1', 'Ativo');
+VALUES ('Olivia Carvalho Almeida', '10000000161', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Enfermagem', '2024.1', 'Ativo');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
 VALUES
 (161, 1992, 3000, 200, 45);
 INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor_desconto, status_pagamento)
-            VALUES (161, '04/2026', 1610.31, 0.0, 'Aberto');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
+            VALUES (161, '04/2026', 1610.31, 0.0, 'Em aberto');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S350', 161, 9.8, 6.4, 9.9, 78.56, 15, 5, 'APROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S599', 161, 9.8, 4.1, 4.1, 99.65, 0, 6, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S770', 161, 7.6, 2.6, 3.1, 60.18, 14, 2, 'REPROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Eduardo Gomes Pereira', '10000000162', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Fisioterapia', '2026.1', 'Ativo');
+VALUES ('Eduardo Gomes Pereira', '10000000162', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Fisioterapia', '2024.2', 'Ativo');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -2727,7 +2727,7 @@ INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor
                         VALUES ('S293', 162, 9.6, 6.4, 6.1, 60.97, 28, 4, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S235', 162, 2.6, 6.0, 9.6, 99.07, 1, 3, 'APROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Carlos Almeida Gomes', '10000000163', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Psicologia', '2026.1', 'Trancado');
+VALUES ('Carlos Almeida Gomes', '10000000163', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Psicologia', '2025.1', 'Trancado');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -2736,7 +2736,7 @@ VALUES
 INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor_desconto, status_pagamento)
             VALUES (163, '04/2026', 1411.07, 0.0, 'Pago');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Eduardo Ribeiro Ribeiro', '10000000164', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Enfermagem', '2026.1', 'Trancado');
+VALUES ('Eduardo Ribeiro Ribeiro', '10000000164', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Enfermagem', '2025.2', 'Trancado');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -2757,7 +2757,7 @@ INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor
                         VALUES ('S603', 165, 4.5, 9.9, 9.9, 99.0, 0, 5, 'APROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S327', 165, 2.8, 2.8, 2.8, 70.26, 11, 3, 'REPROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Lara Gomes Costa', '10000000166', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Fisioterapia', '2026.1', 'Formado');
+VALUES ('Lara Gomes Costa', '10000000166', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Fisioterapia', '2024.1', 'Formado');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -2769,19 +2769,19 @@ INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor
                         VALUES ('S955', 166, 9.6, 6.8, 3.5, 89.3, 8, 8, 'APROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S802', 166, 2.9, 4.4, 6.0, 89.58, 8, 3, 'REPROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Samuel Costa Martins', '10000000167', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Nutrição', '2026.1', 'Ativo');
+VALUES ('Samuel Costa Martins', '10000000167', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Nutrição', '2024.2', 'Ativo');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
 VALUES
 (167, 2231, 3000, 200, 48);
 INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor_desconto, status_pagamento)
-            VALUES (167, '04/2026', 1691.84, 0.0, 'Aberto');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
+            VALUES (167, '04/2026', 1691.84, 0.0, 'Em aberto');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S660', 167, 7.8, 3.5, 9.2, 86.53, 10, 5, 'APROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S811', 167, 3.6, 6.2, 4.8, 76.03, 17, 3, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S350', 167, 2.4, 8.5, 3.4, 68.0, 23, 3, 'REPROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Fernanda Costa Souza', '10000000168', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Psicologia', '2026.1', 'Formado');
+VALUES ('Fernanda Costa Souza', '10000000168', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Psicologia', '2025.1', 'Formado');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -2795,14 +2795,14 @@ INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor
                         VALUES ('S826', 168, 8.5, 5.6, 3.0, 97.87, 2, 3, 'APROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S631', 168, 6.6, 4.0, 2.1, 63.72, 13, 8, 'REPROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Tatiana Pereira Rodrigues', '10000000169', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Medicina', '2026.1', 'Trancado');
+VALUES ('Tatiana Pereira Rodrigues', '10000000169', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Medicina', '2025.2', 'Trancado');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
 VALUES
 (169, 1288, 3000, 200, 94);
 INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor_desconto, status_pagamento)
-            VALUES (169, '04/2026', 1187.17, 0.0, 'Aberto');
+            VALUES (169, '04/2026', 1187.17, 0.0, 'Em aberto');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
 VALUES ('Daniela Carvalho Lima', '10000000170', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Enfermagem', '2026.1', 'Ativo');
 
@@ -2816,7 +2816,7 @@ INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor
                         VALUES ('S203', 170, 8.2, 9.7, 6.8, 79.3, 15, 6, 'APROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S397', 170, 5.8, 5.8, 9.7, 95.89, 3, 3, 'APROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Juliana Santos Gomes', '10000000171', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Engenharia de Software', '2026.1', 'Ativo');
+VALUES ('Juliana Santos Gomes', '10000000171', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Engenharia de Software', '2024.1', 'Ativo');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -2830,7 +2830,7 @@ INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor
                         VALUES ('T759', 171, 10.0, 5.5, 4.8, 86.31, 10, 1, 'APROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('T766', 171, 4.1, 6.2, 4.7, 87.82, 9, 5, 'REPROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Ursula Gomes Almeida', '10000000172', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Medicina', '2026.1', 'Ativo');
+VALUES ('Ursula Gomes Almeida', '10000000172', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Medicina', '2024.2', 'Ativo');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -2843,7 +2843,7 @@ INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor
                         VALUES ('S293', 172, 6.5, 5.0, 4.3, 69.56, 22, 2, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S623', 172, 5.0, 8.8, 5.2, 76.43, 8, 1, 'REPROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Igor Silva Lima', '10000000173', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Análise e Desenvolvimento de Sistemas', '2026.1', 'Ativo');
+VALUES ('Igor Silva Lima', '10000000173', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Análise e Desenvolvimento de Sistemas', '2025.1', 'Ativo');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -2855,14 +2855,14 @@ INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor
                         VALUES ('T273', 173, 7.6, 7.4, 4.1, 76.14, 9, 2, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('T308', 173, 2.2, 2.4, 7.0, 69.5, 11, 4, 'REPROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Mariana Almeida Lima', '10000000174', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Análise e Desenvolvimento de Sistemas', '2026.1', 'Trancado');
+VALUES ('Mariana Almeida Lima', '10000000174', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Análise e Desenvolvimento de Sistemas', '2025.2', 'Trancado');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
 VALUES
 (174, 2259, 3000, 200, 81);
 INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor_desconto, status_pagamento)
-            VALUES (174, '04/2026', 1592.7, 0.0, 'Aberto');
+            VALUES (174, '04/2026', 1592.7, 0.0, 'Em aberto');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
 VALUES ('Juliana Oliveira Oliveira', '10000000175', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Enfermagem', '2026.1', 'Ativo');
 
@@ -2877,38 +2877,38 @@ INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor
                         VALUES ('S803', 175, 9.3, 5.4, 7.5, 64.76, 13, 5, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S600', 175, 3.5, 5.5, 5.6, 72.5, 20, 5, 'REPROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Ana Gomes Silva', '10000000176', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Ciência da Computação', '2026.1', 'Trancado');
+VALUES ('Ana Gomes Silva', '10000000176', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Ciência da Computação', '2024.1', 'Trancado');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
 VALUES
 (176, 2066, 3000, 200, 105);
 INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor_desconto, status_pagamento)
-            VALUES (176, '04/2026', 1019.93, 0.0, 'Aberto');
+            VALUES (176, '04/2026', 1019.93, 0.0, 'Em aberto');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Eduardo Souza Oliveira', '10000000177', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Sistemas de Informação', '2026.1', 'Ativo');
+VALUES ('Eduardo Souza Oliveira', '10000000177', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Sistemas de Informação', '2024.2', 'Ativo');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
 VALUES
 (177, 1955, 3000, 200, 56);
 INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor_desconto, status_pagamento)
-            VALUES (177, '04/2026', 1665.19, 0.0, 'Aberto');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
+            VALUES (177, '04/2026', 1665.19, 0.0, 'Em aberto');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('T822', 177, 6.9, 5.1, 2.9, 72.41, 10, 1, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('T397', 177, 2.2, 6.5, 7.6, 99.18, 1, 3, 'APROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('T593', 177, 4.0, 4.3, 4.4, 60.77, 28, 5, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('T483', 177, 4.6, 2.9, 9.7, 74.03, 9, 5, 'REPROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Xavier Alves Carvalho', '10000000178', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Fisioterapia', '2026.1', 'Trancado');
+VALUES ('Xavier Alves Carvalho', '10000000178', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Fisioterapia', '2025.1', 'Trancado');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
 VALUES
 (178, 1882, 3000, 200, 74);
 INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor_desconto, status_pagamento)
-            VALUES (178, '04/2026', 1699.31, 0.0, 'Aberto');
+            VALUES (178, '04/2026', 1699.31, 0.0, 'Em aberto');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Wagner Oliveira Rodrigues', '10000000179', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Análise e Desenvolvimento de Sistemas', '2026.1', 'Trancado');
+VALUES ('Wagner Oliveira Rodrigues', '10000000179', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Análise e Desenvolvimento de Sistemas', '2025.2', 'Trancado');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -2930,7 +2930,7 @@ INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor
                         VALUES ('T586', 180, 4.3, 4.5, 5.6, 63.0, 27, 1, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('T114', 180, 6.5, 7.9, 8.0, 67.65, 23, 1, 'REPROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Fernanda Rodrigues Lima', '10000000181', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Análise e Desenvolvimento de Sistemas', '2026.1', 'Formado');
+VALUES ('Fernanda Rodrigues Lima', '10000000181', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Análise e Desenvolvimento de Sistemas', '2024.1', 'Formado');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -2943,7 +2943,7 @@ INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor
                         VALUES ('T411', 181, 9.1, 5.3, 8.3, 66.36, 24, 6, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('T481', 181, 3.1, 3.9, 8.0, 76.33, 9, 3, 'REPROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Yasmin Costa Oliveira', '10000000182', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Análise e Desenvolvimento de Sistemas', '2026.1', 'Formado');
+VALUES ('Yasmin Costa Oliveira', '10000000182', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Análise e Desenvolvimento de Sistemas', '2024.2', 'Formado');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -2956,7 +2956,7 @@ INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor
                         VALUES ('T501', 182, 4.6, 5.6, 3.4, 83.91, 6, 5, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('T395', 182, 2.9, 5.9, 6.5, 68.1, 23, 6, 'REPROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Igor Costa Almeida', '10000000183', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Sistemas de Informação', '2026.1', 'Ativo');
+VALUES ('Igor Costa Almeida', '10000000183', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Sistemas de Informação', '2025.1', 'Ativo');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -2970,7 +2970,7 @@ INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor
                         VALUES ('T705', 183, 4.7, 7.6, 8.3, 65.96, 25, 3, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('T171', 183, 5.4, 3.2, 9.0, 70.04, 22, 3, 'REPROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Ana Carvalho Santos', '10000000184', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Nutrição', '2026.1', 'Ativo');
+VALUES ('Ana Carvalho Santos', '10000000184', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Nutrição', '2025.2', 'Ativo');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -2995,7 +2995,7 @@ INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor
                         VALUES ('S631', 185, 9.3, 7.9, 9.0, 87.65, 4, 1, 'APROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S397', 185, 6.8, 9.0, 3.5, 94.33, 4, 2, 'APROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Gabriel Gomes Ferreira', '10000000186', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Sistemas de Informação', '2026.1', 'Formado');
+VALUES ('Gabriel Gomes Ferreira', '10000000186', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Sistemas de Informação', '2024.1', 'Formado');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -3007,7 +3007,7 @@ INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor
                         VALUES ('T222', 186, 5.4, 5.8, 7.7, 74.64, 18, 5, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('T497', 186, 4.2, 2.7, 7.6, 84.39, 11, 2, 'APROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Lucas Carvalho Pereira', '10000000187', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Medicina', '2026.1', 'Ativo');
+VALUES ('Lucas Carvalho Pereira', '10000000187', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Medicina', '2024.2', 'Ativo');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -3020,7 +3020,7 @@ INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor
                         VALUES ('S660', 187, 3.0, 9.9, 8.2, 99.37, 0, 2, 'APROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S333', 187, 6.7, 9.2, 6.4, 72.04, 20, 2, 'REPROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Daniela Carvalho Oliveira', '10000000188', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Medicina', '2026.1', 'Ativo');
+VALUES ('Daniela Carvalho Oliveira', '10000000188', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Medicina', '2025.1', 'Ativo');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -3033,14 +3033,14 @@ INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor
                         VALUES ('S981', 188, 9.2, 6.2, 7.2, 82.35, 13, 7, 'APROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S811', 188, 9.4, 5.8, 7.1, 74.72, 18, 8, 'REPROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Lucas Gomes Carvalho', '10000000189', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Sistemas de Informação', '2026.1', 'Ativo');
+VALUES ('Lucas Gomes Carvalho', '10000000189', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Sistemas de Informação', '2025.2', 'Ativo');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
 VALUES
 (189, 690, 3000, 200, 115);
 INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor_desconto, status_pagamento)
-            VALUES (189, '04/2026', 1724.15, 0.0, 'Aberto');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
+            VALUES (189, '04/2026', 1724.15, 0.0, 'Em aberto');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('T360', 189, 6.3, 7.0, 6.9, 80.69, 7, 1, 'APROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('T766', 189, 7.4, 4.7, 9.6, 64.62, 25, 2, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('T970', 189, 9.8, 5.6, 2.3, 78.94, 8, 1, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
@@ -3058,7 +3058,7 @@ INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor
                         VALUES ('S229', 190, 6.3, 6.1, 6.4, 99.93, 0, 5, 'APROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S576', 190, 9.3, 6.0, 9.1, 89.92, 4, 5, 'APROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Helena Alves Ribeiro', '10000000191', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Fisioterapia', '2026.1', 'Ativo');
+VALUES ('Helena Alves Ribeiro', '10000000191', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Fisioterapia', '2024.1', 'Ativo');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -3070,7 +3070,7 @@ INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor
                         VALUES ('S802', 191, 2.1, 9.9, 6.2, 97.35, 2, 4, 'APROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S327', 191, 3.4, 4.8, 7.5, 86.21, 5, 4, 'REPROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Tiago Ferreira Rodrigues', '10000000192', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Fisioterapia', '2026.1', 'Ativo');
+VALUES ('Tiago Ferreira Rodrigues', '10000000192', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Fisioterapia', '2024.2', 'Ativo');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -3083,7 +3083,7 @@ INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor
                         VALUES ('S599', 192, 9.8, 7.2, 7.0, 81.06, 7, 8, 'APROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S623', 192, 9.1, 6.2, 7.4, 92.54, 3, 3, 'APROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Xavier Silva Ribeiro', '10000000193', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Nutrição', '2026.1', 'Trancado');
+VALUES ('Xavier Silva Ribeiro', '10000000193', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Nutrição', '2025.1', 'Trancado');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -3092,14 +3092,14 @@ VALUES
 INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor_desconto, status_pagamento)
             VALUES (193, '04/2026', 1774.35, 0.0, 'Atrasado');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Zeca Costa Costa', '10000000194', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Ciência da Computação', '2026.1', 'Ativo');
+VALUES ('Zeca Costa Costa', '10000000194', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Ciência da Computação', '2025.2', 'Ativo');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
 VALUES
 (194, 2754, 3000, 200, 139);
 INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor_desconto, status_pagamento)
-            VALUES (194, '04/2026', 1489.12, 0.0, 'Aberto');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
+            VALUES (194, '04/2026', 1489.12, 0.0, 'Em aberto');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('T395', 194, 7.7, 2.1, 8.7, 62.61, 27, 2, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('T742', 194, 9.3, 2.3, 4.8, 90.8, 3, 4, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('T714', 194, 7.4, 9.5, 5.1, 69.92, 11, 6, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
@@ -3117,7 +3117,7 @@ INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor
                         VALUES ('S490', 195, 7.0, 5.6, 8.6, 90.41, 3, 1, 'APROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S538', 195, 9.9, 7.5, 9.1, 66.99, 12, 1, 'REPROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Eduardo Silva Souza', '10000000196', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Nutrição', '2026.1', 'Ativo');
+VALUES ('Eduardo Silva Souza', '10000000196', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Nutrição', '2024.1', 'Ativo');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -3130,7 +3130,7 @@ INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor
                         VALUES ('S486', 196, 6.5, 5.7, 6.4, 64.26, 26, 5, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S340', 196, 3.9, 8.7, 5.5, 93.16, 5, 2, 'APROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Ursula Oliveira Almeida', '10000000197', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Análise e Desenvolvimento de Sistemas', '2026.1', 'Ativo');
+VALUES ('Ursula Oliveira Almeida', '10000000197', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Análise e Desenvolvimento de Sistemas', '2024.2', 'Ativo');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -3142,16 +3142,16 @@ INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor
                         VALUES ('T250', 197, 8.4, 3.1, 8.7, 82.66, 12, 1, 'APROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('T734', 197, 2.2, 3.6, 3.4, 66.22, 24, 7, 'REPROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Samuel Santos Rodrigues', '10000000198', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Farmácia', '2026.1', 'Trancado');
+VALUES ('Samuel Santos Rodrigues', '10000000198', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Farmácia', '2025.1', 'Trancado');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
 VALUES
 (198, 3, 3000, 200, 170);
 INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor_desconto, status_pagamento)
-            VALUES (198, '04/2026', 1198.91, 0.0, 'Aberto');
+            VALUES (198, '04/2026', 1198.91, 0.0, 'Em aberto');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Tatiana Lima Carvalho', '10000000199', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Fisioterapia', '2026.1', 'Trancado');
+VALUES ('Tatiana Lima Carvalho', '10000000199', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Fisioterapia', '2025.2', 'Trancado');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -3167,9 +3167,9 @@ INSERT INTO Situacao_Academica
 VALUES
 (200, 67, 3000, 200, 118);
 INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor_desconto, status_pagamento)
-            VALUES (200, '04/2026', 1033.96, 0.0, 'Aberto');
+            VALUES (200, '04/2026', 1033.96, 0.0, 'Em aberto');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Juliana Lima Lima', '10000000201', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Nutrição', '2026.1', 'Ativo');
+VALUES ('Juliana Lima Lima', '10000000201', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Nutrição', '2024.1', 'Ativo');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -3181,7 +3181,7 @@ INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor
                         VALUES ('S703', 201, 6.0, 7.6, 4.6, 89.11, 8, 1, 'APROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S603', 201, 8.0, 3.6, 10.0, 89.48, 4, 1, 'APROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Tiago Costa Alves', '10000000202', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Psicologia', '2026.1', 'Ativo');
+VALUES ('Tiago Costa Alves', '10000000202', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Psicologia', '2024.2', 'Ativo');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -3194,7 +3194,7 @@ INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor
                         VALUES ('S538', 202, 6.7, 6.4, 6.9, 93.95, 2, 1, 'APROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S703', 202, 3.7, 5.6, 4.4, 60.42, 28, 1, 'REPROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Bruno Pereira Ferreira', '10000000203', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Medicina', '2026.1', 'Ativo');
+VALUES ('Bruno Pereira Ferreira', '10000000203', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Medicina', '2025.1', 'Ativo');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -3206,7 +3206,7 @@ INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor
                         VALUES ('S600', 203, 3.0, 5.6, 9.9, 73.31, 19, 1, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S981', 203, 6.8, 5.5, 4.4, 96.6, 2, 5, 'APROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Tiago Pereira Silva', '10000000204', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Nutrição', '2026.1', 'Ativo');
+VALUES ('Tiago Pereira Silva', '10000000204', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Nutrição', '2025.2', 'Ativo');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -3232,7 +3232,7 @@ INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor
                         VALUES ('S882', 205, 2.5, 5.1, 10.0, 84.42, 11, 1, 'APROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S118', 205, 4.3, 2.3, 6.2, 79.09, 15, 4, 'REPROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Zeca Carvalho Ribeiro', '10000000206', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Sistemas de Informação', '2026.1', 'Ativo');
+VALUES ('Zeca Carvalho Ribeiro', '10000000206', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Sistemas de Informação', '2024.1', 'Ativo');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -3244,7 +3244,7 @@ INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor
                         VALUES ('T433', 206, 9.4, 7.4, 2.1, 60.24, 14, 3, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('T445', 206, 9.7, 4.3, 5.1, 88.89, 4, 3, 'APROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Quintino Ferreira Ferreira', '10000000207', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Análise e Desenvolvimento de Sistemas', '2026.1', 'Ativo');
+VALUES ('Quintino Ferreira Ferreira', '10000000207', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Análise e Desenvolvimento de Sistemas', '2024.2', 'Ativo');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -3257,7 +3257,7 @@ INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor
                         VALUES ('T579', 207, 7.4, 7.0, 9.6, 86.62, 10, 1, 'APROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('T714', 207, 9.4, 5.7, 8.8, 99.56, 0, 2, 'APROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Samuel Gomes Silva', '10000000208', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Medicina', '2026.1', 'Formado');
+VALUES ('Samuel Gomes Silva', '10000000208', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Medicina', '2025.1', 'Formado');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -3269,7 +3269,7 @@ INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor
                         VALUES ('S631', 208, 8.5, 2.1, 5.9, 80.55, 7, 8, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S961', 208, 7.6, 8.2, 9.5, 94.57, 2, 6, 'APROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Helena Rodrigues Ribeiro', '10000000209', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Farmácia', '2026.1', 'Ativo');
+VALUES ('Helena Rodrigues Ribeiro', '10000000209', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Farmácia', '2025.2', 'Ativo');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -3297,33 +3297,33 @@ INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor
                         VALUES ('T622', 210, 8.4, 3.9, 6.6, 71.54, 20, 1, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('T607', 210, 5.1, 8.9, 2.6, 85.01, 11, 1, 'REPROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Carlos Gomes Pereira', '10000000211', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Ciência da Computação', '2026.1', 'Ativo');
+VALUES ('Carlos Gomes Pereira', '10000000211', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Ciência da Computação', '2024.1', 'Ativo');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
 VALUES
 (211, 2546, 3000, 200, 84);
 INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor_desconto, status_pagamento)
-            VALUES (211, '04/2026', 1586.07, 0.0, 'Aberto');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
+            VALUES (211, '04/2026', 1586.07, 0.0, 'Em aberto');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('T411', 211, 3.8, 4.7, 7.1, 62.38, 27, 6, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('T308', 211, 4.2, 8.3, 10.0, 61.24, 14, 6, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('T934', 211, 6.0, 7.6, 6.7, 88.21, 4, 3, 'APROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('T501', 211, 4.7, 9.0, 5.8, 70.35, 11, 5, 'REPROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Wagner Ferreira Santos', '10000000212', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Ciência da Computação', '2026.1', 'Ativo');
+VALUES ('Wagner Ferreira Santos', '10000000212', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Ciência da Computação', '2024.2', 'Ativo');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
 VALUES
 (212, 2361, 3000, 200, 179);
 INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor_desconto, status_pagamento)
-            VALUES (212, '04/2026', 1273.16, 0.0, 'Aberto');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
+            VALUES (212, '04/2026', 1273.16, 0.0, 'Em aberto');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('T858', 212, 8.8, 2.4, 6.8, 75.21, 9, 7, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('T395', 212, 9.9, 6.7, 7.4, 68.7, 23, 1, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('T501', 212, 5.2, 3.8, 2.1, 82.97, 6, 6, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('T622', 212, 8.1, 6.6, 3.2, 61.7, 28, 2, 'REPROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Helena Martins Carvalho', '10000000213', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Psicologia', '2026.1', 'Trancado');
+VALUES ('Helena Martins Carvalho', '10000000213', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Psicologia', '2025.1', 'Trancado');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -3332,7 +3332,7 @@ VALUES
 INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor_desconto, status_pagamento)
             VALUES (213, '04/2026', 1327.52, 0.0, 'Pago');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Pedro Pereira Rodrigues', '10000000214', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Medicina', '2026.1', 'Ativo');
+VALUES ('Pedro Pereira Rodrigues', '10000000214', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Medicina', '2025.2', 'Ativo');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -3352,13 +3352,13 @@ INSERT INTO Situacao_Academica
 VALUES
 (215, 1032, 3000, 200, 53);
 INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor_desconto, status_pagamento)
-            VALUES (215, '04/2026', 1652.46, 0.0, 'Aberto');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
+            VALUES (215, '04/2026', 1652.46, 0.0, 'Em aberto');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S235', 215, 9.7, 6.7, 4.4, 76.13, 17, 2, 'APROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S112', 215, 2.5, 8.3, 7.8, 86.71, 10, 3, 'APROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S703', 215, 8.0, 5.9, 6.0, 94.91, 4, 1, 'APROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S229', 215, 3.1, 3.1, 5.9, 77.69, 8, 3, 'REPROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Pedro Costa Alves', '10000000216', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Sistemas de Informação', '2026.1', 'Formado');
+VALUES ('Pedro Costa Alves', '10000000216', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Sistemas de Informação', '2024.1', 'Formado');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -3370,7 +3370,7 @@ INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor
                         VALUES ('T324', 216, 3.1, 5.1, 4.7, 84.42, 6, 3, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('T250', 216, 8.3, 2.9, 3.7, 78.51, 15, 3, 'REPROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Fernanda Rodrigues Carvalho', '10000000217', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Ciência da Computação', '2026.1', 'Trancado');
+VALUES ('Fernanda Rodrigues Carvalho', '10000000217', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Ciência da Computação', '2024.2', 'Trancado');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -3379,7 +3379,7 @@ VALUES
 INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor_desconto, status_pagamento)
             VALUES (217, '04/2026', 1223.82, 0.0, 'Atrasado');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Zeca Rodrigues Costa', '10000000218', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Fisioterapia', '2026.1', 'Ativo');
+VALUES ('Zeca Rodrigues Costa', '10000000218', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Fisioterapia', '2025.1', 'Ativo');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -3392,7 +3392,7 @@ INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor
                         VALUES ('S112', 218, 3.6, 6.1, 8.6, 60.58, 28, 1, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S293', 218, 9.3, 9.6, 5.8, 88.25, 8, 3, 'APROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Tiago Almeida Costa', '10000000219', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Nutrição', '2026.1', 'Formado');
+VALUES ('Tiago Almeida Costa', '10000000219', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Nutrição', '2025.2', 'Formado');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -3411,12 +3411,12 @@ INSERT INTO Situacao_Academica
 VALUES
 (220, 893, 3000, 200, 39);
 INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor_desconto, status_pagamento)
-            VALUES (220, '04/2026', 1568.63, 0.0, 'Aberto');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
+            VALUES (220, '04/2026', 1568.63, 0.0, 'Em aberto');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('T247', 220, 3.7, 9.8, 8.3, 99.29, 0, 2, 'APROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('T933', 220, 7.8, 3.2, 4.9, 90.63, 3, 2, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('T783', 220, 8.9, 2.7, 7.0, 90.75, 3, 2, 'APROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Carlos Silva Lima', '10000000221', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Sistemas de Informação', '2026.1', 'Formado');
+VALUES ('Carlos Silva Lima', '10000000221', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Sistemas de Informação', '2024.1', 'Formado');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -3430,16 +3430,16 @@ INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor
                         VALUES ('T349', 221, 8.8, 2.8, 2.3, 73.23, 10, 4, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('T687', 221, 8.6, 8.0, 2.5, 97.33, 1, 6, 'REPROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Quintino Rodrigues Lima', '10000000222', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Fisioterapia', '2026.1', 'Trancado');
+VALUES ('Quintino Rodrigues Lima', '10000000222', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Fisioterapia', '2024.2', 'Trancado');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
 VALUES
 (222, 2358, 3000, 200, 107);
 INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor_desconto, status_pagamento)
-            VALUES (222, '04/2026', 1135.88, 0.0, 'Aberto');
+            VALUES (222, '04/2026', 1135.88, 0.0, 'Em aberto');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Quintino Rodrigues Santos', '10000000223', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Nutrição', '2026.1', 'Ativo');
+VALUES ('Quintino Rodrigues Santos', '10000000223', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Nutrição', '2025.1', 'Ativo');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -3452,14 +3452,14 @@ INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor
                         VALUES ('S490', 223, 4.2, 5.0, 2.1, 96.64, 1, 7, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S603', 223, 9.5, 7.7, 8.4, 97.59, 1, 4, 'APROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Zeca Carvalho Almeida', '10000000224', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Medicina', '2026.1', 'Trancado');
+VALUES ('Zeca Carvalho Almeida', '10000000224', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Medicina', '2025.2', 'Trancado');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
 VALUES
 (224, 2409, 3000, 200, 47);
 INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor_desconto, status_pagamento)
-            VALUES (224, '04/2026', 1460.72, 0.0, 'Aberto');
+            VALUES (224, '04/2026', 1460.72, 0.0, 'Em aberto');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
 VALUES ('Quintino Oliveira Ribeiro', '10000000225', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Fisioterapia', '2026.1', 'Ativo');
 
@@ -3468,14 +3468,14 @@ INSERT INTO Situacao_Academica
 VALUES
 (225, 1975, 3000, 200, 8);
 INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor_desconto, status_pagamento)
-            VALUES (225, '04/2026', 976.34, 0.0, 'Aberto');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
+            VALUES (225, '04/2026', 976.34, 0.0, 'Em aberto');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S576', 225, 2.5, 3.5, 4.9, 83.58, 6, 4, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S882', 225, 3.6, 4.3, 4.7, 86.02, 10, 6, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S803', 225, 5.5, 2.5, 3.5, 92.29, 3, 6, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S397', 225, 7.9, 2.7, 5.0, 66.2, 24, 6, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S820', 225, 9.2, 7.4, 8.0, 83.43, 6, 5, 'APROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Pedro Martins Lima', '10000000226', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Farmácia', '2026.1', 'Formado');
+VALUES ('Pedro Martins Lima', '10000000226', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Farmácia', '2024.1', 'Formado');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -3488,7 +3488,7 @@ INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor
                         VALUES ('S333', 226, 5.8, 6.8, 7.0, 79.15, 15, 3, 'APROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S266', 226, 8.8, 5.0, 9.8, 69.09, 22, 1, 'REPROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Ana Ribeiro Gomes', '10000000227', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Enfermagem', '2026.1', 'Trancado');
+VALUES ('Ana Ribeiro Gomes', '10000000227', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Enfermagem', '2024.2', 'Trancado');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -3497,7 +3497,7 @@ VALUES
 INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor_desconto, status_pagamento)
             VALUES (227, '04/2026', 1025.63, 0.0, 'Pago');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Samuel Rodrigues Santos', '10000000228', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Psicologia', '2026.1', 'Formado');
+VALUES ('Samuel Rodrigues Santos', '10000000228', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Psicologia', '2025.1', 'Formado');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -3510,7 +3510,7 @@ INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor
                         VALUES ('S826', 228, 7.7, 9.5, 9.6, 70.65, 21, 8, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S423', 228, 3.2, 9.2, 6.1, 93.9, 4, 6, 'APROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Pedro Gomes Rodrigues', '10000000229', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Sistemas de Informação', '2026.1', 'Ativo');
+VALUES ('Pedro Gomes Rodrigues', '10000000229', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Sistemas de Informação', '2025.2', 'Ativo');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -3536,33 +3536,33 @@ INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor
                         VALUES ('T734', 230, 9.0, 8.2, 4.9, 88.4, 8, 2, 'APROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('T433', 230, 9.3, 6.8, 2.8, 82.67, 6, 5, 'REPROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Daniela Santos Santos', '10000000231', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Engenharia de Software', '2026.1', 'Ativo');
+VALUES ('Daniela Santos Santos', '10000000231', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Engenharia de Software', '2024.1', 'Ativo');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
 VALUES
 (231, 1958, 3000, 200, 70);
 INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor_desconto, status_pagamento)
-            VALUES (231, '04/2026', 1765.6, 0.0, 'Aberto');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
+            VALUES (231, '04/2026', 1765.6, 0.0, 'Em aberto');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('T845', 231, 6.6, 4.9, 9.5, 80.93, 14, 5, 'APROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('T273', 231, 6.7, 2.6, 9.0, 69.12, 11, 5, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('T308', 231, 5.0, 8.3, 8.1, 79.94, 7, 6, 'REPROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Igor Silva Ferreira', '10000000232', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Enfermagem', '2026.1', 'Ativo');
+VALUES ('Igor Silva Ferreira', '10000000232', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Enfermagem', '2024.2', 'Ativo');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
 VALUES
 (232, 1144, 3000, 200, 37);
 INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor_desconto, status_pagamento)
-            VALUES (232, '04/2026', 1370.45, 0.0, 'Aberto');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
+            VALUES (232, '04/2026', 1370.45, 0.0, 'Em aberto');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S423', 232, 6.6, 2.4, 7.0, 74.42, 18, 2, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S990', 232, 5.6, 3.3, 8.6, 63.14, 27, 3, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S333', 232, 3.5, 2.9, 9.9, 63.45, 26, 3, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S486', 232, 8.5, 9.2, 4.7, 76.76, 17, 1, 'APROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S882', 232, 3.0, 4.2, 7.6, 98.97, 1, 1, 'APROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Lara Souza Costa', '10000000233', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Nutrição', '2026.1', 'Ativo');
+VALUES ('Lara Souza Costa', '10000000233', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Nutrição', '2025.1', 'Ativo');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -3574,14 +3574,14 @@ INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor
                         VALUES ('S587', 233, 9.9, 4.9, 3.5, 74.88, 9, 2, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S955', 233, 8.5, 4.3, 5.6, 80.42, 14, 2, 'APROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Ursula Souza Costa', '10000000234', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Fisioterapia', '2026.1', 'Trancado');
+VALUES ('Ursula Souza Costa', '10000000234', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Fisioterapia', '2025.2', 'Trancado');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
 VALUES
 (234, 378, 3000, 200, 91);
 INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor_desconto, status_pagamento)
-            VALUES (234, '04/2026', 1574.99, 0.0, 'Aberto');
+            VALUES (234, '04/2026', 1574.99, 0.0, 'Em aberto');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
 VALUES ('Ana Souza Oliveira', '10000000235', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Enfermagem', '2026.1', 'Ativo');
 
@@ -3590,26 +3590,26 @@ INSERT INTO Situacao_Academica
 VALUES
 (235, 1380, 3000, 200, 176);
 INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor_desconto, status_pagamento)
-            VALUES (235, '04/2026', 1778.43, 0.0, 'Aberto');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
+            VALUES (235, '04/2026', 1778.43, 0.0, 'Em aberto');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S981', 235, 3.3, 6.5, 9.2, 63.24, 26, 1, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S955', 235, 8.9, 3.5, 5.0, 99.45, 0, 4, 'APROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S623', 235, 9.9, 2.3, 8.4, 65.07, 13, 3, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S397', 235, 9.2, 5.0, 4.4, 99.06, 1, 2, 'APROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Daniela Gomes Ribeiro', '10000000236', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Psicologia', '2026.1', 'Ativo');
+VALUES ('Daniela Gomes Ribeiro', '10000000236', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Psicologia', '2024.1', 'Ativo');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
 VALUES
 (236, 2439, 3000, 200, 9);
 INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor_desconto, status_pagamento)
-            VALUES (236, '04/2026', 1162.51, 0.0, 'Aberto');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
+            VALUES (236, '04/2026', 1162.51, 0.0, 'Em aberto');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S235', 236, 8.2, 6.4, 8.4, 87.97, 9, 4, 'APROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S755', 236, 2.9, 2.1, 4.9, 89.12, 8, 2, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S766', 236, 3.5, 9.7, 9.5, 66.46, 12, 2, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S882', 236, 2.6, 8.4, 7.7, 94.92, 4, 1, 'APROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Bruno Oliveira Lima', '10000000237', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Análise e Desenvolvimento de Sistemas', '2026.1', 'Ativo');
+VALUES ('Bruno Oliveira Lima', '10000000237', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Análise e Desenvolvimento de Sistemas', '2024.2', 'Ativo');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -3622,7 +3622,7 @@ INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor
                         VALUES ('T481', 237, 9.8, 2.7, 4.8, 88.02, 4, 1, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('T166', 237, 2.9, 6.7, 7.6, 93.39, 2, 1, 'APROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Lara Ferreira Costa', '10000000238', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Medicina', '2026.1', 'Trancado');
+VALUES ('Lara Ferreira Costa', '10000000238', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Medicina', '2025.1', 'Trancado');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -3631,7 +3631,7 @@ VALUES
 INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor_desconto, status_pagamento)
             VALUES (238, '04/2026', 1255.27, 0.0, 'Atrasado');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Nicolas Santos Ferreira', '10000000239', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Nutrição', '2026.1', 'Ativo');
+VALUES ('Nicolas Santos Ferreira', '10000000239', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Nutrição', '2025.2', 'Ativo');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -3655,7 +3655,7 @@ INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor
                         VALUES ('T551', 240, 9.6, 6.3, 5.5, 69.05, 22, 3, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('T322', 240, 6.0, 8.7, 2.3, 70.37, 21, 1, 'REPROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Quintino Pereira Santos', '10000000241', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Análise e Desenvolvimento de Sistemas', '2026.1', 'Formado');
+VALUES ('Quintino Pereira Santos', '10000000241', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Análise e Desenvolvimento de Sistemas', '2024.1', 'Formado');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -3667,19 +3667,19 @@ INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor
                         VALUES ('T431', 241, 5.9, 7.4, 7.6, 73.45, 10, 8, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('T237', 241, 7.2, 6.4, 2.6, 82.42, 13, 2, 'REPROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Bruno Pereira Ribeiro', '10000000242', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Farmácia', '2026.1', 'Ativo');
+VALUES ('Bruno Pereira Ribeiro', '10000000242', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Farmácia', '2024.2', 'Ativo');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
 VALUES
 (242, 1480, 3000, 200, 137);
 INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor_desconto, status_pagamento)
-            VALUES (242, '04/2026', 1774.69, 0.0, 'Aberto');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
+            VALUES (242, '04/2026', 1774.69, 0.0, 'Em aberto');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S961', 242, 3.1, 4.6, 4.8, 86.45, 5, 2, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S983', 242, 7.7, 6.6, 2.2, 63.88, 13, 2, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S599', 242, 3.9, 4.1, 9.8, 88.25, 4, 2, 'APROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Vinicius Rodrigues Costa', '10000000243', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Sistemas de Informação', '2026.1', 'Ativo');
+VALUES ('Vinicius Rodrigues Costa', '10000000243', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Sistemas de Informação', '2025.1', 'Ativo');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -3692,7 +3692,7 @@ INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor
                         VALUES ('T466', 243, 3.3, 8.4, 8.2, 76.42, 8, 1, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('T646', 243, 8.9, 6.0, 2.2, 94.26, 4, 1, 'REPROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Yasmin Pereira Pereira', '10000000244', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Fisioterapia', '2026.1', 'Trancado');
+VALUES ('Yasmin Pereira Pereira', '10000000244', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Fisioterapia', '2025.2', 'Trancado');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -3708,13 +3708,13 @@ INSERT INTO Situacao_Academica
 VALUES
 (245, 2882, 3000, 200, 169);
 INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor_desconto, status_pagamento)
-            VALUES (245, '04/2026', 1072.83, 0.0, 'Aberto');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
+            VALUES (245, '04/2026', 1072.83, 0.0, 'Em aberto');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('T360', 245, 8.9, 7.7, 5.6, 61.09, 14, 4, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('T431', 245, 7.4, 7.9, 2.4, 92.86, 3, 4, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('T694', 245, 2.9, 2.0, 6.2, 94.19, 2, 6, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('T218', 245, 7.3, 6.1, 7.8, 75.03, 9, 2, 'REPROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Ursula Santos Gomes', '10000000246', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Psicologia', '2026.1', 'Formado');
+VALUES ('Ursula Santos Gomes', '10000000246', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Psicologia', '2024.1', 'Formado');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -3727,7 +3727,7 @@ INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor
                         VALUES ('S266', 246, 6.2, 3.4, 9.2, 64.71, 25, 5, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S293', 246, 4.4, 8.9, 3.6, 83.24, 12, 2, 'APROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Yasmin Ribeiro Costa', '10000000247', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Psicologia', '2026.1', 'Formado');
+VALUES ('Yasmin Ribeiro Costa', '10000000247', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Psicologia', '2024.2', 'Formado');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -3740,7 +3740,7 @@ INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor
                         VALUES ('S350', 247, 9.4, 9.0, 8.3, 93.88, 4, 1, 'APROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S826', 247, 4.0, 4.0, 2.7, 84.95, 11, 4, 'REPROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Yasmin Souza Alves', '10000000248', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Análise e Desenvolvimento de Sistemas', '2026.1', 'Trancado');
+VALUES ('Yasmin Souza Alves', '10000000248', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Análise e Desenvolvimento de Sistemas', '2025.1', 'Trancado');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -3749,14 +3749,14 @@ VALUES
 INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor_desconto, status_pagamento)
             VALUES (248, '04/2026', 1555.37, 0.0, 'Pago');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Ursula Alves Lima', '10000000249', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Enfermagem', '2026.1', 'Ativo');
+VALUES ('Ursula Alves Lima', '10000000249', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Enfermagem', '2025.2', 'Ativo');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
 VALUES
 (249, 2855, 3000, 200, 5);
 INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor_desconto, status_pagamento)
-            VALUES (249, '04/2026', 1189.58, 0.0, 'Aberto');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
+            VALUES (249, '04/2026', 1189.58, 0.0, 'Em aberto');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S576', 249, 3.1, 9.8, 3.9, 63.13, 13, 3, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S266', 249, 8.1, 9.0, 6.9, 69.97, 22, 4, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S327', 249, 4.5, 5.0, 6.2, 88.06, 4, 7, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
@@ -3775,7 +3775,7 @@ INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor
                         VALUES ('T387', 250, 9.5, 6.3, 3.2, 76.02, 17, 1, 'APROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('T812', 250, 9.4, 4.7, 7.1, 65.53, 25, 7, 'REPROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Olivia Santos Ferreira', '10000000251', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Enfermagem', '2026.1', 'Ativo');
+VALUES ('Olivia Santos Ferreira', '10000000251', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Enfermagem', '2024.1', 'Ativo');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -3789,7 +3789,7 @@ INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor
                         VALUES ('S990', 251, 3.9, 3.1, 3.9, 94.87, 4, 5, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S803', 251, 8.8, 4.1, 7.9, 82.27, 6, 1, 'APROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Juliana Lima Santos', '10000000252', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Fisioterapia', '2026.1', 'Formado');
+VALUES ('Juliana Lima Santos', '10000000252', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Fisioterapia', '2024.2', 'Formado');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -3801,7 +3801,7 @@ INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor
                         VALUES ('S203', 252, 7.7, 5.0, 4.7, 61.38, 28, 4, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S955', 252, 2.6, 4.0, 6.3, 67.51, 23, 5, 'REPROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Ana Costa Costa', '10000000253', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Engenharia de Software', '2026.1', 'Ativo');
+VALUES ('Ana Costa Costa', '10000000253', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Engenharia de Software', '2025.1', 'Ativo');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -3813,7 +3813,7 @@ INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor
                         VALUES ('T403', 253, 8.7, 7.1, 8.0, 66.15, 24, 1, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('T294', 253, 7.2, 4.7, 6.0, 64.22, 13, 2, 'REPROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Tiago Rodrigues Santos', '10000000254', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Nutrição', '2026.1', 'Ativo');
+VALUES ('Tiago Rodrigues Santos', '10000000254', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Nutrição', '2025.2', 'Ativo');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -3839,7 +3839,7 @@ INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor
                         VALUES ('S599', 255, 4.2, 3.7, 4.0, 65.04, 13, 3, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S293', 255, 7.9, 3.0, 3.1, 82.75, 12, 8, 'REPROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Lucas Alves Ribeiro', '10000000256', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Medicina', '2026.1', 'Ativo');
+VALUES ('Lucas Alves Ribeiro', '10000000256', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Medicina', '2024.1', 'Ativo');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -3852,7 +3852,7 @@ INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor
                         VALUES ('S631', 256, 8.4, 8.3, 9.9, 91.75, 3, 2, 'APROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S235', 256, 5.8, 4.1, 9.7, 89.41, 8, 3, 'APROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Zeca Souza Alves', '10000000257', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Fisioterapia', '2026.1', 'Ativo');
+VALUES ('Zeca Souza Alves', '10000000257', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Fisioterapia', '2024.2', 'Ativo');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -3864,7 +3864,7 @@ INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor
                         VALUES ('S955', 257, 6.6, 4.8, 5.1, 84.54, 11, 5, 'APROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S660', 257, 6.5, 4.8, 2.7, 89.65, 7, 7, 'REPROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Wagner Almeida Almeida', '10000000258', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Enfermagem', '2026.1', 'Formado');
+VALUES ('Wagner Almeida Almeida', '10000000258', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Enfermagem', '2025.1', 'Formado');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -3876,7 +3876,7 @@ INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor
                         VALUES ('S703', 258, 2.1, 7.4, 3.7, 80.46, 14, 1, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S587', 258, 8.7, 2.4, 4.7, 71.86, 10, 7, 'REPROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Lara Ferreira Carvalho', '10000000259', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Farmácia', '2026.1', 'Ativo');
+VALUES ('Lara Ferreira Carvalho', '10000000259', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Farmácia', '2025.2', 'Ativo');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -3902,7 +3902,7 @@ INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor
                         VALUES ('S229', 260, 3.2, 9.4, 4.0, 78.15, 8, 5, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S820', 260, 4.5, 6.9, 4.9, 75.11, 9, 7, 'REPROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Olivia Pereira Oliveira', '10000000261', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Ciência da Computação', '2026.1', 'Trancado');
+VALUES ('Olivia Pereira Oliveira', '10000000261', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Ciência da Computação', '2024.1', 'Trancado');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -3911,7 +3911,7 @@ VALUES
 INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor_desconto, status_pagamento)
             VALUES (261, '04/2026', 1332.07, 0.0, 'Atrasado');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Eduardo Almeida Gomes', '10000000262', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Engenharia de Software', '2026.1', 'Ativo');
+VALUES ('Eduardo Almeida Gomes', '10000000262', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Engenharia de Software', '2024.2', 'Ativo');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -3924,7 +3924,7 @@ INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor
                         VALUES ('T247', 262, 9.6, 3.2, 6.3, 83.12, 6, 6, 'APROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('T934', 262, 9.6, 5.2, 5.0, 76.14, 9, 4, 'REPROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Quintino Carvalho Pereira', '10000000263', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Farmácia', '2026.1', 'Ativo');
+VALUES ('Quintino Carvalho Pereira', '10000000263', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Farmácia', '2025.1', 'Ativo');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -3936,14 +3936,14 @@ INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor
                         VALUES ('S293', 263, 8.7, 6.3, 4.8, 66.05, 24, 2, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S770', 263, 2.3, 4.2, 7.6, 98.56, 1, 6, 'REPROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Juliana Ribeiro Oliveira', '10000000264', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Ciência da Computação', '2026.1', 'Trancado');
+VALUES ('Juliana Ribeiro Oliveira', '10000000264', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Ciência da Computação', '2025.2', 'Trancado');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
 VALUES
 (264, 950, 3000, 200, 86);
 INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor_desconto, status_pagamento)
-            VALUES (264, '04/2026', 1345.71, 0.0, 'Aberto');
+            VALUES (264, '04/2026', 1345.71, 0.0, 'Em aberto');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
 VALUES ('Helena Lima Pereira', '10000000265', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Nutrição', '2026.1', 'Trancado');
 
@@ -3954,7 +3954,7 @@ VALUES
 INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor_desconto, status_pagamento)
             VALUES (265, '04/2026', 981.16, 0.0, 'Atrasado');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Olivia Alves Silva', '10000000266', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Medicina', '2026.1', 'Ativo');
+VALUES ('Olivia Alves Silva', '10000000266', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Medicina', '2024.1', 'Ativo');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -3966,7 +3966,7 @@ INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor
                         VALUES ('S623', 266, 7.5, 8.2, 7.9, 94.43, 2, 6, 'APROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S703', 266, 2.2, 7.9, 2.5, 99.1, 1, 6, 'REPROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Lara Martins Rodrigues', '10000000267', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Engenharia de Software', '2026.1', 'Ativo');
+VALUES ('Lara Martins Rodrigues', '10000000267', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Engenharia de Software', '2024.2', 'Ativo');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -3979,16 +3979,16 @@ INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor
                         VALUES ('T586', 267, 9.7, 2.8, 9.6, 75.69, 18, 1, 'APROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('T114', 267, 9.0, 2.6, 5.8, 80.65, 14, 1, 'APROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Xavier Almeida Ferreira', '10000000268', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Psicologia', '2026.1', 'Trancado');
+VALUES ('Xavier Almeida Ferreira', '10000000268', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Psicologia', '2025.1', 'Trancado');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
 VALUES
 (268, 1318, 3000, 200, 46);
 INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor_desconto, status_pagamento)
-            VALUES (268, '04/2026', 1276.46, 0.0, 'Aberto');
+            VALUES (268, '04/2026', 1276.46, 0.0, 'Em aberto');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Juliana Carvalho Gomes', '10000000269', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Nutrição', '2026.1', 'Trancado');
+VALUES ('Juliana Carvalho Gomes', '10000000269', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Nutrição', '2025.2', 'Trancado');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -4004,14 +4004,14 @@ INSERT INTO Situacao_Academica
 VALUES
 (270, 1673, 3000, 200, 67);
 INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor_desconto, status_pagamento)
-            VALUES (270, '04/2026', 1209.8, 0.0, 'Aberto');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
+            VALUES (270, '04/2026', 1209.8, 0.0, 'Em aberto');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('T247', 270, 6.1, 6.6, 5.1, 97.28, 1, 1, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('T783', 270, 5.8, 6.9, 4.8, 66.91, 12, 3, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('T920', 270, 8.5, 2.6, 9.8, 66.27, 24, 3, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('T501', 270, 5.4, 6.4, 6.6, 77.3, 8, 5, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('T365', 270, 4.1, 3.9, 2.2, 95.23, 3, 5, 'REPROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Olivia Martins Oliveira', '10000000271', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Engenharia de Software', '2026.1', 'Ativo');
+VALUES ('Olivia Martins Oliveira', '10000000271', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Engenharia de Software', '2024.1', 'Ativo');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -4024,7 +4024,7 @@ INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor
                         VALUES ('T324', 271, 3.9, 2.5, 9.5, 78.96, 8, 2, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('T738', 271, 3.4, 5.7, 4.3, 96.73, 1, 2, 'REPROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Gabriel Carvalho Oliveira', '10000000272', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Nutrição', '2026.1', 'Ativo');
+VALUES ('Gabriel Carvalho Oliveira', '10000000272', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Nutrição', '2024.2', 'Ativo');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -4036,7 +4036,7 @@ INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor
                         VALUES ('S600', 272, 7.2, 3.0, 4.1, 62.08, 27, 3, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S882', 272, 6.4, 4.9, 8.4, 95.7, 3, 2, 'APROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Tiago Rodrigues Santos', '10000000273', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Enfermagem', '2026.1', 'Ativo');
+VALUES ('Tiago Rodrigues Santos', '10000000273', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Enfermagem', '2025.1', 'Ativo');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -4049,7 +4049,7 @@ INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor
                         VALUES ('S538', 273, 4.9, 8.6, 8.3, 71.41, 10, 3, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S340', 273, 7.8, 5.8, 4.0, 95.35, 3, 5, 'APROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Fernanda Ribeiro Pereira', '10000000274', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Psicologia', '2026.1', 'Ativo');
+VALUES ('Fernanda Ribeiro Pereira', '10000000274', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Psicologia', '2025.2', 'Ativo');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -4071,7 +4071,7 @@ VALUES
 INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor_desconto, status_pagamento)
             VALUES (275, '04/2026', 1269.37, 0.0, 'Pago');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Daniela Ferreira Souza', '10000000276', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Ciência da Computação', '2026.1', 'Trancado');
+VALUES ('Daniela Ferreira Souza', '10000000276', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Ciência da Computação', '2024.1', 'Trancado');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -4080,7 +4080,7 @@ VALUES
 INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor_desconto, status_pagamento)
             VALUES (276, '04/2026', 1530.29, 0.0, 'Atrasado');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Gabriel Carvalho Gomes', '10000000277', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Engenharia de Software', '2026.1', 'Ativo');
+VALUES ('Gabriel Carvalho Gomes', '10000000277', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Engenharia de Software', '2024.2', 'Ativo');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -4094,7 +4094,7 @@ INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor
                         VALUES ('T495', 277, 4.3, 6.0, 6.1, 73.28, 19, 2, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('T646', 277, 3.6, 8.5, 5.1, 84.19, 11, 1, 'APROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Juliana Alves Costa', '10000000278', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Psicologia', '2026.1', 'Formado');
+VALUES ('Juliana Alves Costa', '10000000278', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Psicologia', '2025.1', 'Formado');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -4106,14 +4106,14 @@ INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor
                         VALUES ('S203', 278, 3.3, 3.6, 2.2, 68.59, 23, 6, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S631', 278, 8.5, 2.2, 8.9, 90.56, 3, 1, 'APROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Carlos Santos Ribeiro', '10000000279', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Psicologia', '2026.1', 'Ativo');
+VALUES ('Carlos Santos Ribeiro', '10000000279', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Psicologia', '2025.2', 'Ativo');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
 VALUES
 (279, 1765, 3000, 200, 41);
 INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor_desconto, status_pagamento)
-            VALUES (279, '04/2026', 1252.44, 0.0, 'Aberto');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
+            VALUES (279, '04/2026', 1252.44, 0.0, 'Em aberto');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S802', 279, 4.0, 4.3, 8.7, 65.85, 25, 3, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S600', 279, 9.1, 4.7, 3.7, 80.34, 14, 4, 'APROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S766', 279, 5.3, 7.1, 6.6, 61.5, 14, 2, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
@@ -4131,7 +4131,7 @@ INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor
                         VALUES ('T182', 280, 5.7, 3.7, 4.6, 84.17, 11, 6, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('T290', 280, 8.2, 4.2, 6.3, 63.72, 26, 8, 'REPROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Helena Ribeiro Gomes', '10000000281', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Engenharia de Software', '2026.1', 'Ativo');
+VALUES ('Helena Ribeiro Gomes', '10000000281', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Engenharia de Software', '2024.1', 'Ativo');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -4145,7 +4145,7 @@ INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor
                         VALUES ('T192', 281, 8.2, 2.5, 3.3, 96.03, 3, 1, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('T294', 281, 2.2, 9.8, 3.8, 64.41, 13, 1, 'REPROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Lucas Silva Carvalho', '10000000282', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Nutrição', '2026.1', 'Formado');
+VALUES ('Lucas Silva Carvalho', '10000000282', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Nutrição', '2024.2', 'Formado');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -4157,7 +4157,7 @@ INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor
                         VALUES ('S961', 282, 5.4, 8.2, 4.3, 69.11, 11, 4, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S576', 282, 9.9, 5.1, 2.8, 93.39, 2, 8, 'REPROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Lucas Martins Carvalho', '10000000283', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Enfermagem', '2026.1', 'Formado');
+VALUES ('Lucas Martins Carvalho', '10000000283', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Enfermagem', '2025.1', 'Formado');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -4169,7 +4169,7 @@ INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor
                         VALUES ('S235', 283, 7.1, 9.6, 6.6, 64.81, 25, 2, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S333', 283, 5.2, 3.8, 2.7, 87.68, 9, 7, 'REPROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Rafaela Pereira Martins', '10000000284', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Fisioterapia', '2026.1', 'Trancado');
+VALUES ('Rafaela Pereira Martins', '10000000284', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Fisioterapia', '2025.2', 'Trancado');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -4185,13 +4185,13 @@ INSERT INTO Situacao_Academica
 VALUES
 (285, 472, 3000, 200, 122);
 INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor_desconto, status_pagamento)
-            VALUES (285, '04/2026', 1194.21, 0.0, 'Aberto');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
+            VALUES (285, '04/2026', 1194.21, 0.0, 'Em aberto');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S293', 285, 9.2, 2.6, 9.1, 60.84, 28, 2, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S820', 285, 2.0, 2.8, 6.5, 68.19, 11, 2, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S802', 285, 6.9, 6.3, 5.1, 62.6, 27, 2, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S486', 285, 4.1, 5.7, 8.7, 66.71, 24, 1, 'REPROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Olivia Oliveira Ribeiro', '10000000286', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Farmácia', '2026.1', 'Ativo');
+VALUES ('Olivia Oliveira Ribeiro', '10000000286', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Farmácia', '2024.1', 'Ativo');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -4204,7 +4204,7 @@ INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor
                         VALUES ('S293', 286, 9.6, 2.1, 6.9, 64.74, 25, 1, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S235', 286, 3.5, 9.7, 3.5, 69.39, 22, 2, 'REPROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Carlos Lima Ferreira', '10000000287', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Nutrição', '2026.1', 'Ativo');
+VALUES ('Carlos Lima Ferreira', '10000000287', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Nutrição', '2024.2', 'Ativo');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -4216,16 +4216,16 @@ INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor
                         VALUES ('S955', 287, 4.4, 3.1, 2.9, 69.57, 22, 3, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S423', 287, 9.8, 7.8, 7.5, 61.97, 27, 1, 'REPROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Tatiana Lima Costa', '10000000288', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Sistemas de Informação', '2026.1', 'Trancado');
+VALUES ('Tatiana Lima Costa', '10000000288', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Sistemas de Informação', '2025.1', 'Trancado');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
 VALUES
 (288, 1651, 3000, 200, 143);
 INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor_desconto, status_pagamento)
-            VALUES (288, '04/2026', 1417.96, 0.0, 'Aberto');
+            VALUES (288, '04/2026', 1417.96, 0.0, 'Em aberto');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Tatiana Lima Almeida', '10000000289', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Nutrição', '2026.1', 'Formado');
+VALUES ('Tatiana Lima Almeida', '10000000289', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Nutrição', '2025.2', 'Formado');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -4247,16 +4247,16 @@ VALUES
 INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor_desconto, status_pagamento)
             VALUES (290, '04/2026', 1786.58, 0.0, 'Pago');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Helena Almeida Rodrigues', '10000000291', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Nutrição', '2026.1', 'Trancado');
+VALUES ('Helena Almeida Rodrigues', '10000000291', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Nutrição', '2024.1', 'Trancado');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
 VALUES
 (291, 1491, 3000, 200, 111);
 INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor_desconto, status_pagamento)
-            VALUES (291, '04/2026', 1439.32, 0.0, 'Aberto');
+            VALUES (291, '04/2026', 1439.32, 0.0, 'Em aberto');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Ana Ferreira Ferreira', '10000000292', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Fisioterapia', '2026.1', 'Ativo');
+VALUES ('Ana Ferreira Ferreira', '10000000292', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Fisioterapia', '2024.2', 'Ativo');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -4269,7 +4269,7 @@ INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor
                         VALUES ('S538', 292, 4.1, 9.6, 5.7, 97.74, 1, 3, 'APROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S983', 292, 9.5, 6.9, 3.8, 60.71, 14, 2, 'REPROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Bruno Costa Oliveira', '10000000293', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Nutrição', '2026.1', 'Ativo');
+VALUES ('Bruno Costa Oliveira', '10000000293', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Nutrição', '2025.1', 'Ativo');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -4281,7 +4281,7 @@ INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor
                         VALUES ('S112', 293, 9.8, 5.1, 9.4, 84.49, 11, 2, 'APROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S397', 293, 5.8, 2.8, 3.3, 70.68, 21, 3, 'REPROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Ana Ferreira Carvalho', '10000000294', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Nutrição', '2026.1', 'Ativo');
+VALUES ('Ana Ferreira Carvalho', '10000000294', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Nutrição', '2025.2', 'Ativo');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -4301,21 +4301,21 @@ INSERT INTO Situacao_Academica
 VALUES
 (295, 2125, 3000, 200, 172);
 INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor_desconto, status_pagamento)
-            VALUES (295, '04/2026', 1717.76, 0.0, 'Aberto');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
+            VALUES (295, '04/2026', 1717.76, 0.0, 'Em aberto');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S587', 295, 5.8, 7.8, 3.9, 86.42, 5, 1, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S802', 295, 3.9, 5.9, 7.3, 86.95, 9, 3, 'APROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S882', 295, 5.8, 5.8, 6.0, 80.94, 14, 4, 'APROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Xavier Almeida Alves', '10000000296', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Psicologia', '2026.1', 'Trancado');
+VALUES ('Xavier Almeida Alves', '10000000296', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Psicologia', '2024.1', 'Trancado');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
 VALUES
 (296, 2672, 3000, 200, 104);
 INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor_desconto, status_pagamento)
-            VALUES (296, '04/2026', 1384.55, 0.0, 'Aberto');
+            VALUES (296, '04/2026', 1384.55, 0.0, 'Em aberto');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Gabriel Martins Rodrigues', '10000000297', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Enfermagem', '2026.1', 'Ativo');
+VALUES ('Gabriel Martins Rodrigues', '10000000297', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Enfermagem', '2024.2', 'Ativo');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -4328,19 +4328,19 @@ INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor
                         VALUES ('S802', 297, 7.0, 8.8, 3.7, 90.28, 7, 2, 'APROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S820', 297, 5.7, 7.9, 8.8, 60.59, 14, 2, 'REPROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Tatiana Lima Souza', '10000000298', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Ciência da Computação', '2026.1', 'Ativo');
+VALUES ('Tatiana Lima Souza', '10000000298', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Ciência da Computação', '2025.1', 'Ativo');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
 VALUES
 (298, 956, 3000, 200, 128);
 INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor_desconto, status_pagamento)
-            VALUES (298, '04/2026', 1569.49, 0.0, 'Aberto');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
+            VALUES (298, '04/2026', 1569.49, 0.0, 'Em aberto');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('T933', 298, 5.6, 3.2, 5.5, 65.81, 12, 1, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('T586', 298, 9.5, 3.1, 7.8, 86.91, 9, 1, 'APROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('T290', 298, 2.3, 9.4, 8.6, 78.25, 16, 2, 'APROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Vinicius Pereira Gomes', '10000000299', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Sistemas de Informação', '2026.1', 'Trancado');
+VALUES ('Vinicius Pereira Gomes', '10000000299', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Sistemas de Informação', '2025.2', 'Trancado');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -4362,7 +4362,7 @@ INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor
                         VALUES ('S811', 300, 2.7, 4.8, 2.4, 64.69, 25, 6, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S340', 300, 8.5, 5.9, 5.8, 67.8, 23, 1, 'REPROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Rafaela Oliveira Ferreira', '10000000301', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Psicologia', '2026.1', 'Ativo');
+VALUES ('Rafaela Oliveira Ferreira', '10000000301', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Psicologia', '2024.1', 'Ativo');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -4375,7 +4375,7 @@ INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor
                         VALUES ('S112', 301, 7.0, 2.1, 6.4, 87.87, 9, 3, 'APROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S340', 301, 9.4, 7.7, 5.9, 88.09, 9, 5, 'APROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Lara Costa Pereira', '10000000302', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Medicina', '2026.1', 'Formado');
+VALUES ('Lara Costa Pereira', '10000000302', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Medicina', '2024.2', 'Formado');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -4388,28 +4388,28 @@ INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor
                         VALUES ('S660', 302, 9.9, 2.0, 7.0, 95.16, 3, 4, 'APROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S631', 302, 7.6, 6.4, 9.4, 92.29, 3, 5, 'APROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Igor Santos Pereira', '10000000303', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Enfermagem', '2026.1', 'Ativo');
+VALUES ('Igor Santos Pereira', '10000000303', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Enfermagem', '2025.1', 'Ativo');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
 VALUES
 (303, 1446, 3000, 200, 49);
 INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor_desconto, status_pagamento)
-            VALUES (303, '04/2026', 1491.65, 0.0, 'Aberto');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
+            VALUES (303, '04/2026', 1491.65, 0.0, 'Em aberto');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S235', 303, 6.8, 7.3, 8.2, 90.41, 7, 2, 'APROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S660', 303, 7.2, 9.4, 4.1, 67.55, 23, 1, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S983', 303, 3.7, 6.6, 3.2, 63.1, 13, 1, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S820', 303, 6.0, 7.5, 7.6, 79.9, 7, 3, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S293', 303, 4.9, 10.0, 7.2, 88.52, 8, 2, 'APROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Pedro Souza Almeida', '10000000304', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Psicologia', '2026.1', 'Ativo');
+VALUES ('Pedro Souza Almeida', '10000000304', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Psicologia', '2025.2', 'Ativo');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
 VALUES
 (304, 911, 3000, 200, 146);
 INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor_desconto, status_pagamento)
-            VALUES (304, '04/2026', 1062.8, 0.0, 'Aberto');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
+            VALUES (304, '04/2026', 1062.8, 0.0, 'Em aberto');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S631', 304, 6.4, 6.0, 8.2, 84.05, 6, 1, 'APROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S340', 304, 10.0, 7.7, 8.9, 94.73, 4, 2, 'APROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S990', 304, 4.5, 6.8, 5.3, 78.6, 15, 1, 'APROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
@@ -4428,7 +4428,7 @@ INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor
                         VALUES ('S397', 305, 2.9, 2.5, 9.0, 82.37, 13, 1, 'APROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S538', 305, 7.3, 6.9, 8.1, 61.5, 14, 3, 'REPROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Nicolas Carvalho Pereira', '10000000306', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Psicologia', '2026.1', 'Ativo');
+VALUES ('Nicolas Carvalho Pereira', '10000000306', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Psicologia', '2024.1', 'Ativo');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -4441,16 +4441,16 @@ INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor
                         VALUES ('S461', 306, 7.3, 6.0, 7.7, 92.95, 3, 2, 'APROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S802', 306, 5.8, 5.7, 4.2, 89.2, 8, 3, 'REPROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Ursula Lima Pereira', '10000000307', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Fisioterapia', '2026.1', 'Trancado');
+VALUES ('Ursula Lima Pereira', '10000000307', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Fisioterapia', '2024.2', 'Trancado');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
 VALUES
 (307, 634, 3000, 200, 156);
 INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor_desconto, status_pagamento)
-            VALUES (307, '04/2026', 1294.81, 0.0, 'Aberto');
+            VALUES (307, '04/2026', 1294.81, 0.0, 'Em aberto');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Ana Martins Rodrigues', '10000000308', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Enfermagem', '2026.1', 'Trancado');
+VALUES ('Ana Martins Rodrigues', '10000000308', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Enfermagem', '2025.1', 'Trancado');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -4459,7 +4459,7 @@ VALUES
 INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor_desconto, status_pagamento)
             VALUES (308, '04/2026', 1483.73, 0.0, 'Pago');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Vinicius Costa Alves', '10000000309', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Ciência da Computação', '2026.1', 'Ativo');
+VALUES ('Vinicius Costa Alves', '10000000309', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Ciência da Computação', '2025.2', 'Ativo');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -4485,7 +4485,7 @@ INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor
                         VALUES ('T811', 310, 6.0, 8.2, 2.2, 72.93, 10, 3, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('T360', 310, 6.7, 8.0, 4.1, 93.43, 2, 2, 'REPROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Tiago Silva Ribeiro', '10000000311', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Sistemas de Informação', '2026.1', 'Trancado');
+VALUES ('Tiago Silva Ribeiro', '10000000311', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Sistemas de Informação', '2024.1', 'Trancado');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -4494,19 +4494,19 @@ VALUES
 INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor_desconto, status_pagamento)
             VALUES (311, '04/2026', 1272.96, 0.0, 'Pago');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Fernanda Oliveira Rodrigues', '10000000312', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Fisioterapia', '2026.1', 'Ativo');
+VALUES ('Fernanda Oliveira Rodrigues', '10000000312', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Fisioterapia', '2024.2', 'Ativo');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
 VALUES
 (312, 1488, 3000, 200, 129);
 INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor_desconto, status_pagamento)
-            VALUES (312, '04/2026', 1086.34, 0.0, 'Aberto');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
+            VALUES (312, '04/2026', 1086.34, 0.0, 'Em aberto');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S599', 312, 2.3, 7.0, 3.3, 82.28, 6, 3, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S423', 312, 9.6, 3.1, 4.9, 61.73, 28, 3, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S203', 312, 9.7, 5.3, 6.3, 92.73, 5, 1, 'APROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Gabriel Lima Pereira', '10000000313', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Farmácia', '2026.1', 'Ativo');
+VALUES ('Gabriel Lima Pereira', '10000000313', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Farmácia', '2025.1', 'Ativo');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -4518,7 +4518,7 @@ INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor
                         VALUES ('S327', 313, 9.6, 2.3, 3.0, 61.5, 14, 1, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S490', 313, 3.4, 2.5, 7.0, 91.65, 3, 2, 'REPROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Tatiana Ferreira Souza', '10000000314', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Psicologia', '2026.1', 'Ativo');
+VALUES ('Tatiana Ferreira Souza', '10000000314', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Psicologia', '2025.2', 'Ativo');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -4545,7 +4545,7 @@ INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor
                         VALUES ('S631', 315, 8.4, 2.0, 5.2, 68.23, 11, 6, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S229', 315, 7.5, 3.8, 4.2, 82.69, 6, 5, 'REPROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Zeca Costa Silva', '10000000316', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Farmácia', '2026.1', 'Formado');
+VALUES ('Zeca Costa Silva', '10000000316', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Farmácia', '2024.1', 'Formado');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -4557,7 +4557,7 @@ INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor
                         VALUES ('S983', 316, 2.9, 2.7, 5.6, 97.57, 1, 7, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S235', 316, 6.5, 6.8, 7.0, 76.84, 17, 2, 'APROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Olivia Ferreira Pereira', '10000000317', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Engenharia de Software', '2026.1', 'Formado');
+VALUES ('Olivia Ferreira Pereira', '10000000317', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Engenharia de Software', '2024.2', 'Formado');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -4570,7 +4570,7 @@ INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor
                         VALUES ('T920', 317, 8.1, 3.4, 5.1, 82.25, 13, 4, 'APROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('T483', 317, 3.9, 3.9, 2.7, 92.18, 3, 7, 'REPROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Vinicius Silva Ferreira', '10000000318', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Enfermagem', '2026.1', 'Ativo');
+VALUES ('Vinicius Silva Ferreira', '10000000318', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Enfermagem', '2025.1', 'Ativo');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -4583,7 +4583,7 @@ INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor
                         VALUES ('S603', 318, 9.4, 4.6, 3.0, 95.9, 1, 1, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S703', 318, 9.3, 3.7, 8.0, 62.96, 27, 6, 'REPROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Eduardo Oliveira Lima', '10000000319', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Ciência da Computação', '2026.1', 'Ativo');
+VALUES ('Eduardo Oliveira Lima', '10000000319', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Ciência da Computação', '2025.2', 'Ativo');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -4604,9 +4604,9 @@ INSERT INTO Situacao_Academica
 VALUES
 (320, 253, 3000, 200, 158);
 INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor_desconto, status_pagamento)
-            VALUES (320, '04/2026', 1598.92, 0.0, 'Aberto');
+            VALUES (320, '04/2026', 1598.92, 0.0, 'Em aberto');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Eduardo Lima Silva', '10000000321', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Análise e Desenvolvimento de Sistemas', '2026.1', 'Formado');
+VALUES ('Eduardo Lima Silva', '10000000321', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Análise e Desenvolvimento de Sistemas', '2024.1', 'Formado');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -4619,7 +4619,7 @@ INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor
                         VALUES ('T928', 321, 4.9, 6.7, 2.1, 66.12, 12, 5, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('T518', 321, 4.7, 6.3, 6.8, 67.09, 24, 7, 'REPROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Wagner Santos Ribeiro', '10000000322', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Nutrição', '2026.1', 'Formado');
+VALUES ('Wagner Santos Ribeiro', '10000000322', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Nutrição', '2024.2', 'Formado');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -4631,7 +4631,7 @@ INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor
                         VALUES ('S802', 322, 7.7, 7.8, 5.5, 97.11, 2, 1, 'APROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S990', 322, 8.4, 4.4, 2.3, 67.07, 24, 1, 'REPROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Juliana Ribeiro Lima', '10000000323', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Sistemas de Informação', '2026.1', 'Ativo');
+VALUES ('Juliana Ribeiro Lima', '10000000323', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Sistemas de Informação', '2025.1', 'Ativo');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -4644,14 +4644,14 @@ INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor
                         VALUES ('T518', 323, 8.9, 7.9, 8.4, 95.19, 3, 1, 'APROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('T322', 323, 9.9, 8.6, 5.8, 86.45, 10, 5, 'APROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Yasmin Almeida Costa', '10000000324', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Sistemas de Informação', '2026.1', 'Trancado');
+VALUES ('Yasmin Almeida Costa', '10000000324', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Sistemas de Informação', '2025.2', 'Trancado');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
 VALUES
 (324, 649, 3000, 200, 179);
 INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor_desconto, status_pagamento)
-            VALUES (324, '04/2026', 958.86, 0.0, 'Aberto');
+            VALUES (324, '04/2026', 958.86, 0.0, 'Em aberto');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
 VALUES ('Samuel Silva Rodrigues', '10000000325', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Psicologia', '2026.1', 'Ativo');
 
@@ -4660,26 +4660,26 @@ INSERT INTO Situacao_Academica
 VALUES
 (325, 2153, 3000, 200, 174);
 INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor_desconto, status_pagamento)
-            VALUES (325, '04/2026', 1652.74, 0.0, 'Aberto');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
+            VALUES (325, '04/2026', 1652.74, 0.0, 'Em aberto');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S703', 325, 4.6, 2.8, 7.0, 91.43, 6, 6, 'APROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S803', 325, 3.2, 7.1, 8.6, 85.63, 5, 1, 'APROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S587', 325, 5.9, 2.4, 5.1, 83.06, 6, 1, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S882', 325, 5.6, 2.0, 6.5, 92.63, 5, 3, 'APROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Lucas Lima Lima', '10000000326', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Psicologia', '2026.1', 'Ativo');
+VALUES ('Lucas Lima Lima', '10000000326', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Psicologia', '2024.1', 'Ativo');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
 VALUES
 (326, 2519, 3000, 200, 73);
 INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor_desconto, status_pagamento)
-            VALUES (326, '04/2026', 1540.87, 0.0, 'Aberto');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
+            VALUES (326, '04/2026', 1540.87, 0.0, 'Em aberto');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S112', 326, 4.6, 9.2, 2.4, 79.01, 15, 4, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S703', 326, 9.8, 4.2, 2.6, 79.62, 15, 6, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S576', 326, 3.1, 9.0, 6.4, 97.93, 1, 4, 'APROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S397', 326, 7.9, 8.3, 8.8, 79.53, 15, 5, 'APROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Tatiana Carvalho Oliveira', '10000000327', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Análise e Desenvolvimento de Sistemas', '2026.1', 'Ativo');
+VALUES ('Tatiana Carvalho Oliveira', '10000000327', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Análise e Desenvolvimento de Sistemas', '2024.2', 'Ativo');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -4692,7 +4692,7 @@ INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor
                         VALUES ('T100', 327, 3.5, 4.6, 9.3, 81.61, 7, 3, 'APROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('T324', 327, 8.5, 2.4, 4.2, 97.9, 1, 3, 'REPROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Fernanda Ferreira Ribeiro', '10000000328', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Fisioterapia', '2026.1', 'Ativo');
+VALUES ('Fernanda Ferreira Ribeiro', '10000000328', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Fisioterapia', '2025.1', 'Ativo');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -4705,14 +4705,14 @@ INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor
                         VALUES ('S600', 328, 9.4, 6.7, 2.9, 96.81, 2, 2, 'APROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S631', 328, 7.3, 6.4, 3.2, 60.18, 14, 4, 'REPROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Gabriel Santos Souza', '10000000329', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Análise e Desenvolvimento de Sistemas', '2026.1', 'Ativo');
+VALUES ('Gabriel Santos Souza', '10000000329', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Análise e Desenvolvimento de Sistemas', '2025.2', 'Ativo');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
 VALUES
 (329, 29, 3000, 200, 58);
 INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor_desconto, status_pagamento)
-            VALUES (329, '04/2026', 1324.49, 0.0, 'Aberto');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
+            VALUES (329, '04/2026', 1324.49, 0.0, 'Em aberto');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('T918', 329, 2.1, 2.5, 5.0, 70.61, 11, 1, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('T432', 329, 6.6, 8.0, 9.5, 76.53, 8, 1, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('T632', 329, 7.9, 9.8, 7.8, 97.61, 1, 1, 'APROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
@@ -4730,7 +4730,7 @@ INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor
                         VALUES ('S882', 330, 3.7, 4.0, 8.3, 89.63, 7, 3, 'APROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S623', 330, 9.8, 4.8, 6.0, 85.78, 5, 2, 'APROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Tiago Souza Gomes', '10000000331', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Farmácia', '2026.1', 'Ativo');
+VALUES ('Tiago Souza Gomes', '10000000331', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Farmácia', '2024.1', 'Ativo');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -4743,20 +4743,20 @@ INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor
                         VALUES ('S826', 331, 6.1, 6.3, 8.8, 80.3, 14, 1, 'APROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S235', 331, 7.5, 3.5, 9.4, 91.73, 6, 2, 'APROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Mariana Souza Oliveira', '10000000332', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Psicologia', '2026.1', 'Ativo');
+VALUES ('Mariana Souza Oliveira', '10000000332', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Psicologia', '2024.2', 'Ativo');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
 VALUES
 (332, 229, 3000, 200, 150);
 INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor_desconto, status_pagamento)
-            VALUES (332, '04/2026', 1319.59, 0.0, 'Aberto');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
+            VALUES (332, '04/2026', 1319.59, 0.0, 'Em aberto');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S770', 332, 2.9, 2.0, 9.8, 98.0, 1, 1, 'APROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S603', 332, 7.5, 3.9, 3.9, 79.4, 7, 1, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S587', 332, 9.6, 3.2, 5.0, 98.67, 0, 1, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S961', 332, 8.5, 4.0, 3.9, 90.99, 3, 1, 'REPROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Eduardo Oliveira Costa', '10000000333', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Nutrição', '2026.1', 'Ativo');
+VALUES ('Eduardo Oliveira Costa', '10000000333', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Nutrição', '2025.1', 'Ativo');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -4769,14 +4769,14 @@ INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor
                         VALUES ('S203', 333, 4.2, 8.8, 8.9, 87.6, 9, 5, 'APROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S576', 333, 6.4, 3.6, 2.5, 80.96, 7, 1, 'REPROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Eduardo Alves Ferreira', '10000000334', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Psicologia', '2026.1', 'Ativo');
+VALUES ('Eduardo Alves Ferreira', '10000000334', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Psicologia', '2025.2', 'Ativo');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
 VALUES
 (334, 2632, 3000, 200, 86);
 INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor_desconto, status_pagamento)
-            VALUES (334, '04/2026', 1338.68, 0.0, 'Aberto');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
+            VALUES (334, '04/2026', 1338.68, 0.0, 'Em aberto');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S660', 334, 7.1, 2.8, 7.0, 94.56, 4, 4, 'APROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S770', 334, 2.0, 2.1, 9.7, 78.37, 8, 4, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S350', 334, 4.1, 5.5, 4.7, 72.66, 20, 7, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
@@ -4791,20 +4791,20 @@ VALUES
 INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor_desconto, status_pagamento)
             VALUES (335, '04/2026', 1080.87, 0.0, 'Atrasado');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Gabriel Souza Rodrigues', '10000000336', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Psicologia', '2026.1', 'Ativo');
+VALUES ('Gabriel Souza Rodrigues', '10000000336', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Psicologia', '2024.1', 'Ativo');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
 VALUES
 (336, 97, 3000, 200, 6);
 INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor_desconto, status_pagamento)
-            VALUES (336, '04/2026', 1609.65, 0.0, 'Aberto');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
+            VALUES (336, '04/2026', 1609.65, 0.0, 'Em aberto');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S235', 336, 7.4, 5.6, 7.5, 61.52, 28, 1, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S333', 336, 2.2, 3.6, 2.1, 82.22, 13, 1, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S538', 336, 3.9, 3.7, 3.3, 98.41, 1, 1, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S766', 336, 8.4, 4.8, 8.5, 93.29, 2, 1, 'APROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Fernanda Santos Oliveira', '10000000337', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Análise e Desenvolvimento de Sistemas', '2026.1', 'Trancado');
+VALUES ('Fernanda Santos Oliveira', '10000000337', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Análise e Desenvolvimento de Sistemas', '2024.2', 'Trancado');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -4813,19 +4813,19 @@ VALUES
 INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor_desconto, status_pagamento)
             VALUES (337, '04/2026', 1797.88, 0.0, 'Pago');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Xavier Ribeiro Martins', '10000000338', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Ciência da Computação', '2026.1', 'Ativo');
+VALUES ('Xavier Ribeiro Martins', '10000000338', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Ciência da Computação', '2025.1', 'Ativo');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
 VALUES
 (338, 1304, 3000, 200, 152);
 INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor_desconto, status_pagamento)
-            VALUES (338, '04/2026', 1711.92, 0.0, 'Aberto');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
+            VALUES (338, '04/2026', 1711.92, 0.0, 'Em aberto');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('T622', 338, 2.4, 8.0, 7.4, 70.08, 22, 3, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('T497', 338, 2.8, 4.6, 8.3, 81.34, 13, 3, 'APROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('T222', 338, 3.1, 8.3, 7.0, 70.02, 22, 3, 'REPROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Tatiana Almeida Costa', '10000000339', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Fisioterapia', '2026.1', 'Trancado');
+VALUES ('Tatiana Almeida Costa', '10000000339', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Fisioterapia', '2025.2', 'Trancado');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -4847,7 +4847,7 @@ INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor
                         VALUES ('T845', 340, 8.4, 5.5, 7.1, 99.01, 1, 1, 'APROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('T134', 340, 8.6, 2.7, 4.7, 94.51, 2, 1, 'REPROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Tatiana Rodrigues Santos', '10000000341', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Medicina', '2026.1', 'Ativo');
+VALUES ('Tatiana Rodrigues Santos', '10000000341', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Medicina', '2024.1', 'Ativo');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -4859,20 +4859,20 @@ INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor
                         VALUES ('S600', 341, 3.6, 8.8, 4.5, 91.67, 6, 1, 'APROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S603', 341, 2.8, 6.9, 4.7, 80.64, 7, 2, 'REPROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Helena Martins Silva', '10000000342', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Farmácia', '2026.1', 'Ativo');
+VALUES ('Helena Martins Silva', '10000000342', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Farmácia', '2024.2', 'Ativo');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
 VALUES
 (342, 1028, 3000, 200, 29);
 INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor_desconto, status_pagamento)
-            VALUES (342, '04/2026', 1251.6, 0.0, 'Aberto');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
+            VALUES (342, '04/2026', 1251.6, 0.0, 'Em aberto');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S293', 342, 2.5, 7.6, 4.5, 77.23, 16, 2, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S981', 342, 8.0, 8.5, 7.6, 71.1, 21, 2, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S397', 342, 5.3, 6.6, 5.5, 91.45, 6, 3, 'APROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S235', 342, 4.9, 5.8, 8.0, 76.51, 17, 3, 'APROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Vinicius Rodrigues Souza', '10000000343', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Medicina', '2026.1', 'Ativo');
+VALUES ('Vinicius Rodrigues Souza', '10000000343', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Medicina', '2025.1', 'Ativo');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -4884,7 +4884,7 @@ INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor
                         VALUES ('S587', 343, 5.9, 8.2, 8.7, 80.73, 7, 3, 'APROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S235', 343, 2.4, 8.3, 9.1, 99.42, 0, 4, 'APROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Tatiana Almeida Rodrigues', '10000000344', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Farmácia', '2026.1', 'Formado');
+VALUES ('Tatiana Almeida Rodrigues', '10000000344', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Farmácia', '2025.2', 'Formado');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -4903,12 +4903,12 @@ INSERT INTO Situacao_Academica
 VALUES
 (345, 2618, 3000, 200, 168);
 INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor_desconto, status_pagamento)
-            VALUES (345, '04/2026', 954.0, 0.0, 'Aberto');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
+            VALUES (345, '04/2026', 954.0, 0.0, 'Em aberto');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S423', 345, 2.5, 7.8, 10.0, 61.19, 28, 4, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S983', 345, 6.4, 8.4, 9.9, 75.6, 9, 6, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S486', 345, 6.9, 3.0, 3.3, 88.05, 9, 3, 'REPROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Nicolas Martins Alves', '10000000346', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Engenharia de Software', '2026.1', 'Formado');
+VALUES ('Nicolas Martins Alves', '10000000346', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Engenharia de Software', '2024.1', 'Formado');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -4921,19 +4921,19 @@ INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor
                         VALUES ('T191', 346, 3.0, 8.5, 9.5, 80.31, 14, 8, 'APROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('T100', 346, 5.8, 7.0, 6.3, 96.35, 1, 6, 'APROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Wagner Carvalho Alves', '10000000347', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Sistemas de Informação', '2026.1', 'Ativo');
+VALUES ('Wagner Carvalho Alves', '10000000347', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Sistemas de Informação', '2024.2', 'Ativo');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
 VALUES
 (347, 2865, 3000, 200, 115);
 INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor_desconto, status_pagamento)
-            VALUES (347, '04/2026', 1617.23, 0.0, 'Aberto');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
+            VALUES (347, '04/2026', 1617.23, 0.0, 'Em aberto');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('T705', 347, 3.7, 5.3, 9.0, 65.18, 25, 8, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('T520', 347, 6.0, 2.5, 3.4, 71.88, 10, 5, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('T702', 347, 9.2, 9.0, 8.9, 60.77, 14, 4, 'REPROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Pedro Ribeiro Costa', '10000000348', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Farmácia', '2026.1', 'Formado');
+VALUES ('Pedro Ribeiro Costa', '10000000348', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Farmácia', '2025.1', 'Formado');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -4945,7 +4945,7 @@ INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor
                         VALUES ('S350', 348, 7.1, 4.7, 3.7, 80.11, 14, 5, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S235', 348, 6.9, 4.2, 3.0, 99.11, 1, 3, 'REPROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Quintino Pereira Martins', '10000000349', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Medicina', '2026.1', 'Trancado');
+VALUES ('Quintino Pereira Martins', '10000000349', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Medicina', '2025.2', 'Trancado');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -4968,7 +4968,7 @@ INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor
                         VALUES ('S603', 350, 6.5, 2.0, 3.8, 95.96, 1, 2, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S981', 350, 2.2, 5.1, 2.3, 98.07, 1, 4, 'REPROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Igor Carvalho Martins', '10000000351', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Ciência da Computação', '2026.1', 'Ativo');
+VALUES ('Igor Carvalho Martins', '10000000351', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Ciência da Computação', '2024.1', 'Ativo');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -4980,19 +4980,19 @@ INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor
                         VALUES ('T586', 351, 5.8, 4.1, 9.0, 73.05, 19, 1, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('T759', 351, 7.0, 2.6, 6.5, 96.84, 2, 1, 'APROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Wagner Rodrigues Ribeiro', '10000000352', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Sistemas de Informação', '2026.1', 'Ativo');
+VALUES ('Wagner Rodrigues Ribeiro', '10000000352', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Sistemas de Informação', '2024.2', 'Ativo');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
 VALUES
 (352, 1884, 3000, 200, 72);
 INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor_desconto, status_pagamento)
-            VALUES (352, '04/2026', 1784.53, 0.0, 'Aberto');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
+            VALUES (352, '04/2026', 1784.53, 0.0, 'Em aberto');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('T436', 352, 5.6, 7.2, 8.7, 79.48, 7, 2, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('T294', 352, 2.2, 3.9, 3.0, 84.51, 6, 1, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('T402', 352, 4.9, 5.3, 9.3, 81.13, 14, 2, 'APROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Wagner Gomes Ribeiro', '10000000353', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Análise e Desenvolvimento de Sistemas', '2026.1', 'Ativo');
+VALUES ('Wagner Gomes Ribeiro', '10000000353', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Análise e Desenvolvimento de Sistemas', '2025.1', 'Ativo');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -5004,14 +5004,14 @@ INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor
                         VALUES ('T463', 353, 3.8, 2.5, 6.5, 62.2, 14, 1, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('T520', 353, 3.2, 9.4, 4.4, 94.59, 2, 1, 'REPROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Mariana Carvalho Santos', '10000000354', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Enfermagem', '2026.1', 'Ativo');
+VALUES ('Mariana Carvalho Santos', '10000000354', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Enfermagem', '2025.2', 'Ativo');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
 VALUES
 (354, 1471, 3000, 200, 14);
 INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor_desconto, status_pagamento)
-            VALUES (354, '04/2026', 1786.14, 0.0, 'Aberto');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
+            VALUES (354, '04/2026', 1786.14, 0.0, 'Em aberto');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S293', 354, 8.5, 9.9, 8.6, 64.74, 25, 1, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S486', 354, 8.1, 10.0, 10.0, 89.16, 8, 4, 'APROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S112', 354, 6.0, 4.1, 4.6, 62.83, 27, 1, 'REPROVADO');
@@ -5029,20 +5029,20 @@ INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor
                         VALUES ('T351', 355, 3.0, 5.6, 8.4, 97.03, 1, 4, 'APROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('T385', 355, 5.3, 4.2, 3.6, 66.74, 12, 2, 'REPROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Mariana Carvalho Martins', '10000000356', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Fisioterapia', '2026.1', 'Ativo');
+VALUES ('Mariana Carvalho Martins', '10000000356', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Fisioterapia', '2024.1', 'Ativo');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
 VALUES
 (356, 2939, 3000, 200, 42);
 INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor_desconto, status_pagamento)
-            VALUES (356, '04/2026', 1355.13, 0.0, 'Aberto');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
+            VALUES (356, '04/2026', 1355.13, 0.0, 'Em aberto');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S461', 356, 7.9, 4.3, 9.8, 89.65, 4, 5, 'APROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S770', 356, 6.7, 7.1, 9.1, 76.72, 8, 2, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S623', 356, 9.0, 5.7, 4.0, 63.95, 13, 3, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S803', 356, 6.4, 4.6, 5.5, 75.46, 9, 8, 'REPROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Bruno Santos Martins', '10000000357', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Farmácia', '2026.1', 'Ativo');
+VALUES ('Bruno Santos Martins', '10000000357', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Farmácia', '2024.2', 'Ativo');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -5056,7 +5056,7 @@ INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor
                         VALUES ('S112', 357, 5.7, 3.7, 2.2, 88.79, 8, 1, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S603', 357, 4.6, 7.8, 7.6, 68.06, 11, 2, 'REPROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Bruno Santos Rodrigues', '10000000358', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Nutrição', '2026.1', 'Ativo');
+VALUES ('Bruno Santos Rodrigues', '10000000358', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Nutrição', '2025.1', 'Ativo');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -5069,7 +5069,7 @@ INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor
                         VALUES ('S955', 358, 8.4, 8.9, 3.0, 89.71, 7, 6, 'APROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S486', 358, 6.8, 9.9, 7.2, 61.44, 28, 1, 'REPROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Juliana Pereira Ribeiro', '10000000359', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Ciência da Computação', '2026.1', 'Formado');
+VALUES ('Juliana Pereira Ribeiro', '10000000359', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Ciência da Computação', '2025.2', 'Formado');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -5093,7 +5093,7 @@ INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor
                         VALUES ('S766', 360, 4.2, 7.8, 8.8, 69.01, 11, 2, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S587', 360, 3.7, 9.5, 3.9, 92.03, 3, 7, 'REPROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Wagner Ferreira Lima', '10000000361', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Sistemas de Informação', '2026.1', 'Trancado');
+VALUES ('Wagner Ferreira Lima', '10000000361', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Sistemas de Informação', '2024.1', 'Trancado');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -5102,7 +5102,7 @@ VALUES
 INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor_desconto, status_pagamento)
             VALUES (361, '04/2026', 1631.4, 0.0, 'Pago');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Mariana Alves Alves', '10000000362', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Fisioterapia', '2026.1', 'Trancado');
+VALUES ('Mariana Alves Alves', '10000000362', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Fisioterapia', '2024.2', 'Trancado');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -5111,7 +5111,7 @@ VALUES
 INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor_desconto, status_pagamento)
             VALUES (362, '04/2026', 992.97, 0.0, 'Pago');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Bruno Rodrigues Lima', '10000000363', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Psicologia', '2026.1', 'Trancado');
+VALUES ('Bruno Rodrigues Lima', '10000000363', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Psicologia', '2025.1', 'Trancado');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -5120,7 +5120,7 @@ VALUES
 INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor_desconto, status_pagamento)
             VALUES (363, '04/2026', 1773.03, 0.0, 'Pago');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Fernanda Silva Almeida', '10000000364', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Sistemas de Informação', '2026.1', 'Ativo');
+VALUES ('Fernanda Silva Almeida', '10000000364', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Sistemas de Informação', '2025.2', 'Ativo');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -5140,13 +5140,13 @@ INSERT INTO Situacao_Academica
 VALUES
 (365, 1183, 3000, 200, 48);
 INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor_desconto, status_pagamento)
-            VALUES (365, '04/2026', 1325.61, 0.0, 'Aberto');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
+            VALUES (365, '04/2026', 1325.61, 0.0, 'Em aberto');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S461', 365, 6.6, 7.1, 4.2, 97.56, 1, 3, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S486', 365, 2.6, 3.2, 4.7, 87.25, 9, 4, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S293', 365, 2.5, 9.3, 9.9, 72.97, 19, 1, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S623', 365, 3.5, 4.7, 8.5, 77.26, 8, 1, 'REPROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Fernanda Costa Martins', '10000000366', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Nutrição', '2026.1', 'Ativo');
+VALUES ('Fernanda Costa Martins', '10000000366', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Nutrição', '2024.1', 'Ativo');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -5158,7 +5158,7 @@ INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor
                         VALUES ('S961', 366, 7.9, 8.1, 6.5, 84.81, 5, 2, 'APROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S538', 366, 9.5, 5.3, 7.7, 68.88, 11, 1, 'REPROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Lucas Pereira Souza', '10000000367', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Engenharia de Software', '2026.1', 'Ativo');
+VALUES ('Lucas Pereira Souza', '10000000367', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Engenharia de Software', '2024.2', 'Ativo');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -5171,7 +5171,7 @@ INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor
                         VALUES ('T972', 367, 6.5, 9.9, 4.6, 89.14, 4, 2, 'APROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('T100', 367, 9.6, 2.2, 8.0, 78.36, 8, 1, 'REPROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Bruno Almeida Carvalho', '10000000368', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Medicina', '2026.1', 'Ativo');
+VALUES ('Bruno Almeida Carvalho', '10000000368', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Medicina', '2025.1', 'Ativo');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -5183,7 +5183,7 @@ INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor
                         VALUES ('S802', 368, 8.5, 5.9, 2.3, 63.7, 26, 2, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S660', 368, 6.7, 3.6, 2.5, 92.82, 5, 3, 'REPROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Vinicius Souza Silva', '10000000369', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Engenharia de Software', '2026.1', 'Ativo');
+VALUES ('Vinicius Souza Silva', '10000000369', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Engenharia de Software', '2025.2', 'Ativo');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -5209,21 +5209,21 @@ INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor
                         VALUES ('T403', 370, 7.2, 8.2, 2.9, 83.4, 12, 7, 'APROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('T171', 370, 5.8, 4.0, 10.0, 78.3, 16, 5, 'APROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Zeca Almeida Silva', '10000000371', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Nutrição', '2026.1', 'Ativo');
+VALUES ('Zeca Almeida Silva', '10000000371', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Nutrição', '2024.1', 'Ativo');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
 VALUES
 (371, 1649, 3000, 200, 140);
 INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor_desconto, status_pagamento)
-            VALUES (371, '04/2026', 1680.06, 0.0, 'Aberto');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
+            VALUES (371, '04/2026', 1680.06, 0.0, 'Em aberto');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S770', 371, 3.1, 7.6, 3.6, 88.99, 4, 5, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S235', 371, 7.4, 2.1, 6.9, 87.84, 9, 2, 'APROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S397', 371, 6.6, 3.6, 4.6, 64.19, 26, 2, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S229', 371, 9.8, 9.8, 5.0, 95.77, 2, 3, 'APROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S740', 371, 3.4, 7.6, 8.1, 84.36, 6, 5, 'APROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Nicolas Ferreira Ribeiro', '10000000372', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Engenharia de Software', '2026.1', 'Formado');
+VALUES ('Nicolas Ferreira Ribeiro', '10000000372', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Engenharia de Software', '2024.2', 'Formado');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -5236,7 +5236,7 @@ INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor
                         VALUES ('T812', 372, 3.5, 2.2, 7.0, 64.45, 26, 8, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('T273', 372, 6.2, 2.9, 3.2, 79.1, 8, 7, 'REPROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Olivia Rodrigues Oliveira', '10000000373', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Medicina', '2026.1', 'Trancado');
+VALUES ('Olivia Rodrigues Oliveira', '10000000373', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Medicina', '2025.1', 'Trancado');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -5245,14 +5245,14 @@ VALUES
 INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor_desconto, status_pagamento)
             VALUES (373, '04/2026', 1109.03, 0.0, 'Pago');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Gabriel Santos Ribeiro', '10000000374', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Nutrição', '2026.1', 'Trancado');
+VALUES ('Gabriel Santos Ribeiro', '10000000374', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Nutrição', '2025.2', 'Trancado');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
 VALUES
 (374, 2600, 3000, 200, 35);
 INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor_desconto, status_pagamento)
-            VALUES (374, '04/2026', 1794.74, 0.0, 'Aberto');
+            VALUES (374, '04/2026', 1794.74, 0.0, 'Em aberto');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
 VALUES ('Nicolas Gomes Pereira', '10000000375', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Ciência da Computação', '2026.1', 'Ativo');
 
@@ -5267,7 +5267,7 @@ INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor
                         VALUES ('T497', 375, 6.9, 7.3, 6.5, 65.52, 25, 1, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('T218', 375, 8.8, 2.1, 5.4, 77.06, 8, 5, 'REPROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Mariana Alves Oliveira', '10000000376', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Psicologia', '2026.1', 'Ativo');
+VALUES ('Mariana Alves Oliveira', '10000000376', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Psicologia', '2024.1', 'Ativo');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -5279,7 +5279,7 @@ INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor
                         VALUES ('S490', 376, 7.9, 8.5, 6.8, 77.41, 8, 1, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S631', 376, 3.1, 2.3, 8.3, 75.4, 9, 2, 'REPROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Samuel Oliveira Souza', '10000000377', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Nutrição', '2026.1', 'Formado');
+VALUES ('Samuel Oliveira Souza', '10000000377', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Nutrição', '2024.2', 'Formado');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -5292,7 +5292,7 @@ INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor
                         VALUES ('S990', 377, 5.3, 7.6, 7.9, 63.65, 26, 6, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S882', 377, 6.7, 9.4, 5.4, 90.92, 7, 8, 'APROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Yasmin Oliveira Martins', '10000000378', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Engenharia de Software', '2026.1', 'Ativo');
+VALUES ('Yasmin Oliveira Martins', '10000000378', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Engenharia de Software', '2025.1', 'Ativo');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -5304,7 +5304,7 @@ INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor
                         VALUES ('T495', 378, 3.5, 9.4, 6.4, 73.72, 19, 2, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('T858', 378, 5.7, 7.9, 7.2, 69.83, 11, 1, 'REPROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Helena Pereira Almeida', '10000000379', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Ciência da Computação', '2026.1', 'Formado');
+VALUES ('Helena Pereira Almeida', '10000000379', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Ciência da Computação', '2025.2', 'Formado');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -5330,7 +5330,7 @@ INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor
                         VALUES ('S802', 380, 3.1, 2.5, 7.7, 82.47, 13, 2, 'APROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S703', 380, 3.3, 8.8, 6.8, 66.01, 24, 1, 'REPROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Helena Pereira Silva', '10000000381', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Fisioterapia', '2026.1', 'Ativo');
+VALUES ('Helena Pereira Silva', '10000000381', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Fisioterapia', '2024.1', 'Ativo');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -5343,7 +5343,7 @@ INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor
                         VALUES ('S631', 381, 8.3, 8.3, 4.1, 97.27, 1, 3, 'APROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S600', 381, 8.6, 5.0, 8.1, 67.58, 23, 6, 'REPROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Juliana Almeida Pereira', '10000000382', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Nutrição', '2026.1', 'Formado');
+VALUES ('Juliana Almeida Pereira', '10000000382', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Nutrição', '2024.2', 'Formado');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -5355,7 +5355,7 @@ INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor
                         VALUES ('S340', 382, 3.0, 4.2, 8.4, 81.53, 13, 8, 'APROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S229', 382, 4.5, 7.5, 6.9, 67.91, 12, 7, 'REPROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Xavier Souza Rodrigues', '10000000383', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Sistemas de Informação', '2026.1', 'Trancado');
+VALUES ('Xavier Souza Rodrigues', '10000000383', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Sistemas de Informação', '2025.1', 'Trancado');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -5364,7 +5364,7 @@ VALUES
 INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor_desconto, status_pagamento)
             VALUES (383, '04/2026', 1102.12, 0.0, 'Pago');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Quintino Gomes Silva', '10000000384', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Fisioterapia', '2026.1', 'Formado');
+VALUES ('Quintino Gomes Silva', '10000000384', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Fisioterapia', '2025.2', 'Formado');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -5390,31 +5390,31 @@ INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor
                         VALUES ('S603', 385, 8.1, 6.5, 9.0, 62.49, 14, 2, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S766', 385, 7.8, 7.8, 6.9, 95.29, 2, 2, 'APROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Tiago Carvalho Almeida', '10000000386', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Análise e Desenvolvimento de Sistemas', '2026.1', 'Ativo');
+VALUES ('Tiago Carvalho Almeida', '10000000386', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Análise e Desenvolvimento de Sistemas', '2024.1', 'Ativo');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
 VALUES
 (386, 405, 3000, 200, 9);
 INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor_desconto, status_pagamento)
-            VALUES (386, '04/2026', 1064.53, 0.0, 'Aberto');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
+            VALUES (386, '04/2026', 1064.53, 0.0, 'Em aberto');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('T365', 386, 8.1, 9.4, 9.6, 94.22, 4, 1, 'APROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('T501', 386, 6.1, 4.7, 2.3, 65.22, 13, 2, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('T811', 386, 2.8, 7.6, 8.1, 79.71, 7, 2, 'REPROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Juliana Oliveira Rodrigues', '10000000387', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Farmácia', '2026.1', 'Ativo');
+VALUES ('Juliana Oliveira Rodrigues', '10000000387', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Farmácia', '2024.2', 'Ativo');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
 VALUES
 (387, 370, 3000, 200, 53);
 INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor_desconto, status_pagamento)
-            VALUES (387, '04/2026', 1723.53, 0.0, 'Aberto');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
+            VALUES (387, '04/2026', 1723.53, 0.0, 'Em aberto');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S229', 387, 7.3, 3.7, 6.0, 78.0, 8, 1, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S293', 387, 8.3, 7.2, 4.2, 63.59, 26, 1, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S112', 387, 5.9, 5.5, 5.3, 74.11, 19, 1, 'REPROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Yasmin Alves Ribeiro', '10000000388', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Ciência da Computação', '2026.1', 'Ativo');
+VALUES ('Yasmin Alves Ribeiro', '10000000388', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Ciência da Computação', '2025.1', 'Ativo');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -5427,14 +5427,14 @@ INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor
                         VALUES ('T656', 388, 9.8, 2.2, 3.3, 89.81, 4, 6, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('T314', 388, 9.7, 9.8, 7.7, 92.93, 3, 5, 'APROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Bruno Ribeiro Almeida', '10000000389', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Engenharia de Software', '2026.1', 'Ativo');
+VALUES ('Bruno Ribeiro Almeida', '10000000389', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Engenharia de Software', '2025.2', 'Ativo');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
 VALUES
 (389, 1285, 3000, 200, 100);
 INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor_desconto, status_pagamento)
-            VALUES (389, '04/2026', 1571.46, 0.0, 'Aberto');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
+            VALUES (389, '04/2026', 1571.46, 0.0, 'Em aberto');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('T495', 389, 3.4, 5.2, 10.0, 89.35, 8, 1, 'APROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('T296', 389, 9.1, 2.9, 8.5, 82.58, 13, 1, 'APROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('T928', 389, 8.6, 8.4, 8.8, 86.59, 5, 4, 'APROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
@@ -5453,30 +5453,30 @@ INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor
                         VALUES ('S266', 390, 7.0, 3.5, 7.9, 77.83, 16, 1, 'APROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S486', 390, 9.8, 8.1, 8.7, 65.96, 25, 3, 'REPROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Lucas Gomes Ribeiro', '10000000391', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Farmácia', '2026.1', 'Trancado');
+VALUES ('Lucas Gomes Ribeiro', '10000000391', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Farmácia', '2024.1', 'Trancado');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
 VALUES
 (391, 1858, 3000, 200, 20);
 INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor_desconto, status_pagamento)
-            VALUES (391, '04/2026', 1595.86, 0.0, 'Aberto');
+            VALUES (391, '04/2026', 1595.86, 0.0, 'Em aberto');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Mariana Alves Souza', '10000000392', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Medicina', '2026.1', 'Ativo');
+VALUES ('Mariana Alves Souza', '10000000392', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Medicina', '2024.2', 'Ativo');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
 VALUES
 (392, 2875, 3000, 200, 41);
 INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor_desconto, status_pagamento)
-            VALUES (392, '04/2026', 1540.11, 0.0, 'Aberto');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
+            VALUES (392, '04/2026', 1540.11, 0.0, 'Em aberto');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S340', 392, 9.1, 5.7, 8.6, 99.71, 0, 4, 'APROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S486', 392, 7.9, 3.2, 9.4, 95.67, 3, 2, 'APROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S229', 392, 9.5, 5.5, 2.9, 71.53, 10, 3, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S802', 392, 7.9, 8.6, 4.9, 81.18, 14, 6, 'APROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S955', 392, 8.3, 5.2, 8.4, 69.71, 22, 1, 'REPROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Carlos Souza Almeida', '10000000393', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Engenharia de Software', '2026.1', 'Ativo');
+VALUES ('Carlos Souza Almeida', '10000000393', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Engenharia de Software', '2025.1', 'Ativo');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -5489,7 +5489,7 @@ INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor
                         VALUES ('T928', 393, 6.2, 5.7, 6.9, 90.68, 3, 1, 'APROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('T518', 393, 7.3, 8.8, 4.8, 99.77, 0, 3, 'APROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Yasmin Ribeiro Rodrigues', '10000000394', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Nutrição', '2026.1', 'Ativo');
+VALUES ('Yasmin Ribeiro Rodrigues', '10000000394', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Nutrição', '2025.2', 'Ativo');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -5516,7 +5516,7 @@ INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor
                         VALUES ('S461', 395, 9.4, 8.0, 6.2, 61.03, 14, 2, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S955', 395, 7.2, 5.0, 6.7, 90.19, 7, 3, 'APROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Lara Rodrigues Santos', '10000000396', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Ciência da Computação', '2026.1', 'Ativo');
+VALUES ('Lara Rodrigues Santos', '10000000396', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Ciência da Computação', '2024.1', 'Ativo');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -5528,7 +5528,7 @@ INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor
                         VALUES ('T656', 396, 8.8, 5.8, 8.9, 74.29, 9, 1, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('T402', 396, 9.1, 6.1, 8.1, 84.65, 11, 2, 'APROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Zeca Silva Almeida', '10000000397', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Ciência da Computação', '2026.1', 'Ativo');
+VALUES ('Zeca Silva Almeida', '10000000397', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Ciência da Computação', '2024.2', 'Ativo');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -5541,19 +5541,19 @@ INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor
                         VALUES ('T576', 397, 7.4, 8.5, 4.7, 96.62, 1, 5, 'APROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('T290', 397, 8.9, 6.5, 3.9, 80.89, 14, 3, 'APROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Vinicius Pereira Rodrigues', '10000000398', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Medicina', '2026.1', 'Ativo');
+VALUES ('Vinicius Pereira Rodrigues', '10000000398', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Medicina', '2025.1', 'Ativo');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
 VALUES
 (398, 1689, 3000, 200, 164);
 INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor_desconto, status_pagamento)
-            VALUES (398, '04/2026', 1389.52, 0.0, 'Aberto');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
+            VALUES (398, '04/2026', 1389.52, 0.0, 'Em aberto');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S755', 398, 3.6, 8.1, 3.1, 68.22, 23, 3, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S981', 398, 8.3, 7.6, 9.9, 89.03, 8, 4, 'APROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S118', 398, 4.4, 6.8, 4.0, 78.02, 16, 5, 'REPROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Carlos Alves Alves', '10000000399', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Nutrição', '2026.1', 'Ativo');
+VALUES ('Carlos Alves Alves', '10000000399', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Nutrição', '2025.2', 'Ativo');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -5579,7 +5579,7 @@ INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor
                         VALUES ('S266', 400, 4.9, 3.9, 6.0, 81.33, 13, 6, 'APROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S983', 400, 6.5, 8.5, 9.5, 96.85, 1, 1, 'APROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Bruno Santos Costa', '10000000401', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Fisioterapia', '2026.1', 'Ativo');
+VALUES ('Bruno Santos Costa', '10000000401', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Fisioterapia', '2024.1', 'Ativo');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -5592,7 +5592,7 @@ INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor
                         VALUES ('S293', 401, 3.8, 7.1, 9.6, 96.94, 2, 2, 'APROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S266', 401, 3.7, 4.6, 2.6, 83.22, 12, 3, 'REPROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Yasmin Ferreira Oliveira', '10000000402', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Farmácia', '2026.1', 'Ativo');
+VALUES ('Yasmin Ferreira Oliveira', '10000000402', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Farmácia', '2024.2', 'Ativo');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -5605,7 +5605,7 @@ INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor
                         VALUES ('S603', 402, 4.0, 2.1, 4.9, 85.95, 5, 1, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S600', 402, 5.4, 8.9, 3.5, 79.29, 15, 1, 'APROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Nicolas Rodrigues Costa', '10000000403', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Sistemas de Informação', '2026.1', 'Formado');
+VALUES ('Nicolas Rodrigues Costa', '10000000403', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Sistemas de Informação', '2025.1', 'Formado');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -5618,7 +5618,7 @@ INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor
                         VALUES ('T807', 403, 2.2, 8.8, 4.1, 79.7, 15, 5, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('T518', 403, 6.1, 3.6, 6.2, 77.53, 16, 3, 'APROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Wagner Ribeiro Gomes', '10000000404', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Medicina', '2026.1', 'Ativo');
+VALUES ('Wagner Ribeiro Gomes', '10000000404', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Medicina', '2025.2', 'Ativo');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -5643,7 +5643,7 @@ INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor
                         VALUES ('S755', 405, 6.7, 2.4, 7.9, 68.84, 22, 4, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S961', 405, 2.5, 9.2, 7.0, 86.65, 5, 5, 'APROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Vinicius Souza Santos', '10000000406', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Psicologia', '2026.1', 'Ativo');
+VALUES ('Vinicius Souza Santos', '10000000406', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Psicologia', '2024.1', 'Ativo');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -5655,7 +5655,7 @@ INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor
                         VALUES ('S983', 406, 9.2, 4.9, 9.6, 87.55, 4, 4, 'APROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S293', 406, 8.1, 2.9, 5.5, 90.35, 7, 1, 'APROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Quintino Oliveira Almeida', '10000000407', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Psicologia', '2026.1', 'Formado');
+VALUES ('Quintino Oliveira Almeida', '10000000407', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Psicologia', '2024.2', 'Formado');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -5668,7 +5668,7 @@ INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor
                         VALUES ('S118', 407, 9.5, 6.1, 2.1, 70.65, 21, 2, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S826', 407, 6.9, 3.8, 4.6, 88.48, 8, 8, 'REPROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Eduardo Almeida Carvalho', '10000000408', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Ciência da Computação', '2026.1', 'Formado');
+VALUES ('Eduardo Almeida Carvalho', '10000000408', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Ciência da Computação', '2025.1', 'Formado');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -5681,7 +5681,7 @@ INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor
                         VALUES ('T411', 408, 7.4, 5.9, 8.2, 65.04, 25, 8, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('T294', 408, 9.9, 8.5, 7.3, 63.23, 13, 7, 'REPROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Wagner Carvalho Carvalho', '10000000409', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Engenharia de Software', '2026.1', 'Formado');
+VALUES ('Wagner Carvalho Carvalho', '10000000409', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Engenharia de Software', '2025.2', 'Formado');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -5709,20 +5709,20 @@ INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor
                         VALUES ('T387', 410, 4.2, 4.3, 3.2, 79.81, 15, 7, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('T632', 410, 6.9, 2.1, 3.6, 70.02, 11, 1, 'REPROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Quintino Martins Carvalho', '10000000411', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Farmácia', '2026.1', 'Ativo');
+VALUES ('Quintino Martins Carvalho', '10000000411', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Farmácia', '2024.1', 'Ativo');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
 VALUES
 (411, 1398, 3000, 200, 132);
 INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor_desconto, status_pagamento)
-            VALUES (411, '04/2026', 1142.59, 0.0, 'Aberto');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
+            VALUES (411, '04/2026', 1142.59, 0.0, 'Em aberto');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S203', 411, 4.4, 7.7, 3.7, 70.09, 22, 2, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S350', 411, 8.6, 4.9, 9.8, 71.69, 20, 4, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S623', 411, 5.6, 9.5, 3.1, 94.06, 2, 3, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S490', 411, 2.1, 9.1, 7.2, 68.74, 11, 3, 'REPROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Quintino Oliveira Silva', '10000000412', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Engenharia de Software', '2026.1', 'Ativo');
+VALUES ('Quintino Oliveira Silva', '10000000412', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Engenharia de Software', '2024.2', 'Ativo');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -5734,7 +5734,7 @@ INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor
                         VALUES ('T397', 412, 5.2, 4.2, 9.6, 75.33, 18, 1, 'APROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('T812', 412, 9.8, 2.5, 6.5, 73.83, 19, 3, 'REPROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Vinicius Ferreira Alves', '10000000413', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Ciência da Computação', '2026.1', 'Ativo');
+VALUES ('Vinicius Ferreira Alves', '10000000413', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Ciência da Computação', '2025.1', 'Ativo');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -5747,7 +5747,7 @@ INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor
                         VALUES ('T694', 413, 9.2, 2.4, 4.2, 72.27, 10, 5, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('T632', 413, 2.7, 2.1, 3.6, 72.53, 10, 2, 'REPROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Wagner Carvalho Ferreira', '10000000414', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Sistemas de Informação', '2026.1', 'Formado');
+VALUES ('Wagner Carvalho Ferreira', '10000000414', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Sistemas de Informação', '2025.2', 'Formado');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -5766,13 +5766,13 @@ INSERT INTO Situacao_Academica
 VALUES
 (415, 335, 3000, 200, 149);
 INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor_desconto, status_pagamento)
-            VALUES (415, '04/2026', 1280.49, 0.0, 'Aberto');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
+            VALUES (415, '04/2026', 1280.49, 0.0, 'Em aberto');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('T218', 415, 5.6, 5.0, 7.5, 87.24, 5, 1, 'APROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('T766', 415, 8.2, 8.8, 3.1, 63.71, 26, 1, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('T302', 415, 3.7, 3.0, 5.0, 95.86, 1, 1, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('T497', 415, 8.6, 6.7, 7.0, 76.72, 17, 1, 'APROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Juliana Martins Almeida', '10000000416', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Sistemas de Informação', '2026.1', 'Formado');
+VALUES ('Juliana Martins Almeida', '10000000416', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Sistemas de Informação', '2024.1', 'Formado');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -5784,19 +5784,19 @@ INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor
                         VALUES ('T687', 416, 9.0, 4.1, 6.2, 62.82, 13, 2, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('T933', 416, 7.0, 9.4, 7.0, 74.77, 9, 6, 'REPROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Carlos Costa Lima', '10000000417', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Análise e Desenvolvimento de Sistemas', '2026.1', 'Ativo');
+VALUES ('Carlos Costa Lima', '10000000417', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Análise e Desenvolvimento de Sistemas', '2024.2', 'Ativo');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
 VALUES
 (417, 2821, 3000, 200, 139);
 INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor_desconto, status_pagamento)
-            VALUES (417, '04/2026', 1457.59, 0.0, 'Aberto');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
+            VALUES (417, '04/2026', 1457.59, 0.0, 'Em aberto');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('T294', 417, 9.6, 9.2, 4.3, 60.48, 14, 2, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('T274', 417, 8.9, 7.1, 5.2, 93.31, 2, 7, 'APROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('T454', 417, 2.2, 6.5, 2.1, 74.64, 9, 4, 'REPROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Samuel Carvalho Almeida', '10000000418', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Farmácia', '2026.1', 'Formado');
+VALUES ('Samuel Carvalho Almeida', '10000000418', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Farmácia', '2025.1', 'Formado');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -5810,7 +5810,7 @@ INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor
                         VALUES ('S955', 418, 8.5, 9.7, 5.6, 79.63, 15, 4, 'APROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S660', 418, 9.4, 6.7, 3.3, 73.82, 19, 6, 'REPROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Tiago Souza Ribeiro', '10000000419', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Sistemas de Informação', '2026.1', 'Ativo');
+VALUES ('Tiago Souza Ribeiro', '10000000419', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Sistemas de Informação', '2025.2', 'Ativo');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -5836,19 +5836,19 @@ INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor
                         VALUES ('T100', 420, 6.9, 4.9, 9.8, 93.39, 2, 1, 'APROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('T972', 420, 9.1, 10.0, 6.3, 60.8, 14, 1, 'REPROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Xavier Ferreira Pereira', '10000000421', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Fisioterapia', '2026.1', 'Ativo');
+VALUES ('Xavier Ferreira Pereira', '10000000421', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Fisioterapia', '2024.1', 'Ativo');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
 VALUES
 (421, 307, 3000, 200, 21);
 INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor_desconto, status_pagamento)
-            VALUES (421, '04/2026', 1656.55, 0.0, 'Aberto');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
+            VALUES (421, '04/2026', 1656.55, 0.0, 'Em aberto');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S118', 421, 2.5, 2.1, 4.6, 72.38, 20, 1, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S333', 421, 4.8, 6.7, 3.8, 62.8, 27, 1, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S587', 421, 8.2, 4.2, 2.9, 72.17, 10, 1, 'REPROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Tiago Martins Souza', '10000000422', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Psicologia', '2026.1', 'Ativo');
+VALUES ('Tiago Martins Souza', '10000000422', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Psicologia', '2024.2', 'Ativo');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -5861,20 +5861,20 @@ INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor
                         VALUES ('S350', 422, 3.4, 7.6, 3.7, 99.75, 0, 2, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S660', 422, 4.4, 4.9, 7.8, 68.3, 23, 2, 'REPROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Olivia Ribeiro Santos', '10000000423', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Medicina', '2026.1', 'Ativo');
+VALUES ('Olivia Ribeiro Santos', '10000000423', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Medicina', '2025.1', 'Ativo');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
 VALUES
 (423, 1233, 3000, 200, 103);
 INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor_desconto, status_pagamento)
-            VALUES (423, '04/2026', 1277.23, 0.0, 'Aberto');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
+            VALUES (423, '04/2026', 1277.23, 0.0, 'Em aberto');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S461', 423, 9.6, 6.3, 8.9, 98.56, 1, 4, 'APROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S333', 423, 5.8, 4.8, 6.4, 81.41, 13, 2, 'APROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S623', 423, 2.7, 8.6, 8.0, 75.25, 9, 3, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S340', 423, 6.4, 7.0, 3.4, 82.55, 13, 1, 'APROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Wagner Ferreira Lima', '10000000424', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Nutrição', '2026.1', 'Formado');
+VALUES ('Wagner Ferreira Lima', '10000000424', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Nutrição', '2025.2', 'Formado');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -5896,7 +5896,7 @@ VALUES
 INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor_desconto, status_pagamento)
             VALUES (425, '04/2026', 1434.52, 0.0, 'Atrasado');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Bruno Martins Oliveira', '10000000426', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Nutrição', '2026.1', 'Ativo');
+VALUES ('Bruno Martins Oliveira', '10000000426', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Nutrição', '2024.1', 'Ativo');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -5908,16 +5908,16 @@ INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor
                         VALUES ('S203', 426, 4.2, 5.5, 9.6, 67.94, 23, 1, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S576', 426, 7.4, 4.7, 7.4, 90.25, 4, 2, 'APROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Tiago Ribeiro Costa', '10000000427', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Psicologia', '2026.1', 'Trancado');
+VALUES ('Tiago Ribeiro Costa', '10000000427', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Psicologia', '2024.2', 'Trancado');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
 VALUES
 (427, 234, 3000, 200, 20);
 INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor_desconto, status_pagamento)
-            VALUES (427, '04/2026', 1302.48, 0.0, 'Aberto');
+            VALUES (427, '04/2026', 1302.48, 0.0, 'Em aberto');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Vinicius Costa Ferreira', '10000000428', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Enfermagem', '2026.1', 'Trancado');
+VALUES ('Vinicius Costa Ferreira', '10000000428', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Enfermagem', '2025.1', 'Trancado');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -5926,7 +5926,7 @@ VALUES
 INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor_desconto, status_pagamento)
             VALUES (428, '04/2026', 1336.69, 0.0, 'Pago');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Pedro Silva Costa', '10000000429', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Sistemas de Informação', '2026.1', 'Trancado');
+VALUES ('Pedro Silva Costa', '10000000429', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Sistemas de Informação', '2025.2', 'Trancado');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -5942,13 +5942,13 @@ INSERT INTO Situacao_Academica
 VALUES
 (430, 382, 3000, 200, 170);
 INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor_desconto, status_pagamento)
-            VALUES (430, '04/2026', 1479.23, 0.0, 'Aberto');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
+            VALUES (430, '04/2026', 1479.23, 0.0, 'Em aberto');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S981', 430, 3.1, 6.6, 4.5, 68.23, 23, 1, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S740', 430, 8.9, 5.8, 2.1, 62.71, 13, 2, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S112', 430, 8.7, 7.1, 7.8, 63.42, 26, 1, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S538', 430, 8.1, 8.5, 4.7, 72.67, 10, 1, 'REPROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Rafaela Oliveira Silva', '10000000431', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Nutrição', '2026.1', 'Ativo');
+VALUES ('Rafaela Oliveira Silva', '10000000431', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Nutrição', '2024.1', 'Ativo');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -5960,19 +5960,19 @@ INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor
                         VALUES ('S802', 431, 7.8, 3.0, 3.5, 84.83, 11, 5, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S990', 431, 8.2, 7.4, 3.9, 98.98, 1, 2, 'APROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Lara Silva Silva', '10000000432', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Análise e Desenvolvimento de Sistemas', '2026.1', 'Ativo');
+VALUES ('Lara Silva Silva', '10000000432', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Análise e Desenvolvimento de Sistemas', '2024.2', 'Ativo');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
 VALUES
 (432, 657, 3000, 200, 24);
 INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor_desconto, status_pagamento)
-            VALUES (432, '04/2026', 1350.73, 0.0, 'Aberto');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
+            VALUES (432, '04/2026', 1350.73, 0.0, 'Em aberto');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('T403', 432, 4.5, 6.8, 7.4, 67.9, 23, 2, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('T274', 432, 4.1, 4.6, 2.1, 68.67, 11, 2, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('T704', 432, 4.8, 6.7, 4.5, 79.99, 14, 2, 'APROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Gabriel Martins Gomes', '10000000433', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Nutrição', '2026.1', 'Formado');
+VALUES ('Gabriel Martins Gomes', '10000000433', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Nutrição', '2025.1', 'Formado');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -5984,7 +5984,7 @@ INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor
                         VALUES ('S397', 433, 7.0, 5.1, 6.1, 71.94, 20, 7, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S802', 433, 5.6, 2.3, 6.0, 95.47, 3, 1, 'REPROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Bruno Carvalho Silva', '10000000434', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Enfermagem', '2026.1', 'Ativo');
+VALUES ('Bruno Carvalho Silva', '10000000434', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Enfermagem', '2025.2', 'Ativo');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -6008,7 +6008,7 @@ INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor
                         VALUES ('S803', 435, 2.1, 5.4, 4.9, 91.01, 3, 2, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S770', 435, 2.6, 4.4, 7.6, 82.31, 6, 2, 'REPROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Fernanda Ribeiro Pereira', '10000000436', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Ciência da Computação', '2026.1', 'Trancado');
+VALUES ('Fernanda Ribeiro Pereira', '10000000436', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Ciência da Computação', '2024.1', 'Trancado');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -6017,7 +6017,7 @@ VALUES
 INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor_desconto, status_pagamento)
             VALUES (436, '04/2026', 1719.35, 0.0, 'Pago');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Zeca Santos Lima', '10000000437', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Enfermagem', '2026.1', 'Trancado');
+VALUES ('Zeca Santos Lima', '10000000437', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Enfermagem', '2024.2', 'Trancado');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -6026,7 +6026,7 @@ VALUES
 INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor_desconto, status_pagamento)
             VALUES (437, '04/2026', 1287.58, 0.0, 'Atrasado');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Nicolas Gomes Ribeiro', '10000000438', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Fisioterapia', '2026.1', 'Ativo');
+VALUES ('Nicolas Gomes Ribeiro', '10000000438', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Fisioterapia', '2025.1', 'Ativo');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -6039,7 +6039,7 @@ INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor
                         VALUES ('S293', 438, 8.6, 8.7, 5.2, 65.75, 25, 1, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S740', 438, 6.0, 6.4, 2.9, 87.95, 4, 1, 'REPROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Yasmin Almeida Ferreira', '10000000439', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Medicina', '2026.1', 'Ativo');
+VALUES ('Yasmin Almeida Ferreira', '10000000439', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Medicina', '2025.2', 'Ativo');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -6064,7 +6064,7 @@ INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor
                         VALUES ('T274', 440, 7.0, 4.4, 5.5, 92.31, 3, 2, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('T593', 440, 3.2, 6.7, 4.9, 64.93, 25, 3, 'REPROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Xavier Gomes Alves', '10000000441', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Análise e Desenvolvimento de Sistemas', '2026.1', 'Ativo');
+VALUES ('Xavier Gomes Alves', '10000000441', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Análise e Desenvolvimento de Sistemas', '2024.1', 'Ativo');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -6076,7 +6076,7 @@ INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor
                         VALUES ('T403', 441, 3.5, 6.0, 8.1, 69.88, 22, 6, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('T759', 441, 7.8, 3.4, 8.1, 63.84, 26, 1, 'REPROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Rafaela Gomes Carvalho', '10000000442', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Nutrição', '2026.1', 'Ativo');
+VALUES ('Rafaela Gomes Carvalho', '10000000442', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Nutrição', '2024.2', 'Ativo');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -6089,19 +6089,19 @@ INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor
                         VALUES ('S882', 442, 3.1, 3.7, 6.6, 90.08, 7, 5, 'APROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S203', 442, 6.6, 7.0, 9.0, 96.99, 2, 7, 'APROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Eduardo Gomes Alves', '10000000443', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Ciência da Computação', '2026.1', 'Ativo');
+VALUES ('Eduardo Gomes Alves', '10000000443', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Ciência da Computação', '2025.1', 'Ativo');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
 VALUES
 (443, 358, 3000, 200, 165);
 INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor_desconto, status_pagamento)
-            VALUES (443, '04/2026', 1044.8, 0.0, 'Aberto');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
+            VALUES (443, '04/2026', 1044.8, 0.0, 'Em aberto');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('T586', 443, 6.2, 3.4, 9.8, 87.22, 9, 2, 'APROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('T933', 443, 4.1, 10.0, 4.6, 66.29, 12, 1, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('T166', 443, 9.5, 5.1, 9.8, 80.01, 7, 1, 'APROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Eduardo Oliveira Oliveira', '10000000444', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Engenharia de Software', '2026.1', 'Trancado');
+VALUES ('Eduardo Oliveira Oliveira', '10000000444', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Engenharia de Software', '2025.2', 'Trancado');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -6122,7 +6122,7 @@ INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor
                         VALUES ('T171', 445, 4.6, 4.5, 6.5, 81.43, 13, 1, 'APROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('T858', 445, 2.4, 2.0, 9.9, 64.73, 13, 3, 'REPROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Lara Pereira Rodrigues', '10000000446', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Ciência da Computação', '2026.1', 'Trancado');
+VALUES ('Lara Pereira Rodrigues', '10000000446', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Ciência da Computação', '2024.1', 'Trancado');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -6131,16 +6131,16 @@ VALUES
 INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor_desconto, status_pagamento)
             VALUES (446, '04/2026', 1718.63, 0.0, 'Atrasado');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Daniela Silva Almeida', '10000000447', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Medicina', '2026.1', 'Trancado');
+VALUES ('Daniela Silva Almeida', '10000000447', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Medicina', '2024.2', 'Trancado');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
 VALUES
 (447, 1303, 3000, 200, 130);
 INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor_desconto, status_pagamento)
-            VALUES (447, '04/2026', 1600.4, 0.0, 'Aberto');
+            VALUES (447, '04/2026', 1600.4, 0.0, 'Em aberto');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Bruno Oliveira Santos', '10000000448', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Engenharia de Software', '2026.1', 'Ativo');
+VALUES ('Bruno Oliveira Santos', '10000000448', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Engenharia de Software', '2025.1', 'Ativo');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -6153,7 +6153,7 @@ INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor
                         VALUES ('T294', 448, 4.1, 2.7, 3.6, 88.6, 4, 1, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('T481', 448, 8.2, 2.4, 5.5, 97.58, 1, 2, 'REPROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Nicolas Alves Alves', '10000000449', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Nutrição', '2026.1', 'Formado');
+VALUES ('Nicolas Alves Alves', '10000000449', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Nutrição', '2025.2', 'Formado');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -6178,7 +6178,7 @@ INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor
                         VALUES ('S229', 450, 9.0, 7.1, 9.8, 94.09, 2, 7, 'APROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S882', 450, 2.7, 8.1, 3.4, 76.27, 17, 6, 'REPROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Vinicius Costa Lima', '10000000451', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Enfermagem', '2026.1', 'Ativo');
+VALUES ('Vinicius Costa Lima', '10000000451', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Enfermagem', '2024.1', 'Ativo');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -6190,7 +6190,7 @@ INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor
                         VALUES ('S490', 451, 8.2, 2.2, 3.0, 85.29, 5, 3, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S755', 451, 6.5, 8.8, 2.7, 85.76, 10, 3, 'APROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Tiago Ferreira Carvalho', '10000000452', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Ciência da Computação', '2026.1', 'Ativo');
+VALUES ('Tiago Ferreira Carvalho', '10000000452', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Ciência da Computação', '2024.2', 'Ativo');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -6203,7 +6203,7 @@ INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor
                         VALUES ('T351', 452, 9.9, 5.2, 8.4, 96.4, 1, 5, 'APROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('T324', 452, 5.4, 8.1, 9.0, 93.99, 2, 1, 'APROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Vinicius Santos Lima', '10000000453', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Farmácia', '2026.1', 'Ativo');
+VALUES ('Vinicius Santos Lima', '10000000453', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Farmácia', '2025.1', 'Ativo');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -6215,7 +6215,7 @@ INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor
                         VALUES ('S118', 453, 4.2, 7.1, 6.7, 86.16, 10, 6, 'APROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S623', 453, 7.6, 9.9, 3.9, 81.83, 7, 8, 'APROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Yasmin Lima Rodrigues', '10000000454', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Análise e Desenvolvimento de Sistemas', '2026.1', 'Ativo');
+VALUES ('Yasmin Lima Rodrigues', '10000000454', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Análise e Desenvolvimento de Sistemas', '2025.2', 'Ativo');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -6240,7 +6240,7 @@ INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor
                         VALUES ('T218', 455, 2.6, 6.2, 5.6, 95.77, 2, 1, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('T466', 455, 7.0, 9.5, 7.8, 79.97, 7, 6, 'REPROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Bruno Gomes Carvalho', '10000000456', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Psicologia', '2026.1', 'Trancado');
+VALUES ('Bruno Gomes Carvalho', '10000000456', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Psicologia', '2024.1', 'Trancado');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -6249,29 +6249,29 @@ VALUES
 INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor_desconto, status_pagamento)
             VALUES (456, '04/2026', 1544.29, 0.0, 'Atrasado');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Olivia Rodrigues Oliveira', '10000000457', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Fisioterapia', '2026.1', 'Ativo');
+VALUES ('Olivia Rodrigues Oliveira', '10000000457', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Fisioterapia', '2024.2', 'Ativo');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
 VALUES
 (457, 1146, 3000, 200, 18);
 INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor_desconto, status_pagamento)
-            VALUES (457, '04/2026', 1161.98, 0.0, 'Aberto');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
+            VALUES (457, '04/2026', 1161.98, 0.0, 'Em aberto');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S229', 457, 7.4, 9.6, 2.8, 93.85, 2, 2, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S882', 457, 8.4, 5.8, 6.6, 69.77, 22, 3, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S803', 457, 3.6, 5.7, 7.9, 98.76, 0, 1, 'APROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S112', 457, 8.6, 2.5, 2.0, 93.14, 5, 4, 'REPROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Quintino Santos Carvalho', '10000000458', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Medicina', '2026.1', 'Trancado');
+VALUES ('Quintino Santos Carvalho', '10000000458', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Medicina', '2025.1', 'Trancado');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
 VALUES
 (458, 2852, 3000, 200, 174);
 INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor_desconto, status_pagamento)
-            VALUES (458, '04/2026', 1635.58, 0.0, 'Aberto');
+            VALUES (458, '04/2026', 1635.58, 0.0, 'Em aberto');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Daniela Ferreira Rodrigues', '10000000459', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Psicologia', '2026.1', 'Formado');
+VALUES ('Daniela Ferreira Rodrigues', '10000000459', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Psicologia', '2025.2', 'Formado');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -6298,20 +6298,20 @@ INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor
                         VALUES ('S826', 460, 10.0, 3.8, 2.9, 89.43, 8, 7, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S882', 460, 5.2, 8.1, 7.0, 94.39, 4, 6, 'APROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Carlos Santos Santos', '10000000461', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Nutrição', '2026.1', 'Ativo');
+VALUES ('Carlos Santos Santos', '10000000461', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Nutrição', '2024.1', 'Ativo');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
 VALUES
 (461, 2047, 3000, 200, 80);
 INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor_desconto, status_pagamento)
-            VALUES (461, '04/2026', 1616.49, 0.0, 'Aberto');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
+            VALUES (461, '04/2026', 1616.49, 0.0, 'Em aberto');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S397', 461, 4.8, 4.4, 5.2, 62.28, 27, 3, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S486', 461, 2.5, 7.7, 3.3, 73.08, 19, 2, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S490', 461, 3.6, 5.2, 4.3, 65.66, 12, 2, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S350', 461, 5.2, 2.2, 7.4, 87.45, 9, 3, 'APROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Eduardo Pereira Costa', '10000000462', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Enfermagem', '2026.1', 'Formado');
+VALUES ('Eduardo Pereira Costa', '10000000462', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Enfermagem', '2024.2', 'Formado');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -6324,16 +6324,16 @@ INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor
                         VALUES ('S623', 462, 10.0, 8.8, 6.4, 82.86, 6, 8, 'APROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S660', 462, 7.8, 3.3, 7.6, 99.78, 0, 3, 'APROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Daniela Souza Martins', '10000000463', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Fisioterapia', '2026.1', 'Trancado');
+VALUES ('Daniela Souza Martins', '10000000463', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Fisioterapia', '2025.1', 'Trancado');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
 VALUES
 (463, 211, 3000, 200, 10);
 INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor_desconto, status_pagamento)
-            VALUES (463, '04/2026', 1004.19, 0.0, 'Aberto');
+            VALUES (463, '04/2026', 1004.19, 0.0, 'Em aberto');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Quintino Carvalho Pereira', '10000000464', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Ciência da Computação', '2026.1', 'Ativo');
+VALUES ('Quintino Carvalho Pereira', '10000000464', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Ciência da Computação', '2025.2', 'Ativo');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -6360,7 +6360,7 @@ INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor
                         VALUES ('S600', 465, 7.2, 4.7, 4.6, 81.5, 13, 1, 'APROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S766', 465, 9.6, 5.1, 8.7, 86.97, 5, 2, 'APROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Xavier Pereira Rodrigues', '10000000466', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Psicologia', '2026.1', 'Ativo');
+VALUES ('Xavier Pereira Rodrigues', '10000000466', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Psicologia', '2024.1', 'Ativo');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -6372,7 +6372,7 @@ INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor
                         VALUES ('S703', 466, 9.4, 2.5, 7.7, 80.63, 14, 3, 'APROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S961', 466, 6.9, 8.2, 7.9, 70.32, 11, 2, 'REPROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Samuel Costa Martins', '10000000467', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Sistemas de Informação', '2026.1', 'Trancado');
+VALUES ('Samuel Costa Martins', '10000000467', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Sistemas de Informação', '2024.2', 'Trancado');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -6381,7 +6381,7 @@ VALUES
 INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor_desconto, status_pagamento)
             VALUES (467, '04/2026', 1208.34, 0.0, 'Atrasado');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Juliana Santos Carvalho', '10000000468', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Ciência da Computação', '2026.1', 'Ativo');
+VALUES ('Juliana Santos Carvalho', '10000000468', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Ciência da Computação', '2025.1', 'Ativo');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -6394,7 +6394,7 @@ INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor
                         VALUES ('T501', 468, 9.2, 8.7, 3.8, 92.88, 3, 1, 'APROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('T714', 468, 4.9, 4.1, 5.4, 90.51, 3, 3, 'REPROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Lucas Alves Santos', '10000000469', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Análise e Desenvolvimento de Sistemas', '2026.1', 'Ativo');
+VALUES ('Lucas Alves Santos', '10000000469', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Análise e Desenvolvimento de Sistemas', '2025.2', 'Ativo');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -6420,28 +6420,28 @@ INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor
                         VALUES ('S981', 470, 2.4, 6.1, 8.1, 63.44, 26, 2, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S603', 470, 10.0, 3.7, 3.5, 75.52, 9, 4, 'REPROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Tiago Martins Lima', '10000000471', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Análise e Desenvolvimento de Sistemas', '2026.1', 'Ativo');
+VALUES ('Tiago Martins Lima', '10000000471', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Análise e Desenvolvimento de Sistemas', '2024.1', 'Ativo');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
 VALUES
 (471, 178, 3000, 200, 131);
 INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor_desconto, status_pagamento)
-            VALUES (471, '04/2026', 1699.81, 0.0, 'Aberto');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
+            VALUES (471, '04/2026', 1699.81, 0.0, 'Em aberto');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('T551', 471, 3.9, 5.6, 9.2, 84.83, 11, 1, 'APROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('T928', 471, 3.8, 10.0, 4.6, 69.96, 11, 1, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('T858', 471, 2.4, 2.1, 4.2, 83.26, 6, 1, 'REPROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Tatiana Ribeiro Gomes', '10000000472', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Psicologia', '2026.1', 'Trancado');
+VALUES ('Tatiana Ribeiro Gomes', '10000000472', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Psicologia', '2024.2', 'Trancado');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
 VALUES
 (472, 1636, 3000, 200, 45);
 INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor_desconto, status_pagamento)
-            VALUES (472, '04/2026', 1459.76, 0.0, 'Aberto');
+            VALUES (472, '04/2026', 1459.76, 0.0, 'Em aberto');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Yasmin Santos Pereira', '10000000473', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Farmácia', '2026.1', 'Ativo');
+VALUES ('Yasmin Santos Pereira', '10000000473', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Farmácia', '2025.1', 'Ativo');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -6453,7 +6453,7 @@ INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor
                         VALUES ('S293', 473, 5.7, 2.1, 6.7, 82.27, 13, 1, 'APROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S631', 473, 4.7, 7.4, 3.7, 61.87, 14, 1, 'REPROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Lara Costa Rodrigues', '10000000474', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Enfermagem', '2026.1', 'Formado');
+VALUES ('Lara Costa Rodrigues', '10000000474', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Enfermagem', '2025.2', 'Formado');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -6477,7 +6477,7 @@ INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor
                         VALUES ('S118', 475, 9.1, 7.8, 7.1, 79.32, 15, 1, 'APROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S755', 475, 9.0, 5.1, 4.6, 92.43, 5, 1, 'APROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Tatiana Carvalho Alves', '10000000476', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Medicina', '2026.1', 'Ativo');
+VALUES ('Tatiana Carvalho Alves', '10000000476', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Medicina', '2024.1', 'Ativo');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -6489,19 +6489,19 @@ INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor
                         VALUES ('S766', 476, 4.5, 2.5, 9.5, 98.28, 1, 1, 'APROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S266', 476, 9.9, 6.1, 4.8, 86.17, 10, 1, 'APROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Vinicius Martins Martins', '10000000477', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Ciência da Computação', '2026.1', 'Ativo');
+VALUES ('Vinicius Martins Martins', '10000000477', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Ciência da Computação', '2024.2', 'Ativo');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
 VALUES
 (477, 1208, 3000, 200, 19);
 INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor_desconto, status_pagamento)
-            VALUES (477, '04/2026', 1449.85, 0.0, 'Aberto');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
+            VALUES (477, '04/2026', 1449.85, 0.0, 'Em aberto');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('T576', 477, 8.5, 7.7, 9.4, 95.31, 2, 2, 'APROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('T134', 477, 4.9, 8.8, 4.1, 61.84, 14, 3, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('T395', 477, 3.0, 2.8, 5.3, 93.25, 5, 3, 'REPROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Tatiana Lima Almeida', '10000000478', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Ciência da Computação', '2026.1', 'Ativo');
+VALUES ('Tatiana Lima Almeida', '10000000478', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Ciência da Computação', '2025.1', 'Ativo');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -6513,7 +6513,7 @@ INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor
                         VALUES ('T247', 478, 4.1, 8.9, 5.2, 78.36, 8, 2, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('T411', 478, 4.1, 7.7, 4.2, 71.96, 20, 2, 'REPROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Zeca Ribeiro Santos', '10000000479', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Medicina', '2026.1', 'Trancado');
+VALUES ('Zeca Ribeiro Santos', '10000000479', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Medicina', '2025.2', 'Trancado');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -6529,9 +6529,9 @@ INSERT INTO Situacao_Academica
 VALUES
 (480, 2324, 3000, 200, 49);
 INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor_desconto, status_pagamento)
-            VALUES (480, '04/2026', 1395.89, 0.0, 'Aberto');
+            VALUES (480, '04/2026', 1395.89, 0.0, 'Em aberto');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Wagner Ferreira Silva', '10000000481', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Farmácia', '2026.1', 'Trancado');
+VALUES ('Wagner Ferreira Silva', '10000000481', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Farmácia', '2024.1', 'Trancado');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -6540,7 +6540,7 @@ VALUES
 INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor_desconto, status_pagamento)
             VALUES (481, '04/2026', 1456.15, 0.0, 'Atrasado');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Mariana Ferreira Santos', '10000000482', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Nutrição', '2026.1', 'Trancado');
+VALUES ('Mariana Ferreira Santos', '10000000482', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Nutrição', '2024.2', 'Trancado');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -6549,16 +6549,16 @@ VALUES
 INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor_desconto, status_pagamento)
             VALUES (482, '04/2026', 1684.43, 0.0, 'Atrasado');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Tiago Pereira Oliveira', '10000000483', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Psicologia', '2026.1', 'Trancado');
+VALUES ('Tiago Pereira Oliveira', '10000000483', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Psicologia', '2025.1', 'Trancado');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
 VALUES
 (483, 2565, 3000, 200, 99);
 INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor_desconto, status_pagamento)
-            VALUES (483, '04/2026', 1103.57, 0.0, 'Aberto');
+            VALUES (483, '04/2026', 1103.57, 0.0, 'Em aberto');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Bruno Souza Rodrigues', '10000000484', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Enfermagem', '2026.1', 'Ativo');
+VALUES ('Bruno Souza Rodrigues', '10000000484', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Enfermagem', '2025.2', 'Ativo');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -6582,19 +6582,19 @@ INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor
                         VALUES ('T607', 485, 3.2, 8.8, 8.8, 78.89, 15, 2, 'APROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('T209', 485, 9.8, 7.7, 9.7, 72.26, 10, 5, 'REPROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Pedro Oliveira Ribeiro', '10000000486', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Nutrição', '2026.1', 'Ativo');
+VALUES ('Pedro Oliveira Ribeiro', '10000000486', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Nutrição', '2024.1', 'Ativo');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
 VALUES
 (486, 511, 3000, 200, 180);
 INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor_desconto, status_pagamento)
-            VALUES (486, '04/2026', 1198.82, 0.0, 'Aberto');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
+            VALUES (486, '04/2026', 1198.82, 0.0, 'Em aberto');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S826', 486, 4.4, 3.6, 4.0, 98.51, 1, 2, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S955', 486, 8.6, 3.2, 3.6, 82.95, 12, 1, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S423', 486, 8.7, 4.7, 9.8, 91.27, 6, 2, 'APROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Gabriel Ribeiro Oliveira', '10000000487', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Sistemas de Informação', '2026.1', 'Formado');
+VALUES ('Gabriel Ribeiro Oliveira', '10000000487', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Sistemas de Informação', '2024.2', 'Formado');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -6606,7 +6606,7 @@ INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor
                         VALUES ('T586', 487, 5.2, 5.9, 5.4, 67.55, 23, 6, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('T411', 487, 6.5, 5.1, 2.6, 90.64, 7, 7, 'REPROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Wagner Souza Ribeiro', '10000000488', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Engenharia de Software', '2026.1', 'Trancado');
+VALUES ('Wagner Souza Ribeiro', '10000000488', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Engenharia de Software', '2025.1', 'Trancado');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -6615,7 +6615,7 @@ VALUES
 INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor_desconto, status_pagamento)
             VALUES (488, '04/2026', 1248.74, 0.0, 'Atrasado');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Lucas Pereira Ribeiro', '10000000489', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Medicina', '2026.1', 'Ativo');
+VALUES ('Lucas Pereira Ribeiro', '10000000489', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Medicina', '2025.2', 'Ativo');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -6640,7 +6640,7 @@ INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor
                         VALUES ('S486', 490, 3.1, 8.8, 6.3, 96.96, 2, 1, 'APROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S981', 490, 4.0, 7.0, 7.8, 84.75, 11, 1, 'APROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Vinicius Martins Oliveira', '10000000491', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Engenharia de Software', '2026.1', 'Formado');
+VALUES ('Vinicius Martins Oliveira', '10000000491', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Engenharia de Software', '2024.1', 'Formado');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -6652,16 +6652,16 @@ INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor
                         VALUES ('T640', 491, 9.5, 4.2, 9.0, 66.33, 12, 8, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('T308', 491, 7.2, 7.4, 3.5, 83.15, 6, 2, 'REPROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Tiago Ferreira Carvalho', '10000000492', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Nutrição', '2026.1', 'Trancado');
+VALUES ('Tiago Ferreira Carvalho', '10000000492', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Nutrição', '2024.2', 'Trancado');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
 VALUES
 (492, 2801, 3000, 200, 130);
 INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor_desconto, status_pagamento)
-            VALUES (492, '04/2026', 1162.18, 0.0, 'Aberto');
+            VALUES (492, '04/2026', 1162.18, 0.0, 'Em aberto');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Samuel Martins Costa', '10000000493', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Engenharia de Software', '2026.1', 'Trancado');
+VALUES ('Samuel Martins Costa', '10000000493', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Engenharia de Software', '2025.1', 'Trancado');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -6670,7 +6670,7 @@ VALUES
 INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor_desconto, status_pagamento)
             VALUES (493, '04/2026', 1069.97, 0.0, 'Atrasado');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Igor Oliveira Gomes', '10000000494', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Engenharia de Software', '2026.1', 'Ativo');
+VALUES ('Igor Oliveira Gomes', '10000000494', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Engenharia de Software', '2025.2', 'Ativo');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -6696,7 +6696,7 @@ INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor
                         VALUES ('T466', 495, 2.3, 9.9, 9.9, 67.51, 12, 5, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('T687', 495, 4.9, 8.7, 6.5, 88.39, 4, 4, 'APROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Ursula Lima Santos', '10000000496', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Psicologia', '2026.1', 'Ativo');
+VALUES ('Ursula Lima Santos', '10000000496', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Psicologia', '2024.1', 'Ativo');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -6710,20 +6710,20 @@ INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor
                         VALUES ('S599', 496, 9.0, 9.0, 9.6, 78.92, 8, 4, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S660', 496, 3.2, 7.2, 3.6, 94.22, 4, 4, 'REPROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Gabriel Ribeiro Alves', '10000000497', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Psicologia', '2026.1', 'Ativo');
+VALUES ('Gabriel Ribeiro Alves', '10000000497', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Psicologia', '2024.2', 'Ativo');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
 VALUES
 (497, 878, 3000, 200, 80);
 INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor_desconto, status_pagamento)
-            VALUES (497, '04/2026', 1402.3, 0.0, 'Aberto');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
+            VALUES (497, '04/2026', 1402.3, 0.0, 'Em aberto');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S623', 497, 5.9, 6.5, 3.9, 81.97, 6, 3, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S327', 497, 2.5, 3.4, 6.3, 64.21, 13, 1, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S490', 497, 4.5, 8.3, 9.3, 63.4, 13, 3, 'REPROVADO');INSERT INTO Desempenho (codigo_disciplina, matricula_aluno, nota_av1, nota_av2, nota_av3, frequencia, num_faltas, semestre_letivo, situacao)
                         VALUES ('S755', 497, 9.8, 9.0, 3.5, 99.31, 0, 2, 'APROVADO');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Ana Pereira Costa', '10000000498', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Sistemas de Informação', '2026.1', 'Trancado');
+VALUES ('Ana Pereira Costa', '10000000498', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Sistemas de Informação', '2025.1', 'Trancado');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
@@ -6732,7 +6732,7 @@ VALUES
 INSERT INTO Financeiro(fk_matricula_aluno, mes_referencia, valor_integral, valor_desconto, status_pagamento)
             VALUES (498, '04/2026', 1439.9, 0.0, 'Atrasado');
 INSERT INTO Aluno (nome, CPF, senha, curso, semestre_atual, status_aluno)
-VALUES ('Lucas Costa Oliveira', '10000000499', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Ciência da Computação', '2026.1', 'Ativo');
+VALUES ('Lucas Costa Oliveira', '10000000499', '$2b$12$uWNhwYjOS/PP8dKesagf1..OoBl5ehqJGpEpQd6P2y7u2U3pG1E1a', 'Ciência da Computação', '2025.2', 'Ativo');
 
 INSERT INTO Situacao_Academica
 (fk_matricula_aluno, carga_horaria_obrigatoria_obtida, carga_horaria_obrigatoria_exigida, carga_horaria_optativa_exigida, carga_horaria_optativa_obtida)
