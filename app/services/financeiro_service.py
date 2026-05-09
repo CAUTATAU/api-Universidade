@@ -20,11 +20,13 @@ def _get_aluno(db: Session, aluno_id: int) -> Aluno:
 def _to_output(f: Financeiro) -> FinanceiroOutput:
     return FinanceiroOutput(
         id=f.id,
+        fk_matricula_aluno=f.fk_matricula_aluno,
         mes_referencia=f.mes_referencia,
         valor_integral=f.valor_integral,
         valor_desconto=f.valor_desconto,
-        valor_final=f.valor_integral - f.valor_desconto,
+        valor_final=f.valor_final,
         status_pagamento=f.status_pagamento,
+        data_vencimento=f.data_vencimento,
     )
 
 
@@ -46,6 +48,17 @@ def get_mensalidades_pendentes(db: Session, aluno_id: int) -> list:
         Financeiro.status_pagamento.in_(["Aberto", "Em aberto", "Atrasado"]),
     ).all()
     return [_to_output(f) for f in faturas]
+
+
+def obter_proximo_vencimento(db: Session, matricula: int):
+    """Retorna o próximo boleto não-Pago do aluno, ordenado por data_vencimento ASC."""
+    return (
+        db.query(Financeiro)
+        .filter(Financeiro.fk_matricula_aluno == matricula)
+        .filter(Financeiro.status_pagamento != "Pago")
+        .order_by(Financeiro.data_vencimento.asc())
+        .first()
+    )
 
 
 def get_resumo_financeiro(db: Session, aluno_id: int) -> ResumoFinanceiroOutput:

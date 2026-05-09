@@ -98,11 +98,13 @@ class SituacaoAcademicaOutput(BaseModel):
 
 class FinanceiroOutput(BaseModel):
     id: int
+    fk_matricula_aluno: int
     mes_referencia: Optional[str]
     valor_integral: float
     valor_desconto: float
     valor_final: float
     status_pagamento: Optional[str]
+    data_vencimento: date
 
     model_config = {"from_attributes": True}
 

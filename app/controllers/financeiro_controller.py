@@ -1,4 +1,4 @@
-from fastapi import APIRouter, Depends
+from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
 from typing import List
 
@@ -28,6 +28,19 @@ def mensalidades(db: Session = Depends(get_db), current_user: dict = Depends(get
 )
 def mensalidades_pendentes(db: Session = Depends(get_db), current_user: dict = Depends(get_current_user)):
     return financeiro_service.get_mensalidades_pendentes(db, int(current_user["sub"]))
+
+
+@router.get(
+    "/proximo-vencimento",
+    response_model=FinanceiroOutput,
+    summary="Próximo vencimento financeiro",
+    description="Retorna o próximo boleto não pago do aluno autenticado.",
+)
+def proximo_vencimento(db: Session = Depends(get_db), current_user: dict = Depends(get_current_user)):
+    boleto = financeiro_service.obter_proximo_vencimento(db, int(current_user["sub"]))
+    if not boleto:
+        raise HTTPException(status_code=404, detail="Nenhum boleto em aberto encontrado")
+    return boleto
 
 
 @router.get(

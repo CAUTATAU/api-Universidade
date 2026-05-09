@@ -373,6 +373,37 @@ Retorna os totais calculados de pendências financeiras.
 
 ---
 
+## 11. Próximo vencimento financeiro
+
+Retorna o próximo boleto não pago do aluno autenticado.
+
+- **Método:** `GET`
+- **URL:** `http://localhost:8000/financeiro/proximo-vencimento`
+- **Auth:** Bearer Token
+
+**Resposta esperada (200):**
+```json
+{
+  "id": 123,
+  "fk_matricula_aluno": 1,
+  "mes_referencia": "06/2026",
+  "valor_integral": 1500.0,
+  "valor_desconto": 1200.0,
+  "valor_final": 300.0,
+  "status_pagamento": "Em aberto",
+  "data_vencimento": "2026-06-10"
+}
+```
+
+**Resposta sem boleto em aberto (404):**
+```json
+{
+  "detail": "Nenhum boleto em aberto encontrado"
+}
+```
+
+---
+
 ## Teste de acesso sem token
 
 Qualquer endpoint protegido sem token deve retornar 401.
@@ -404,3 +435,4 @@ Qualquer endpoint protegido sem token deve retornar 401.
 | 8 | GET | `/financeiro/boletos` | Bearer | Todos os boletos |
 | 9 | GET | `/financeiro/boletos/pendentes` | Bearer | Boletos pendentes |
 | 10 | GET | `/financeiro/resumo` | Bearer | Resumo financeiro |
+| 11 | GET | `/financeiro/proximo-vencimento` | Bearer | Próximo boleto não pago |

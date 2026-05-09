@@ -131,6 +131,7 @@ Acesse: **http://localhost:8000/docs** → Swagger UI completo ✅
 |--------|------|-----------|
 | GET | `/financeiro/boletos` | Todos os boletos |
 | GET | `/financeiro/boletos/pendentes` | Só pendentes |
+| GET | `/financeiro/proximo-vencimento` | Próximo boleto não pago do aluno autenticado |
 | GET | `/financeiro/resumo` | Resumo com totais |
 
 ---
