@@ -1,5 +1,7 @@
+from datetime import date
+
 from sqlalchemy import Column, Integer, String, Float, ForeignKey, Enum, Date
-from sqlalchemy.orm import relationship
+from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.db.session import Base
 
@@ -77,5 +79,10 @@ class Financeiro(Base):
     valor_integral = Column(Float, nullable=False)
     valor_desconto = Column(Float, nullable=False)
     status_pagamento = Column(String(20))
+    data_vencimento: Mapped[date] = mapped_column(Date, nullable=False)
 
     aluno = relationship("Aluno", back_populates="financeiros")
+
+    @property
+    def valor_final(self) -> float:
+        return self.valor_integral - self.valor_desconto
