@@ -1,7 +1,7 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from app.controllers import auth_controller, aluno_controller, financeiro_controller
+from app.controllers import auth_controller, aluno_controller, financeiro_controller, webhook_controller
 
 app = FastAPI(
     title="Agente Universitário — API",
@@ -17,6 +17,7 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
+app.include_router(webhook_controller.router)
 app.include_router(auth_controller.router, prefix="/auth", tags=["Autenticação"])
 app.include_router(aluno_controller.router, prefix="/aluno", tags=["Acadêmico"])
 app.include_router(financeiro_controller.router, prefix="/financeiro", tags=["Financeiro"])

@@ -134,6 +134,16 @@ Acesse: **http://localhost:8000/docs** → Swagger UI completo ✅
 | GET | `/financeiro/proximo-vencimento` | Próximo boleto não pago do aluno autenticado |
 | GET | `/financeiro/resumo` | Resumo com totais |
 
+### Webhook (sem token JWT — validação via header)
+| Método | Rota | Descrição |
+|--------|------|-----------|
+| POST | `/webhook/whatsapp` | Recebe eventos do Evolution API e publica mensagens de texto na fila SQS |
+
+**Autenticação:** header `X-Webhook-Secret` com o valor de `WEBHOOK_SECRET` do `.env`.
+
+Eventos processados: `messages.upsert` com `messageType=conversation` (texto puro).
+Demais eventos retornam `{"status": "ignored"}` sem erro, para o Evolution API não retentar.
+
 ---
 
 ## 🧪 Testando no Swagger
