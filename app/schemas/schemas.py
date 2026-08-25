@@ -30,6 +30,17 @@ class TokenOutput(BaseModel):
     aluno: AlunoBasicInfo
 
 
+class WhatsappSessionInput(BaseModel):
+    phone: str = Field(..., examples=["558582136179"], min_length=8)
+
+
+class WhatsappSessionOutput(BaseModel):
+    message: str
+    phone: str
+    matricula: str
+    expires_at: int
+
+
 # ─── ALUNO ───────────────────────────────────────────────────────────────────
 
 class AlunoOutput(BaseModel):

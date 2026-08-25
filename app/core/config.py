@@ -9,6 +9,8 @@ class Settings(BaseSettings):
     SQS_QUEUE_URL: str = ""
     WEBHOOK_SECRET: str = ""
     AWS_REGION: str = "us-east-1"
+    DYNAMODB_TABLE_NAME: str = "Unifor-users"
+    FRONTEND_ORIGIN: str = ""
 
     class Config:
         env_file = ".env"
