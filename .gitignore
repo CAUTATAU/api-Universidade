@@ -209,3 +209,18 @@ __marimo__/
 
 # Claude Code local settings
 .claude/
+
+# Artefatos de infra/deploy gerados localmente (contem segredos ou binarios)
+evolution-user-data.sh
+create-instance-body.json
+qrcode.png
+*.zip
+*.exe
+bedrock-*.json
+budget*.json
+delete-key.json
+ebs-config.json
+response.json
+test-event.json
+*-trust-policy.json
+*-policy.json

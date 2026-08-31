@@ -1,0 +1,38 @@
+{
+  "family": "agente-academico-api",
+  "networkMode": "awsvpc",
+  "requiresCompatibilities": ["FARGATE"],
+  "cpu": "512",
+  "memory": "1024",
+  "executionRoleArn": "arn:aws:iam::977055027773:role/agente-academico-execution-role",
+  "taskRoleArn": "arn:aws:iam::977055027773:role/agente-academico-task-role",
+  "containerDefinitions": [
+    {
+      "name": "agente-academico-api",
+      "image": "977055027773.dkr.ecr.us-east-1.amazonaws.com/agente-academico-api:latest",
+      "essential": true,
+      "portMappings": [{ "containerPort": 8000, "protocol": "tcp" }],
+      "logConfiguration": {
+        "logDriver": "awslogs",
+        "options": {
+          "awslogs-group": "/ecs/agente-academico-api",
+          "awslogs-region": "us-east-1",
+          "awslogs-stream-prefix": "ecs"
+        }
+      },
+      "environment": [
+        { "name": "ALGORITHM", "value": "HS256" },
+        { "name": "ACCESS_TOKEN_EXPIRE_MINUTES", "value": "4320" },
+        { "name": "SQS_QUEUE_URL", "value": "https://sqs.us-east-1.amazonaws.com/977055027773/whatsapp-messages" },
+        { "name": "AWS_REGION", "value": "us-east-1" },
+        { "name": "DYNAMODB_TABLE_NAME", "value": "Unifor-users" },
+        { "name": "FRONTEND_ORIGIN", "value": "https://front-api-unifor-tcc.vercel.app" }
+      ],
+      "secrets": [
+        { "name": "DATABASE_URL", "valueFrom": "arn:aws:secretsmanager:us-east-1:977055027773:secret:agente-academico/database-url-08V3Jr" },
+        { "name": "SECRET_KEY", "valueFrom": "arn:aws:secretsmanager:us-east-1:977055027773:secret:agente-academico/secret-key-caSNxy" },
+        { "name": "WEBHOOK_SECRET", "valueFrom": "arn:aws:secretsmanager:us-east-1:977055027773:secret:agente-academico/webhook-secret-TzIJ22" }
+      ]
+    }
+  ]
+}

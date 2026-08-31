@@ -1,8 +1,12 @@
 -- ============================================================
 -- Script de criação do banco de dados - TCC Universidade
 -- Execute no MySQL antes de rodar a API:
---   mysql -u root -p < database/init.sql
--- Em seguida execute: python seed.py
+--   local:  mysql -u root -p < database/init.sql
+--   RDS:    mysql -h <ENDPOINT_RDS> -P 3306 -u <USUARIO> -p < database/init.sql
+-- Em seguida carregue os dados:
+--   mysql -h <ENDPOINT_RDS> -P 3306 -u <USUARIO> -p tcc_universidade < insert_rds.sql
+--   python gera_seed_financeiro.py   (gera a tabela Financeiro com data_vencimento)
+-- ATENCAO: este script faz DROP das tabelas - apaga todos os dados existentes.
 -- ============================================================
 
 CREATE DATABASE IF NOT EXISTS tcc_universidade
@@ -65,7 +69,9 @@ CREATE TABLE Financeiro (
     valor_integral      FLOAT NOT NULL,
     valor_desconto      FLOAT NOT NULL,
     status_pagamento    VARCHAR(20),
-    FOREIGN KEY (fk_matricula_aluno) REFERENCES Aluno(id)
+    data_vencimento     DATE NOT NULL,
+    FOREIGN KEY (fk_matricula_aluno) REFERENCES Aluno(id),
+    INDEX idx_financeiro_aluno_vencimento (fk_matricula_aluno, data_vencimento)
 );
 
 CREATE TABLE Desempenho (

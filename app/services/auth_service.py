@@ -1,24 +1,36 @@
+import bcrypt
 from sqlalchemy.orm import Session
-from passlib.context import CryptContext
 from fastapi import HTTPException, status
 
 from app.models.models import Aluno
 from app.schemas.schemas import RegisterInput, LoginInput, TokenOutput, AlunoBasicInfo
 from app.core.security import create_access_token
 
-pwd_context = CryptContext(schemes=["bcrypt"], deprecated="auto")
+# bcrypt trunca em 72 bytes; passlib fazia isso implicitamente.
+_BCRYPT_MAX_BYTES = 72
+_BCRYPT_PREFIXES = (b"$2a$", b"$2b$", b"$2y$")
+
+
+def _to_bytes(senha: str) -> bytes:
+    return senha.encode("utf-8")[:_BCRYPT_MAX_BYTES]
 
 
 def hash_senha(senha: str) -> str:
-    return pwd_context.hash(senha)
+    return bcrypt.hashpw(_to_bytes(senha), bcrypt.gensalt()).decode("utf-8")
 
 
 def verificar_senha(senha: str, hash: str) -> bool:
-    try:
-        return pwd_context.verify(senha, hash)
-    except Exception:
-        # senha em texto puro (dados do script de população)
-        return senha == hash
+    hash_bytes = hash.encode("utf-8")
+
+    if hash_bytes.startswith(_BCRYPT_PREFIXES):
+        try:
+            return bcrypt.checkpw(_to_bytes(senha), hash_bytes)
+        except ValueError:
+            # hash malformado no banco
+            return False
+
+    # senha em texto puro (dados do script de população)
+    return senha == hash
 
 
 def registrar_aluno(db: Session, dados: RegisterInput) -> dict:
