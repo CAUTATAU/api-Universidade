@@ -2,7 +2,9 @@ from datetime import datetime, timedelta
 from typing import Optional
 
 from jose import JWTError, jwt
-from fastapi import Depends, HTTPException, status
+from fastapi import Depends, status
+
+from app.core.errors import ApiError
 from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
 
 from app.core.config import settings
@@ -22,9 +24,10 @@ def verify_token(token: str) -> dict:
         payload = jwt.decode(token, settings.SECRET_KEY, algorithms=[settings.ALGORITHM])
         return payload
     except JWTError:
-        raise HTTPException(
-            status_code=status.HTTP_401_UNAUTHORIZED,
-            detail="Token inválido ou expirado",
+        raise ApiError(
+            status.HTTP_401_UNAUTHORIZED,
+            "TOKEN_INVALIDO",
+            "Token inválido ou expirado",
             headers={"WWW-Authenticate": "Bearer"},
         )
 

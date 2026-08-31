@@ -3,6 +3,22 @@ from typing import Optional, List
 from datetime import date
 
 
+
+# --- ERRO (formato unico de erro da API) ---
+
+class ErroDetalhe(BaseModel):
+    codigo: str = Field(..., examples=["DISCIPLINA_NAO_ENCONTRADA"],
+                        description="Codigo estavel do erro; use este campo, nao o texto da mensagem")
+    mensagem: str = Field(..., examples=["Disciplina T999 nao encontrada para este aluno"])
+    campos: Optional[List[dict]] = Field(
+        default=None, description="Preenchido apenas em erros de validacao (422)")
+
+
+class ErroOutput(BaseModel):
+    erro: ErroDetalhe
+    detail: str = Field(..., description="Repete erro.mensagem; mantido por compatibilidade")
+
+
 # ─── AUTH ────────────────────────────────────────────────────────────────────
 
 class LoginInput(BaseModel):
@@ -90,6 +106,28 @@ class DesempenhoOutput(BaseModel):
 class HistoricoSemestreOutput(BaseModel):
     semestre_letivo: int
     disciplinas: List[DesempenhoOutput]
+
+
+# --- HORARIOS / AVALIACOES ---
+
+class HorarioOutput(BaseModel):
+    disciplina: str = Field(..., description="Nome da disciplina")
+    codigo: str = Field(..., description="Codigo da disciplina")
+    horario: Optional[str] = Field(None, examples=["M3AB"], description="Turno + dia da semana + bloco")
+    professor: Optional[str] = None
+    tipo_avaliacao: Optional[str] = Field(None, examples=["Tradicional"])
+    data_prova_av1: Optional[date] = None
+    data_prova_av2: Optional[date] = None
+    data_prova_av3: Optional[date] = None
+
+
+class AvaliacaoOutput(BaseModel):
+    disciplina: str = Field(..., description="Nome da disciplina")
+    codigo: str = Field(..., description="Codigo da disciplina")
+    tipo_avaliacao: Optional[str] = Field(None, examples=["Unica"])
+    data_prova_av1: Optional[date] = None
+    data_prova_av2: Optional[date] = None
+    data_prova_av3: Optional[date] = None
 
 
 # ─── SITUAÇÃO ACADÊMICA ──────────────────────────────────────────────────────

@@ -1,5 +1,7 @@
 from sqlalchemy.orm import Session
-from fastapi import HTTPException, status
+from fastapi import status
+
+from app.core.errors import ApiError
 
 from app.models.models import Aluno, Financeiro
 from app.schemas.schemas import FinanceiroOutput, ResumoFinanceiroOutput
@@ -13,7 +15,7 @@ from app.schemas.schemas import FinanceiroOutput, ResumoFinanceiroOutput
 def _get_aluno(db: Session, aluno_id: int) -> Aluno:
     aluno = db.query(Aluno).filter(Aluno.id == aluno_id).first()
     if not aluno:
-        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Aluno não encontrado")
+        raise ApiError(status.HTTP_404_NOT_FOUND, "ALUNO_NAO_ENCONTRADO", "Aluno não encontrado")
     return aluno
 
 

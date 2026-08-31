@@ -1,6 +1,8 @@
 from typing import Optional
 from sqlalchemy.orm import Session
-from fastapi import HTTPException, status
+from fastapi import status
+
+from app.core.errors import ApiError
 
 from app.models.models import Aluno, Desempenho, Disciplina, SituacaoAcademica
 from app.schemas.schemas import (
@@ -14,7 +16,7 @@ from app.schemas.schemas import (
 def _get_aluno(db: Session, aluno_id: int) -> Aluno:
     aluno = db.query(Aluno).filter(Aluno.id == aluno_id).first()
     if not aluno:
-        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Aluno não encontrado")
+        raise ApiError(status.HTTP_404_NOT_FOUND, "ALUNO_NAO_ENCONTRADO", "Aluno não encontrado")
     return aluno
 
 
@@ -118,9 +120,10 @@ def get_disciplina_por_codigo(db: Session, aluno_id: int, codigo: str) -> dict:
         Desempenho.codigo_disciplina == codigo,
     ).first()
     if not d:
-        raise HTTPException(
-            status_code=status.HTTP_404_NOT_FOUND,
-            detail="Disciplina não encontrada para este aluno",
+        raise ApiError(
+            status.HTTP_404_NOT_FOUND,
+            "DISCIPLINA_NAO_ENCONTRADA",
+            f"Disciplina {codigo} não encontrada para este aluno",
         )
     return _to_desempenho_output(d)
 
@@ -142,6 +145,7 @@ def get_horarios(db: Session, aluno_id: int) -> list:
             "data_prova_av1": str(d.disciplina.data_prova_av1) if d.disciplina.data_prova_av1 else None,
             "data_prova_av2": str(d.disciplina.data_prova_av2) if d.disciplina.data_prova_av2 else None,
             "data_prova_av3": str(d.disciplina.data_prova_av3) if d.disciplina.data_prova_av3 else None,
+            "tipo_avaliacao": d.disciplina.tipo_avaliacao,
         }
         for d in desempenhos
     ]
@@ -182,9 +186,10 @@ def get_situacao_academica(db: Session, aluno_id: int) -> SituacaoAcademicaOutpu
         SituacaoAcademica.fk_matricula_aluno == aluno_id
     ).first()
     if not sit:
-        raise HTTPException(
-            status_code=status.HTTP_404_NOT_FOUND,
-            detail="Situação acadêmica não encontrada",
+        raise ApiError(
+            status.HTTP_404_NOT_FOUND,
+            "SITUACAO_ACADEMICA_NAO_ENCONTRADA",
+            "Situação acadêmica não encontrada para este aluno",
         )
 
     prog_obrig = round(sit.carga_horaria_obrigatoria_obtida / sit.carga_horaria_obrigatoria_exigida * 100, 1)

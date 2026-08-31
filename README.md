@@ -166,14 +166,46 @@ Requer `Authorization: Bearer <access_token>`.
 | GET | `/aluno/calendario-avaliacoes` |
 | GET | `/aluno/situacao-academica` |
 
+### Respostas de erro
+
+Todo erro sai no mesmo envelope, em qualquer rota:
+
+```json
+{
+  "erro": {
+    "codigo": "DISCIPLINA_NAO_ENCONTRADA",
+    "mensagem": "Disciplina T999 nao encontrada para este aluno"
+  },
+  "detail": "Disciplina T999 nao encontrada para este aluno"
+}
+```
+
+Use `erro.codigo` nas integracoes -- ele e estavel. O texto de `erro.mensagem` pode
+mudar, e `detail` existe apenas por compatibilidade com os clientes antigos.
+
+Em erro de validacao (422) o envelope traz tambem `erro.campos`, com `campo` e `erro`
+por item invalido.
+
+| Codigo | Status | Quando acontece |
+| --- | --- | --- |
+| `CREDENCIAIS_INVALIDAS` | 401 | Matricula ou senha incorretos no login |
+| `TOKEN_INVALIDO` | 401 | Bearer ausente do payload, expirado ou adulterado |
+| `NAO_AUTENTICADO` | 403 | Requisicao sem o header `Authorization` |
+| `ALUNO_NAO_ENCONTRADO` | 404 | Matricula do token nao existe mais no banco |
+| `DISCIPLINA_NAO_ENCONTRADA` | 404 | O aluno nao cursou a disciplina informada |
+| `SITUACAO_ACADEMICA_NAO_ENCONTRADA` | 404 | Aluno sem registro em `Situacao_Academica` |
+| `SEM_MENSALIDADE_EM_ABERTO` | 404 | Nenhuma mensalidade em aberto para o proximo vencimento |
+| `DADOS_INVALIDOS` | 422 | Corpo ou parametro fora do schema |
+| `ERRO_INTERNO` | 500 | Excecao nao tratada (detalhe fica so no log) |
+
 ### Financeiro
 
 Requer `Authorization: Bearer <access_token>`.
 
 | Metodo | Rota |
 | --- | --- |
-| GET | `/financeiro/boletos` |
-| GET | `/financeiro/boletos/pendentes` |
+| GET | `/financeiro/mensalidades` |
+| GET | `/financeiro/mensalidades/pendentes` |
 | GET | `/financeiro/proximo-vencimento` |
 | GET | `/financeiro/resumo` |
 

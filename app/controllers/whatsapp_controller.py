@@ -1,4 +1,6 @@
-from fastapi import APIRouter, Depends, HTTPException, status
+from fastapi import APIRouter, Depends, status
+
+from app.core.errors import ApiError
 from fastapi.security import HTTPAuthorizationCredentials
 
 from app.core.security import http_bearer, verify_token
@@ -23,9 +25,10 @@ def create_whatsapp_session(
     matricula = current_user.get("sub")
 
     if not matricula:
-        raise HTTPException(
-            status_code=status.HTTP_401_UNAUTHORIZED,
-            detail="Token sem matricula do usuario",
+        raise ApiError(
+            status.HTTP_401_UNAUTHORIZED,
+            "TOKEN_SEM_MATRICULA",
+            "Token sem matricula do usuario",
             headers={"WWW-Authenticate": "Bearer"},
         )
 

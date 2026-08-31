@@ -2,7 +2,9 @@ from datetime import datetime, timedelta, timezone
 
 import boto3
 from botocore.exceptions import BotoCoreError, ClientError
-from fastapi import HTTPException, status
+from fastapi import status
+
+from app.core.errors import ApiError
 
 from app.core.config import settings
 
@@ -34,9 +36,10 @@ def save_session(phone: str, matricula: str, access_token: str) -> dict:
     try:
         _get_table().put_item(Item=item)
     except (BotoCoreError, ClientError) as exc:
-        raise HTTPException(
-            status_code=status.HTTP_502_BAD_GATEWAY,
-            detail="Nao foi possivel salvar a sessao do WhatsApp. Tente novamente.",
+        raise ApiError(
+            status.HTTP_502_BAD_GATEWAY,
+            "DYNAMODB_INDISPONIVEL",
+            "Nao foi possivel salvar a sessao do WhatsApp. Tente novamente.",
         ) from exc
 
     return item

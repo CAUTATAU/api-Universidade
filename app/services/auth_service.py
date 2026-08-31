@@ -1,6 +1,8 @@
 import bcrypt
 from sqlalchemy.orm import Session
-from fastapi import HTTPException, status
+from fastapi import status
+
+from app.core.errors import ApiError
 
 from app.models.models import Aluno
 from app.schemas.schemas import RegisterInput, LoginInput, TokenOutput, AlunoBasicInfo
@@ -53,9 +55,10 @@ def login_aluno(db: Session, dados: LoginInput) -> TokenOutput:
     aluno = db.query(Aluno).filter(Aluno.id == dados.matricula).first()
 
     if not aluno or not verificar_senha(dados.senha, aluno.senha):
-        raise HTTPException(
-            status_code=status.HTTP_401_UNAUTHORIZED,
-            detail="Matrícula ou senha incorretos",
+        raise ApiError(
+            status.HTTP_401_UNAUTHORIZED,
+            "CREDENCIAIS_INVALIDAS",
+            "Matrícula ou senha incorretos",
         )
 
     token = create_access_token(data={

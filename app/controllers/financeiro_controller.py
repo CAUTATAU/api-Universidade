@@ -1,4 +1,6 @@
-from fastapi import APIRouter, Depends, HTTPException
+from fastapi import APIRouter, Depends
+
+from app.core.errors import ApiError
 from sqlalchemy.orm import Session
 from typing import List
 
@@ -39,7 +41,7 @@ def mensalidades_pendentes(db: Session = Depends(get_db), current_user: dict = D
 def proximo_vencimento(db: Session = Depends(get_db), current_user: dict = Depends(get_current_user)):
     boleto = financeiro_service.obter_proximo_vencimento(db, int(current_user["sub"]))
     if not boleto:
-        raise HTTPException(status_code=404, detail="Nenhum boleto em aberto encontrado")
+        raise ApiError(404, "SEM_MENSALIDADE_EM_ABERTO", "Nenhuma mensalidade em aberto encontrada")
     return boleto
 
 

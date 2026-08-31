@@ -3,6 +3,7 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from app.controllers import auth_controller, aluno_controller, financeiro_controller, webhook_controller, whatsapp_controller
 from app.core.config import settings
+from app.core.errors import registrar_handlers_de_erro
 
 frontend_origins = [
     origin.strip()
@@ -13,9 +14,17 @@ allowed_origins = ["http://localhost:5173", *frontend_origins]
 
 app = FastAPI(
     title="Agente Universitário — API",
-    description="API REST do assistente virtual universitário integrado ao WhatsApp via Strands Agents.",
-    version="2.0.0",
+    description=(
+        "API REST do assistente virtual universitário integrado ao WhatsApp via Strands Agents.\n\n"
+        "**Erros** seguem um formato único: "
+        "`{'erro': {'codigo': '...', 'mensagem': '...'}, 'detail': '...'}`. "
+        "Use `erro.codigo` (estável) em vez do texto da mensagem. "
+        "O campo `detail` repete a mensagem e existe só por compatibilidade."
+    ),
+    version="2.1.0",
 )
+
+registrar_handlers_de_erro(app)
 
 app.add_middleware(
     CORSMiddleware,
@@ -34,4 +43,4 @@ app.include_router(whatsapp_controller.router, prefix="/whatsapp", tags=["WhatsA
 
 @app.get("/", tags=["Health"])
 def root():
-    return {"status": "ok", "message": "Agente Universitário — API v2.0.0 rodando!"}
+    return {"status": "ok", "message": "Agente Universitário — API v2.1.0 rodando!"}

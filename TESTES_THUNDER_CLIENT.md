@@ -145,10 +145,10 @@ Retorna os dados cadastrais do aluno autenticado. A matrícula vem do token Bear
 
 ## 5. Notas do aluno
 
-Retorna todas as notas por disciplina.
+Retorna notas, frequencia, situacao e risco de reprovacao das disciplinas do semestre atual.
 
 - **Método:** `GET`
-- **URL:** `http://localhost:8000/aluno/notas`
+- **URL:** `http://localhost:8000/aluno/desempenho`
 - **Auth:** Bearer Token
 
 **Resposta esperada (200):**
@@ -276,7 +276,7 @@ Retorna as disciplinas que o aluno está cursando no momento.
 Lista todos os boletos (pagos, pendentes e vencidos).
 
 - **Método:** `GET`
-- **URL:** `http://localhost:8000/financeiro/boletos`
+- **URL:** `http://localhost:8000/financeiro/mensalidades`
 - **Auth:** Bearer Token
 
 **Resposta esperada (200):**
@@ -313,7 +313,7 @@ Lista todos os boletos (pagos, pendentes e vencidos).
 Lista apenas os boletos com status `pendente`.
 
 - **Método:** `GET`
-- **URL:** `http://localhost:8000/financeiro/boletos/pendentes`
+- **URL:** `http://localhost:8000/financeiro/mensalidades/pendentes`
 - **Auth:** Bearer Token
 
 **Resposta esperada (200):**
@@ -429,10 +429,10 @@ Qualquer endpoint protegido sem token deve retornar 401.
 | 2 | POST | `/auth/register` | Não | Cadastrar aluno |
 | 3 | POST | `/auth/login` | Não | Login e obter token |
 | 4 | GET | `/aluno/perfil` | Bearer | Perfil do aluno |
-| 5 | GET | `/aluno/notas` | Bearer | Notas por disciplina |
+| 5 | GET | `/aluno/desempenho` | Bearer | Notas, frequencia e risco no semestre atual |
 | 6 | GET | `/aluno/disciplinas` | Bearer | Disciplinas matriculadas |
 | 7 | GET | `/aluno/horarios` | Bearer | Grade de horários |
-| 8 | GET | `/financeiro/boletos` | Bearer | Todos os boletos |
-| 9 | GET | `/financeiro/boletos/pendentes` | Bearer | Boletos pendentes |
+| 8 | GET | `/financeiro/mensalidades` | Bearer | Todas as mensalidades |
+| 9 | GET | `/financeiro/mensalidades/pendentes` | Bearer | Mensalidades em aberto |
 | 10 | GET | `/financeiro/resumo` | Bearer | Resumo financeiro |
 | 11 | GET | `/financeiro/proximo-vencimento` | Bearer | Próximo boleto não pago |
