@@ -81,16 +81,16 @@ o agente recebe a mensagem mas não sabe de quem é.
 | Método | Rota | Auth |
 |---|---|---|
 | GET | `/` | pública (healthcheck) |
-| POST | `/auth/register` | pública |
-| POST | `/auth/login` | pública — retorna JWT |
+| POST | `/auth/register` | desativada (410) |
+| POST | `/auth/login` | pública — valida no UnifOR e retorna JWT |
 | GET | `/aluno/perfil` | Bearer |
 | GET | `/aluno/historico` | Bearer |
 | GET | `/aluno/disciplinas` | Bearer |
 | GET | `/aluno/disciplinas/{codigo}` | Bearer |
 | GET | `/aluno/desempenho` | Bearer |
-| GET | `/aluno/horarios` | Bearer |
-| GET | `/aluno/calendario-avaliacoes` | Bearer |
+| GET | `/aluno/frequencia` | Bearer |
 | GET | `/aluno/situacao-academica` | Bearer |
+| GET | `/aluno/sincronizacoes` | Bearer |
 | GET | `/financeiro/mensalidades` | Bearer |
 | GET | `/financeiro/mensalidades/pendentes` | Bearer |
 | GET | `/financeiro/proximo-vencimento` | Bearer |
@@ -98,8 +98,12 @@ o agente recebe a mensagem mas não sabe de quem é.
 | POST | `/webhook/whatsapp` | header `X-Webhook-Secret` |
 | POST | `/whatsapp/session` | Bearer |
 
-Login é por **matrícula** (que é o `Aluno.id` auto-increment) + senha.
-O JWT carrega a matrícula no claim `sub`.
+Login é por **matrícula + senha do UnifOR Online**: a API não guarda senha, ela
+chama `unifor_client.login()` e, se o portal aceitar, emite o próprio JWT (matrícula
+no claim `sub`) e dispara a sincronização dos dados em segundo plano.
+
+As rotas `/aluno/horarios` e `/aluno/calendario-avaliacoes` foram removidas: horário
+de aula e data de prova não existem nas telas do UnifOR raspadas.
 
 ---
 

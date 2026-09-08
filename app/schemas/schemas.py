@@ -1,7 +1,7 @@
 from pydantic import BaseModel, Field
-from typing import Optional, List
-from datetime import date
-
+from typing import List, Optional
+from datetime import date, datetime
+from decimal import Decimal
 
 
 # --- ERRO (formato unico de erro da API) ---
@@ -22,13 +22,14 @@ class ErroOutput(BaseModel):
 # ─── AUTH ────────────────────────────────────────────────────────────────────
 
 class LoginInput(BaseModel):
-    matricula: int = Field(..., examples=[1], description="Matrícula do aluno")
-    senha: str = Field(..., examples=["123456"])
+    matricula: int = Field(..., examples=[2013702], description="Matrícula do aluno no UnifOR")
+    senha: str = Field(..., examples=["senha-do-unifor"], description="Senha do UnifOR Online")
 
 
 class RegisterInput(BaseModel):
+    """Mantido só para o endpoint desativado /auth/register continuar documentado."""
     nome: str = Field(..., examples=["Lucas Silva Gomes"])
-    cpf: str = Field(..., examples=["10000000003"], description="CPF do aluno (apenas números)")
+    cpf: str = Field(..., examples=["10000000003"])
     senha: str = Field(..., examples=["123456"], min_length=6)
     curso: str = Field(..., examples=["Medicina"])
     semestre_atual: str = Field(..., examples=["2026.1"])
@@ -60,29 +61,25 @@ class WhatsappSessionOutput(BaseModel):
 # ─── ALUNO ───────────────────────────────────────────────────────────────────
 
 class AlunoOutput(BaseModel):
-    matricula: int = Field(validation_alias="id")
+    matricula: int = Field(..., description="nr_matricula do UnifOR")
     nome: str
-    CPF: str
-    curso: str
-    semestre_atual: str
-    status_aluno: Optional[str] = None
-
-    model_config = {"from_attributes": True, "populate_by_name": True}
+    cpf: Optional[str] = None
+    sexo: Optional[str] = None
+    curso: Optional[str] = None
+    cd_curso: Optional[str] = None
+    cd_habilitacao: Optional[str] = None
+    periodo_atual: Optional[str] = Field(
+        None, examples=["2026.2"], description="Período mais recente encontrado no histórico")
 
 
 # ─── DISCIPLINA ──────────────────────────────────────────────────────────────
 
 class DisciplinaOutput(BaseModel):
-    codDisciplina: str
-    nome: str
-    professor: Optional[str]
-    horario: Optional[str]
-    data_prova_av1: Optional[date]
-    data_prova_av2: Optional[date]
-    data_prova_av3: Optional[date]
-    carga_horaria: int
-    tipo_disciplina: Optional[str]
-    tipo_avaliacao: Optional[str]
+    cd_disciplina: str = Field(..., examples=["T335"])
+    nm_disciplina: str
+    carga_horaria: Optional[int] = None
+    nr_creditos_teoricos: Optional[int] = None
+    nr_creditos_praticos: Optional[int] = None
 
     model_config = {"from_attributes": True}
 
@@ -91,43 +88,43 @@ class DisciplinaOutput(BaseModel):
 
 class DesempenhoOutput(BaseModel):
     disciplina: DisciplinaOutput
-    nota_av1: Optional[float]
-    nota_av2: Optional[float]
-    nota_av3: Optional[float]
-    frequencia: Optional[float]
-    num_faltas: Optional[int]
-    semestre_letivo: int
-    situacao: Optional[str]
-    risco_reprovacao: Optional[str]
+    cd_periodo: int = Field(..., examples=[261], description="Código do período no UnifOR")
+    ds_periodo: str = Field(..., examples=["2026.1"])
+    nota_parcial1: Optional[Decimal] = None
+    nota_parcial2: Optional[Decimal] = None
+    nota_final: Optional[Decimal] = None
+    media: Optional[Decimal] = None
+    pc_frequencia: Optional[int] = Field(None, description="Percentual de frequência (0-100)")
+    st_historico: Optional[str] = Field(None, examples=["APR"], description="APR/REF/REP/TRC")
+    situacao: Optional[str] = Field(None, examples=["Aprovado"], description="st_historico por extenso")
+    risco_reprovacao: Optional[str] = Field(None, examples=["BAIXO"], description="ALTO/MÉDIO/BAIXO")
 
     model_config = {"from_attributes": True}
 
 
-class HistoricoSemestreOutput(BaseModel):
-    semestre_letivo: int
+class HistoricoPeriodoOutput(BaseModel):
+    cd_periodo: int
+    ds_periodo: str
     disciplinas: List[DesempenhoOutput]
 
 
-# --- HORARIOS / AVALIACOES ---
+# ─── FREQUÊNCIA ──────────────────────────────────────────────────────────────
 
-class HorarioOutput(BaseModel):
-    disciplina: str = Field(..., description="Nome da disciplina")
-    codigo: str = Field(..., description="Codigo da disciplina")
-    horario: Optional[str] = Field(None, examples=["M3AB"], description="Turno + dia da semana + bloco")
-    professor: Optional[str] = None
-    tipo_avaliacao: Optional[str] = Field(None, examples=["Tradicional"])
-    data_prova_av1: Optional[date] = None
-    data_prova_av2: Optional[date] = None
-    data_prova_av3: Optional[date] = None
+class FrequenciaMesOutput(BaseModel):
+    nr_mes: int = Field(..., ge=1, le=12)
+    nr_faltas: Optional[int] = None
+    nr_presencas: Optional[int] = None
+    mes_disponivel: bool = False
 
 
-class AvaliacaoOutput(BaseModel):
-    disciplina: str = Field(..., description="Nome da disciplina")
-    codigo: str = Field(..., description="Codigo da disciplina")
-    tipo_avaliacao: Optional[str] = Field(None, examples=["Unica"])
-    data_prova_av1: Optional[date] = None
-    data_prova_av2: Optional[date] = None
-    data_prova_av3: Optional[date] = None
+class FrequenciaDisciplinaOutput(BaseModel):
+    cd_disciplina: str
+    nm_disciplina: str
+    ano: int
+    nr_faltas: int = Field(..., description="Soma das faltas de todas as turmas da disciplina")
+    nr_presencas: int = Field(..., description="Soma das presenças de todas as turmas")
+    pc_frequencia: Optional[int] = None
+    meses: List[FrequenciaMesOutput]
 
 
 # ─── SITUAÇÃO ACADÊMICA ──────────────────────────────────────────────────────
@@ -135,10 +132,13 @@ class AvaliacaoOutput(BaseModel):
 class SituacaoAcademicaOutput(BaseModel):
     carga_horaria_obrigatoria_obtida: int
     carga_horaria_obrigatoria_exigida: int
-    progresso_obrigatoria_pct: float
+    progresso_obrigatoria_pct: Optional[float] = None
     carga_horaria_optativa_obtida: int
-    carga_horaria_optativa_exigida: int
-    progresso_optativa_pct: float
+    carga_horaria_optativa_exigida: Optional[int] = Field(
+        None, description="Não disponível no UnifOR ainda (gap 2 do schema); vem null")
+    progresso_optativa_pct: Optional[float] = None
+    disciplinas_aprovadas: int
+    disciplinas_pendentes: int
 
     model_config = {"from_attributes": True}
 
@@ -146,21 +146,35 @@ class SituacaoAcademicaOutput(BaseModel):
 # ─── FINANCEIRO ──────────────────────────────────────────────────────────────
 
 class FinanceiroOutput(BaseModel):
-    id: int
-    fk_matricula_aluno: int
-    mes_referencia: Optional[str]
-    valor_integral: float
-    valor_desconto: float
-    valor_final: float
-    status_pagamento: Optional[str]
-    data_vencimento: date
+    id: int = Field(..., description="Id do título no UnifOR")
+    nr_matricula: int
+    competencia: date
+    vencimento: date
+    especie: str = Field(..., examples=["Mensalidade Acadêmica"])
+    situacao: str = Field(..., examples=["Aberto"], description="Aberto ou Baixado")
+    vl_titulo: Decimal
+    vl_a_pagar: Decimal
+    nm_modalidade_cobranca: Optional[str] = None
+    has_checkout: bool = False
+    bordero: Optional[int] = None
 
     model_config = {"from_attributes": True}
 
 
 class ResumoFinanceiroOutput(BaseModel):
-    total_pago: float
-    total_aberto: float
-    total_atrasado: float
-    qtd_mensalidades: int
-    mensalidades: List[FinanceiroOutput]
+    total_aberto: Decimal = Field(..., description="Soma de vl_a_pagar dos títulos em aberto")
+    total_pago: Decimal = Field(..., description="Soma de vl_titulo dos títulos baixados")
+    qtd_titulos: int
+    qtd_em_aberto: int
+    titulos: List[FinanceiroOutput]
+
+
+# ─── SINCRONIZAÇÃO ───────────────────────────────────────────────────────────
+
+class SincronizacaoOutput(BaseModel):
+    tipo: str = Field(..., examples=["historico"])
+    executado_em: Optional[datetime] = None
+    sucesso: bool
+    erro: Optional[str] = None
+
+    model_config = {"from_attributes": True}

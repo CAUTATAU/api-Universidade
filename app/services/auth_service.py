@@ -1,72 +1,84 @@
-import bcrypt
-from sqlalchemy.orm import Session
+"""
+Autenticacao delegada ao UnifOR Online.
+
+Nao existe mais senha no banco: `/auth/login` valida a credencial no portal da
+UNIFOR e, se ela for aceita, cria/atualiza o aluno e emite o JWT proprio da
+aplicacao. O contrato do endpoint (entrada, resposta e formato de erro) e o
+mesmo de antes - so a implementacao mudou.
+"""
+from __future__ import annotations
+
+import logging
+
+import requests
 from fastapi import status
+from sqlalchemy.orm import Session
 
 from app.core.errors import ApiError
-
-from app.models.models import Aluno
-from app.schemas.schemas import RegisterInput, LoginInput, TokenOutput, AlunoBasicInfo
 from app.core.security import create_access_token
+from app.models.models import Aluno
+from app.schemas.schemas import AlunoBasicInfo, LoginInput, TokenOutput
+from app.scraping import sync_service
+from app.scraping.unifor_client import UniforAuthError
 
-# bcrypt trunca em 72 bytes; passlib fazia isso implicitamente.
-_BCRYPT_MAX_BYTES = 72
-_BCRYPT_PREFIXES = (b"$2a$", b"$2b$", b"$2y$")
-
-
-def _to_bytes(senha: str) -> bytes:
-    return senha.encode("utf-8")[:_BCRYPT_MAX_BYTES]
+logger = logging.getLogger(__name__)
 
 
-def hash_senha(senha: str) -> str:
-    return bcrypt.hashpw(_to_bytes(senha), bcrypt.gensalt()).decode("utf-8")
+def autenticar_no_unifor(matricula: int, senha: str):
+    """Faz login no UnifOR e devolve a sessao autenticada.
 
-
-def verificar_senha(senha: str, hash: str) -> bool:
-    hash_bytes = hash.encode("utf-8")
-
-    if hash_bytes.startswith(_BCRYPT_PREFIXES):
-        try:
-            return bcrypt.checkpw(_to_bytes(senha), hash_bytes)
-        except ValueError:
-            # hash malformado no banco
-            return False
-
-    # senha em texto puro (dados do script de população)
-    return senha == hash
-
-
-def registrar_aluno(db: Session, dados: RegisterInput) -> dict:
-    aluno = Aluno(
-        nome=dados.nome,
-        CPF=dados.cpf,
-        senha=hash_senha(dados.senha),
-        curso=dados.curso,
-        semestre_atual=dados.semestre_atual,
-        status_aluno="Ativo",
-    )
-    db.add(aluno)
-    db.commit()
-    db.refresh(aluno)
-
-    return {"message": "Aluno registrado com sucesso", "matricula": aluno.id}
-
-
-def login_aluno(db: Session, dados: LoginInput) -> TokenOutput:
-    aluno = db.query(Aluno).filter(Aluno.id == dados.matricula).first()
-
-    if not aluno or not verificar_senha(dados.senha, aluno.senha):
+    Traduz os erros do portal para o formato de erro da API: credencial
+    recusada vira 401 (mesma mensagem de sempre, para o front nao mudar) e
+    portal fora do ar vira 502 - que e diferente de "senha errada" e nao deve
+    fazer o usuario achar que digitou errado.
+    """
+    try:
+        return sync_service.unifor_client.login(str(matricula), senha)
+    except UniforAuthError as exc:
+        logger.info("login recusado pelo UnifOR para a matricula %s: %s", matricula, exc)
         raise ApiError(
             status.HTTP_401_UNAUTHORIZED,
             "CREDENCIAIS_INVALIDAS",
             "Matrícula ou senha incorretos",
-        )
+        ) from exc
+    except (requests.RequestException, ValueError) as exc:
+        logger.warning("UnifOR indisponivel no login da matricula %s: %s", matricula, exc)
+        raise ApiError(
+            status.HTTP_502_BAD_GATEWAY,
+            "UNIFOR_INDISPONIVEL",
+            "Nao foi possivel falar com o UnifOR Online. Tente novamente em instantes.",
+        ) from exc
+
+
+def login_aluno(db: Session, dados: LoginInput) -> TokenOutput:
+    sessao = autenticar_no_unifor(dados.matricula, dados.senha)
+
+    try:
+        aluno = sync_service.upsert_aluno(db, sessao, dados.matricula)
+        db.commit()
+    except Exception as exc:
+        # credencial ja foi aceita; se o cadastro nao respondeu, seguimos com o
+        # que o banco tem - so falha se for o primeiro login deste aluno
+        db.rollback()
+        logger.warning("nao consegui atualizar o cadastro da matricula %s: %s", dados.matricula, exc)
+        aluno = db.get(Aluno, dados.matricula)
+        if aluno is None:
+            raise ApiError(
+                status.HTTP_502_BAD_GATEWAY,
+                "UNIFOR_INDISPONIVEL",
+                "Nao foi possivel carregar seus dados no UnifOR. Tente novamente em instantes.",
+            ) from exc
 
     token = create_access_token(data={
-        "sub": str(aluno.id),
-        "nome": aluno.nome,
-        "curso": aluno.curso,
+        "sub": str(aluno.nr_matricula),
+        "nome": aluno.nm_pessoa,
+        "curso": aluno.nm_curso or "",
     })
     return TokenOutput(
         access_token=token,
-        aluno=AlunoBasicInfo(matricula=aluno.id, nome=aluno.nome, curso=aluno.curso),
+        aluno=AlunoBasicInfo(
+            matricula=aluno.nr_matricula,
+            nome=aluno.nm_pessoa,
+            curso=aluno.nm_curso or "",
+        ),
     )

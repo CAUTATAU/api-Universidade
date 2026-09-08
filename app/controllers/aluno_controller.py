@@ -6,19 +6,18 @@ from app.db.session import get_db
 from app.core.security import get_current_user
 from app.schemas.schemas import (
     AlunoOutput,
-    AvaliacaoOutput,
     DesempenhoOutput,
     DisciplinaOutput,
     ErroOutput,
-    HistoricoSemestreOutput,
-    HorarioOutput,
+    FrequenciaDisciplinaOutput,
+    HistoricoPeriodoOutput,
+    SincronizacaoOutput,
     SituacaoAcademicaOutput,
 )
 from app.services import aluno_service
 
 router = APIRouter()
 
-# Respostas de erro documentadas em todas as rotas autenticadas
 ERRO_AUTENTICACAO = {
     401: {"model": ErroOutput, "description": "Token ausente, inválido ou expirado (`TOKEN_INVALIDO`)"},
 }
@@ -33,7 +32,7 @@ ERRO_ALUNO = {
     response_model=AlunoOutput,
     responses=ERRO_ALUNO,
     summary="Perfil do aluno autenticado",
-    description="Retorna os dados cadastrais do aluno logado.",
+    description="Dados cadastrais vindos do UnifOR, mais o período letivo mais recente do histórico.",
 )
 def perfil(db: Session = Depends(get_db), current_user: dict = Depends(get_current_user)):
     return aluno_service.get_perfil(db, int(current_user["sub"]))
@@ -41,12 +40,13 @@ def perfil(db: Session = Depends(get_db), current_user: dict = Depends(get_curre
 
 @router.get(
     "/historico",
-    response_model=List[HistoricoSemestreOutput],
+    response_model=List[HistoricoPeriodoOutput],
     responses=ERRO_ALUNO,
     summary="Histórico acadêmico completo",
     description=(
-        "Retorna todas as disciplinas cursadas, agrupadas por semestre letivo. "
-        "Cada item traz o objeto `disciplina` aninhado. [RF01]"
+        "Todas as disciplinas já cursadas, agrupadas por período letivo (`ds_periodo`, ex: "
+        "\"2022.1\"). Cada item traz o objeto `disciplina` aninhado, as notas parciais, a "
+        "nota final, a média e a situação. [RF01]"
     ),
 )
 def historico(db: Session = Depends(get_db), current_user: dict = Depends(get_current_user)):
@@ -57,15 +57,14 @@ def historico(db: Session = Depends(get_db), current_user: dict = Depends(get_cu
     "/disciplinas",
     response_model=List[DisciplinaOutput],
     responses=ERRO_ALUNO,
-    summary="Disciplinas do semestre atual",
+    summary="Disciplinas do período atual",
     description=(
-        "Retorna as disciplinas do semestre atual do aluno. Devolve o **cadastro** da "
-        "disciplina (código, nome, professor, horário, carga horária, datas de prova) — "
-        "sem notas. Para notas use `/aluno/desempenho`."
+        "Cadastro das disciplinas do período mais recente do aluno (código, nome, carga "
+        "horária, créditos). Para as notas, use `/aluno/desempenho`."
     ),
 )
 def disciplinas(db: Session = Depends(get_db), current_user: dict = Depends(get_current_user)):
-    return aluno_service.get_disciplinas_semestre_atual(db, int(current_user["sub"]))
+    return aluno_service.get_disciplinas_periodo_atual(db, int(current_user["sub"]))
 
 
 @router.get(
@@ -81,15 +80,14 @@ def disciplinas(db: Session = Depends(get_db), current_user: dict = Depends(get_
     },
     summary="Desempenho do aluno em uma disciplina",
     description=(
-        "Retorna **desempenho** (notas, frequência, situação, risco) do aluno na disciplina "
-        "informada, com o cadastro da disciplina no campo aninhado `disciplina`.\n\n"
-        "Atenção: o corpo é um `DesempenhoOutput`, **não** um `DisciplinaOutput` — os dados "
-        "da disciplina ficam em `disciplina.codDisciplina`, `disciplina.nome`, "
-        "`disciplina.professor`, `disciplina.horario` etc. [RF02]"
+        "Desempenho **mais recente** do aluno na disciplina informada — se ele cursou a "
+        "mesma disciplina em mais de um período, vence o período maior.\n\n"
+        "Atenção: o corpo é um `DesempenhoOutput`, **não** um `DisciplinaOutput` — o cadastro "
+        "da disciplina fica no campo aninhado `disciplina`. [RF02]"
     ),
 )
 def disciplina_por_codigo(
-    codigo: str = Path(..., examples=["T335R"], description="Código da disciplina"),
+    codigo: str = Path(..., examples=["T335"], description="Código da disciplina no UnifOR"),
     db: Session = Depends(get_db),
     current_user: dict = Depends(get_current_user),
 ):
@@ -100,43 +98,29 @@ def disciplina_por_codigo(
     "/desempenho",
     response_model=List[DesempenhoOutput],
     responses=ERRO_ALUNO,
-    summary="Desempenho no semestre atual",
+    summary="Desempenho no período atual",
     description=(
-        "Retorna notas, frequência, faltas, situação e risco de reprovação de cada disciplina "
-        "do semestre atual. A carga horária vem em `disciplina.carga_horaria`. [RF03]"
+        "Notas, média, percentual de frequência, situação e risco de reprovação de cada "
+        "disciplina do período letivo mais recente. [RF03]"
     ),
 )
 def desempenho(db: Session = Depends(get_db), current_user: dict = Depends(get_current_user)):
-    return aluno_service.get_desempenho_semestre_atual(db, int(current_user["sub"]))
+    return aluno_service.get_desempenho_periodo_atual(db, int(current_user["sub"]))
 
 
 @router.get(
-    "/horarios",
-    response_model=List[HorarioOutput],
+    "/frequencia",
+    response_model=List[FrequenciaDisciplinaOutput],
     responses=ERRO_ALUNO,
-    summary="Grade de horários do semestre atual",
+    summary="Frequência do semestre corrente",
     description=(
-        "Grade do semestre atual: `disciplina` (nome), `codigo`, `horario`, `professor`, "
-        "`tipo_avaliacao` e as datas de prova. Note que aqui o nome vem em `disciplina` e o "
-        "código em `codigo` — diferente de `/aluno/disciplinas`, que usa `nome` e `codDisciplina`."
+        "Faltas e presenças por disciplina no semestre corrente, com o detalhamento mês a "
+        "mês. Uma disciplina com mais de um encontro semanal tem mais de uma turma no "
+        "UnifOR: as turmas já vêm somadas aqui."
     ),
 )
-def horarios(db: Session = Depends(get_db), current_user: dict = Depends(get_current_user)):
-    return aluno_service.get_horarios(db, int(current_user["sub"]))
-
-
-@router.get(
-    "/calendario-avaliacoes",
-    response_model=List[AvaliacaoOutput],
-    responses=ERRO_ALUNO,
-    summary="Calendário de avaliações",
-    description=(
-        "Datas de AV1, AV2 e AV3 das disciplinas do semestre atual, ordenadas pela data da AV1. "
-        "Mesma convenção de nomes de `/aluno/horarios`: `disciplina` (nome) e `codigo`. [RF05]"
-    ),
-)
-def calendario_avaliacoes(db: Session = Depends(get_db), current_user: dict = Depends(get_current_user)):
-    return aluno_service.get_calendario_avaliacoes(db, int(current_user["sub"]))
+def frequencia(db: Session = Depends(get_db), current_user: dict = Depends(get_current_user)):
+    return aluno_service.get_frequencia(db, int(current_user["sub"]))
 
 
 @router.get(
@@ -146,14 +130,33 @@ def calendario_avaliacoes(db: Session = Depends(get_db), current_user: dict = De
         **ERRO_AUTENTICACAO,
         404: {
             "model": ErroOutput,
-            "description": "Aluno (`ALUNO_NAO_ENCONTRADO`) ou situação não cadastrada "
-                           "(`SITUACAO_ACADEMICA_NAO_ENCONTRADA`)",
+            "description": "Aluno (`ALUNO_NAO_ENCONTRADO`) ou grade curricular ainda não "
+                           "sincronizada (`SITUACAO_ACADEMICA_NAO_ENCONTRADA`)",
         },
     },
     summary="Situação acadêmica",
     description=(
-        "Carga horária obtida vs exigida (obrigatória e optativa) com percentual de progresso. [RF04]"
+        "Progresso no curso, calculado a partir da grade curricular e do histórico: carga "
+        "obrigatória exigida vs obtida, carga optativa obtida, disciplinas aprovadas e "
+        "pendentes.\n\n"
+        "A carga **optativa exigida** vem `null`: o UnifOR ainda não expõe esse número "
+        "(gap conhecido do schema). [RF04]"
     ),
 )
 def situacao_academica(db: Session = Depends(get_db), current_user: dict = Depends(get_current_user)):
     return aluno_service.get_situacao_academica(db, int(current_user["sub"]))
+
+
+@router.get(
+    "/sincronizacoes",
+    response_model=List[SincronizacaoOutput],
+    responses=ERRO_ALUNO,
+    summary="Estado da última sincronização com o UnifOR",
+    description=(
+        "Última tentativa de cada tipo de sincronização (financeiro, histórico, fluxograma, "
+        "frequência), com sucesso/erro e horário — serve para saber a idade do cache que "
+        "alimenta as respostas."
+    ),
+)
+def sincronizacoes(db: Session = Depends(get_db), current_user: dict = Depends(get_current_user)):
+    return aluno_service.get_sincronizacoes(db, int(current_user["sub"]))

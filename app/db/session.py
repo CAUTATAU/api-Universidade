@@ -1,4 +1,4 @@
-from sqlalchemy import create_engine
+from sqlalchemy import create_engine, event
 from sqlalchemy.orm import sessionmaker, DeclarativeBase
 
 from app.core.config import settings
@@ -11,6 +11,18 @@ engine = create_engine(
     pool_pre_ping=True,
     echo=False,
 )
+
+if settings.DATABASE_URL.startswith("sqlite"):
+    @event.listens_for(engine, "connect")
+    def _configura_sqlite(dbapi_connection, connection_record):
+        """WAL + busy_timeout: leitura nao falha enquanto o sync escreve.
+
+        So vale para dev/teste; em producao o banco e MySQL."""
+        cursor = dbapi_connection.cursor()
+        cursor.execute("PRAGMA journal_mode=WAL")
+        cursor.execute("PRAGMA busy_timeout=5000")
+        cursor.close()
+
 
 SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
 

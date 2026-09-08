@@ -224,3 +224,11 @@ response.json
 test-event.json
 *-trust-policy.json
 *-policy.json
+
+# Dumps do UnifOR com dado pessoal real (usados como fixture local)
+historico_completo.json
+fluxograma.json
+frequencia.json
+financeiro.json
+tcc_dev.db
+uvicorn.*.log

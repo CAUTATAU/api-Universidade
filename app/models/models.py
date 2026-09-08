@@ -1,88 +1,186 @@
-from datetime import date
+"""
+Models do banco, espelhando os dados reais raspados do UnifOR Online.
 
-from sqlalchemy import Column, Integer, String, Float, ForeignKey, Enum, Date
+Ver schema-novo-banco.md para a origem de cada campo. Substituiu o modelo
+ficticio anterior (Aluno com senha bcrypt, Disciplina com horario/datas de
+prova, Situacao_Academica) - nada daquilo tinha origem no sistema da UNIFOR.
+"""
+from __future__ import annotations
+
+from datetime import date, datetime
+from decimal import Decimal
+
+from sqlalchemy import (
+    Boolean,
+    Date,
+    DateTime,
+    ForeignKey,
+    Integer,
+    Numeric,
+    String,
+    UniqueConstraint,
+    func,
+)
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.db.session import Base
 
 
 class Aluno(Base):
-    __tablename__ = "Aluno"
+    """Aluno autenticado pelo UnifOR. Sem senha: a autenticacao e delegada."""
 
-    id = Column(Integer, primary_key=True, index=True, autoincrement=True)
-    nome = Column(String(255), nullable=False)
-    CPF = Column(String(14), nullable=False)
-    senha = Column(String(255), nullable=False)
-    curso = Column(String(255), nullable=False)
-    semestre_atual = Column(String(255), nullable=False)
-    status_aluno = Column(String(20))
+    __tablename__ = "aluno"
 
-    desempenhos = relationship("Desempenho", back_populates="aluno")
-    situacao_academica = relationship("SituacaoAcademica", back_populates="aluno", uselist=False)
-    financeiros = relationship("Financeiro", back_populates="aluno")
+    nr_matricula: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=False)
+    id_pessoa: Mapped[int] = mapped_column(Integer, unique=True, nullable=False)
+    nm_pessoa: Mapped[str] = mapped_column(String(200), nullable=False)
+    cpf: Mapped[str | None] = mapped_column(String(11))
+    sexo: Mapped[str | None] = mapped_column(String(20))
+    cd_curso: Mapped[str | None] = mapped_column(String(10))
+    cd_habilitacao: Mapped[str | None] = mapped_column(String(10))
+    nm_curso: Mapped[str | None] = mapped_column(String(150))
+    telefone: Mapped[str | None] = mapped_column(String(20), unique=True)
+    criado_em: Mapped[datetime] = mapped_column(DateTime, server_default=func.now())
+    atualizado_em: Mapped[datetime | None] = mapped_column(DateTime, onupdate=func.now())
+
+    desempenhos: Mapped[list["Desempenho"]] = relationship(back_populates="aluno")
+    frequencias: Mapped[list["FrequenciaMensal"]] = relationship(back_populates="aluno")
+    financeiros: Mapped[list["Financeiro"]] = relationship(back_populates="aluno")
 
 
 class Disciplina(Base):
-    __tablename__ = "Disciplina"
+    """Catalogo de disciplinas (nao e por aluno)."""
 
-    codDisciplina = Column(String(20), primary_key=True)
-    nome = Column(String(100), nullable=False)
-    professor = Column(String(100))
-    horario = Column(String(50))
-    data_prova_av1 = Column(Date)
-    data_prova_av2 = Column(Date)
-    data_prova_av3 = Column(Date)
-    carga_horaria = Column(Integer, nullable=False)
-    tipo_disciplina = Column(String(20))
-    tipo_avaliacao = Column(String(20))
+    __tablename__ = "disciplina"
 
-    desempenhos = relationship("Desempenho", back_populates="disciplina")
+    cd_disciplina: Mapped[str] = mapped_column(String(10), primary_key=True)
+    nm_disciplina: Mapped[str] = mapped_column(String(150), nullable=False)
+    carga_horaria: Mapped[int | None] = mapped_column(Integer)
+    nr_creditos_teoricos: Mapped[int | None] = mapped_column(Integer)
+    nr_creditos_praticos: Mapped[int | None] = mapped_column(Integer)
+
+
+class GradeCurricular(Base):
+    """Curriculo do curso: obrigatorias e optativas previstas por semestre."""
+
+    __tablename__ = "grade_curricular"
+    __table_args__ = (
+        UniqueConstraint("cd_curso", "cd_habilitacao", "cd_disciplina", name="uq_grade_curricular"),
+    )
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
+    cd_curso: Mapped[str] = mapped_column(String(10), nullable=False)
+    cd_habilitacao: Mapped[str] = mapped_column(String(10), nullable=False)
+    cd_disciplina: Mapped[str] = mapped_column(ForeignKey("disciplina.cd_disciplina"), nullable=False)
+    semestre: Mapped[int | None] = mapped_column(Integer)
+    ds_semestre: Mapped[str | None] = mapped_column(String(50))
+    tp_disciplina: Mapped[int | None] = mapped_column(Integer)  # 1=obrigatoria, 3=optativa
+
+    disciplina: Mapped["Disciplina"] = relationship()
 
 
 class Desempenho(Base):
-    __tablename__ = "Desempenho"
+    """Uma disciplina cursada num periodo, com nota, frequencia e situacao."""
 
-    id = Column(Integer, primary_key=True, autoincrement=True)
-    codigo_disciplina = Column(String(20), ForeignKey("Disciplina.codDisciplina"), nullable=False)
-    matricula_aluno = Column(Integer, ForeignKey("Aluno.id"), nullable=False)
-    nota_av1 = Column(Float)
-    nota_av2 = Column(Float)
-    nota_av3 = Column(Float)
-    frequencia = Column(Float)
-    num_faltas = Column(Integer)
-    semestre_letivo = Column(Integer, nullable=False)
-    situacao = Column(String(20))
+    __tablename__ = "desempenho"
+    __table_args__ = (
+        UniqueConstraint("nr_matricula", "cd_disciplina", "cd_periodo", name="uq_desempenho"),
+    )
 
-    aluno = relationship("Aluno", back_populates="desempenhos")
-    disciplina = relationship("Disciplina", back_populates="desempenhos")
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
+    nr_matricula: Mapped[int] = mapped_column(ForeignKey("aluno.nr_matricula"), nullable=False)
+    cd_disciplina: Mapped[str] = mapped_column(ForeignKey("disciplina.cd_disciplina"), nullable=False)
+    cd_periodo: Mapped[int] = mapped_column(Integer, nullable=False)
+    ds_periodo: Mapped[str] = mapped_column(String(10), nullable=False)  # "2022.1"
+
+    # valor cru do portal: "----" (nao lancada), "ZERO" ou o numero
+    nota_parcial1_raw: Mapped[str | None] = mapped_column(String(10))
+    nota_parcial2_raw: Mapped[str | None] = mapped_column(String(10))
+    nota_final_raw: Mapped[str | None] = mapped_column(String(10))
+    # os _raw guardam o texto do portal; estes ja saem parseados
+    nota_parcial1: Mapped[Decimal | None] = mapped_column(Numeric(4, 2))
+    nota_parcial2: Mapped[Decimal | None] = mapped_column(Numeric(4, 2))
+    nota_final: Mapped[Decimal | None] = mapped_column(Numeric(4, 2))
+    media: Mapped[Decimal | None] = mapped_column(Numeric(4, 2))
+
+    pc_frequencia: Mapped[int | None] = mapped_column(Integer)
+    st_historico: Mapped[str | None] = mapped_column(String(5))  # APR/REF/REP/TRC
+    nr_cred_validados: Mapped[int | None] = mapped_column(Integer)
+    qt_creditos_obtidos_periodo: Mapped[int | None] = mapped_column(Integer)
+
+    aluno: Mapped["Aluno"] = relationship(back_populates="desempenhos")
+    disciplina: Mapped["Disciplina"] = relationship()
+
+    @property
+    def aprovado(self) -> bool:
+        return self.st_historico == "APR"
 
 
-class SituacaoAcademica(Base):
-    __tablename__ = "Situacao_Academica"
+class FrequenciaMensal(Base):
+    """Frequencia do semestre corrente, por disciplina/turma/mes.
 
-    id = Column(Integer, primary_key=True, autoincrement=True)
-    fk_matricula_aluno = Column(Integer, ForeignKey("Aluno.id"), nullable=False)
-    carga_horaria_obrigatoria_obtida = Column(Integer, nullable=False)
-    carga_horaria_obrigatoria_exigida = Column(Integer, nullable=False)
-    carga_horaria_optativa_exigida = Column(Integer, nullable=False)
-    carga_horaria_optativa_obtida = Column(Integer, nullable=False)
+    Uma disciplina com mais de um encontro semanal vira mais de uma turma, cada
+    uma com sua contagem - para o numero da disciplina, somar as turmas.
+    """
 
-    aluno = relationship("Aluno", back_populates="situacao_academica")
+    __tablename__ = "frequencia_mensal"
+    __table_args__ = (
+        UniqueConstraint(
+            "nr_matricula", "cd_disciplina", "nr_turma", "ano", "nr_mes",
+            name="uq_frequencia_mensal",
+        ),
+    )
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
+    nr_matricula: Mapped[int] = mapped_column(ForeignKey("aluno.nr_matricula"), nullable=False)
+    cd_disciplina: Mapped[str] = mapped_column(ForeignKey("disciplina.cd_disciplina"), nullable=False)
+    nr_turma: Mapped[int] = mapped_column(Integer, nullable=False)
+    ano: Mapped[int] = mapped_column(Integer, nullable=False)  # injetado pelo sync
+    nr_mes: Mapped[int] = mapped_column(Integer, nullable=False)  # 1-12
+
+    nr_faltas: Mapped[int | None] = mapped_column(Integer)
+    nr_presencas: Mapped[int | None] = mapped_column(Integer)
+    pc_frequencia: Mapped[int | None] = mapped_column(Integer)
+    mes_disponivel: Mapped[bool] = mapped_column(Boolean, default=False)
+
+    aluno: Mapped["Aluno"] = relationship(back_populates="frequencias")
+    disciplina: Mapped["Disciplina"] = relationship()
 
 
 class Financeiro(Base):
-    __tablename__ = "Financeiro"
+    """Titulo financeiro (mensalidade, processo, negociacao...) do aluno."""
 
-    id = Column(Integer, primary_key=True, autoincrement=True)
-    fk_matricula_aluno = Column(Integer, ForeignKey("Aluno.id"), nullable=False)
-    mes_referencia = Column(String(10))
-    valor_integral = Column(Float, nullable=False)
-    valor_desconto = Column(Float, nullable=False)
-    status_pagamento = Column(String(20))
-    data_vencimento: Mapped[date] = mapped_column(Date, nullable=False)
+    __tablename__ = "financeiro"
 
-    aluno = relationship("Aluno", back_populates="financeiros")
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=False)  # id do UnifOR
+    nr_matricula: Mapped[int] = mapped_column(ForeignKey("aluno.nr_matricula"), nullable=False)
+    id_pessoa: Mapped[int] = mapped_column(Integer, nullable=False)
+
+    competencia: Mapped[date] = mapped_column(Date, nullable=False)
+    vencimento: Mapped[date] = mapped_column(Date, nullable=False)
+    especie: Mapped[str] = mapped_column(String(100), nullable=False)
+    situacao: Mapped[str] = mapped_column(String(20), nullable=False)
+    vl_titulo: Mapped[Decimal] = mapped_column(Numeric(10, 2), nullable=False)
+    vl_a_pagar: Mapped[Decimal] = mapped_column(Numeric(10, 2), nullable=False)
+    nm_modalidade_cobranca: Mapped[str | None] = mapped_column(String(100))
+    has_checkout: Mapped[bool] = mapped_column(Boolean, default=False)
+    bordero: Mapped[int | None] = mapped_column(Integer)
+
+    aluno: Mapped["Aluno"] = relationship(back_populates="financeiros")
 
     @property
-    def valor_final(self) -> float:
-        return self.valor_integral - self.valor_desconto
+    def em_aberto(self) -> bool:
+        return self.situacao == "Aberto"
+
+
+class SincronizacaoLog(Base):
+    """Uma linha por tentativa de sincronizacao, para debug e para saber a idade do cache."""
+
+    __tablename__ = "sincronizacao_log"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
+    nr_matricula: Mapped[int] = mapped_column(ForeignKey("aluno.nr_matricula"), nullable=False)
+    tipo: Mapped[str] = mapped_column(String(20), nullable=False)  # historico/fluxograma/frequencia/financeiro
+    executado_em: Mapped[datetime] = mapped_column(DateTime, server_default=func.now())
+    sucesso: Mapped[bool] = mapped_column(Boolean, nullable=False)
+    erro: Mapped[str | None] = mapped_column(String(500))

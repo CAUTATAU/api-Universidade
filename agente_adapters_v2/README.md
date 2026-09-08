@@ -1,42 +1,57 @@
-# Adapters do agente — contrato v2 (parte 1, núcleo acadêmico)
+# Adapters do agente — o que muda com o contrato do UnifOR
 
-Estes arquivos substituem os do repositório do **agente** (`agente-strands`), em
-`app/adapters/`. Foram extraídos da imagem em produção
-(`agente-strands:e844448311c8f7cbe9686af9b829f87a60930534`), corrigidos contra o
-contrato revisado e testados contra a API real.
+> **Estado:** os adapters corrigidos que estavam nesta pasta (`desempenho_adapter.py`,
+> `disciplinas_adapter.py`) foram removidos — eles foram escritos para o modelo
+> fictício antigo (`nota_av1/av2/av3`, `semestre_letivo`, `codDisciplina`), que não
+> existe mais. Só `api_erros.py` continua válido: o envelope de erro da API não mudou.
 
-| Arquivo | Copiar para | O que muda |
+O repositório do agente (`agente-strands`) precisa de um passe novo em
+`app/adapters/`. Abaixo, o de-para completo entre o que os adapters leem hoje e o
+que a API passa a devolver.
+
+## Campos que mudaram
+
+| Adapter | Lê hoje | Passa a ser |
 | --- | --- | --- |
-| `api_erros.py` | `app/adapters/api_erros.py` (novo) | Lê o envelope de erro único da API (`erro.codigo` / `erro.mensagem`) |
-| `desempenho_adapter.py` | `app/adapters/desempenho_adapter.py` | `carga_horaria` vinha sempre `null`; agora sai de `disciplina.carga_horaria` |
-| `disciplinas_adapter.py` | `app/adapters/disciplinas_adapter.py` | `get_disciplines_unique` lia campos no nível errado — **todos vinham `null`** |
+| `desempenho_adapter` | `item["nota_av1"]`, `nota_av2`, `nota_av3` | `nota_parcial1`, `nota_parcial2`, `nota_final` (mais `media`) |
+| `desempenho_adapter` | `item["frequencia"]` | `item["pc_frequencia"]` (percentual inteiro, 0–100) |
+| `desempenho_adapter` | `item["num_faltas"]` | não existe mais aqui — faltas agora vêm de `GET /aluno/frequencia` |
+| `desempenho_adapter` | `item["semestre_letivo"]` | `cd_periodo` (int, ex: 261) + `ds_periodo` (str, "2026.1") |
+| `desempenho_adapter` | `disciplina.codDisciplina`, `disciplina.nome` | `disciplina.cd_disciplina`, `disciplina.nm_disciplina` |
+| `disciplinas_adapter` | `codDisciplina`, `nome`, `professor`, `horario` | `cd_disciplina`, `nm_disciplina` — **`professor` e `horario` não existem mais** |
+| `historico_academico_adapter` | `semestre_data["semestre_letivo"]` | `ds_periodo` (a resposta agora é uma lista de períodos) |
+| `situacao_academica_adapter` | os 6 campos de carga | mesmos nomes; `carga_horaria_optativa_exigida` e `progresso_optativa_pct` agora vêm `null` |
 
-Os outros quatro adapters acadêmicos (`horario_disciplinas`, `data_avaliacoes`,
-`situacao_academica`, `historico_academico`) já estavam corretos contra o contrato
-revisado e não precisam de alteração.
+## Tools que perdem a fonte de dados
 
-## Os dois bugs corrigidos
+- **`disciplines_schedule`** e **`exam_dates`** (rotas `/aluno/horarios` e
+  `/aluno/calendario-avaliacoes`, ambas removidas da API): horário de aula e
+  data de prova não aparecem em nenhuma tela do UnifOR que foi raspada — os valores
+  que existiam antes eram sintéticos. As tools precisam ser removidas do
+  `agent_factory`, ou o agente vai chamar rota que não existe.
+- **`student_disciplines_unique`**: continua funcionando, mas sem `professor`/`horario`.
 
-**1. `desempenho_adapter.get_student_performance`** lia `item.get("carga_horaria")`
-no topo do item. A API sempre devolveu a carga horária dentro do objeto aninhado
-`disciplina`, então o campo chegava `null` no agente em toda resposta.
+## Tool nova recomendada
 
-**2. `disciplinas_adapter.get_disciplines_unique`** chama `/aluno/disciplinas/{codigo}`
-esperando um `DisciplinaOutput` (`codDisciplina`, `nome`, `professor`, `horario`…),
-mas essa rota devolve um `DesempenhoOutput`, com esses dados em `disciplina.*`.
-Resultado: a tool `student_disciplines_unique` respondia com todos os campos `null`.
-Como a mesma rota é usada por `get_student_performance_unique` (que já lia o campo
-aninhado corretamente), a rota foi mantida como está e o adapter foi ajustado.
-
-## Tratamento de erro
-
-A API agora responde erro sempre no mesmo formato:
+`GET /aluno/frequencia` devolve faltas e presenças reais por disciplina no semestre
+corrente, com detalhamento mês a mês — é o dado que responde "quantas faltas eu
+tenho?", que antes não existia no banco:
 
 ```json
-{"erro": {"codigo": "DISCIPLINA_NAO_ENCONTRADA", "mensagem": "Disciplina X não encontrada para este aluno"}, "detail": "..."}
+[{"cd_disciplina": "T338", "nm_disciplina": "...", "ano": 2026,
+  "nr_faltas": 4, "nr_presencas": 28, "pc_frequencia": 88,
+  "meses": [{"nr_mes": 8, "nr_faltas": 2, "nr_presencas": 14, "mes_disponivel": true}]}]
 ```
 
-`api_erros.mensagem_de_erro(exc)` extrai `erro.mensagem` e o código, para a tool
-devolver ao modelo o motivo real ("disciplina não encontrada") em vez de
-`404 Client Error: Not Found for url: ...`. O campo `detail` continua existindo,
-então adapters antigos não quebram.
+As turmas já vêm somadas pela API (uma disciplina com dois encontros semanais tem
+duas turmas no UnifOR, cada uma com sua contagem).
+
+## O que não mudou
+
+- URL, corpo e resposta de `/auth/login` — o front e o `token_provider` do agente
+  continuam iguais.
+- O envelope de erro: `{"erro": {"codigo", "mensagem"}, "detail"}`. Use
+  `api_erros.py` deste diretório para ler `erro.codigo` em vez do texto.
+- Os códigos de erro já conhecidos (`CREDENCIAIS_INVALIDAS`, `TOKEN_INVALIDO`,
+  `DISCIPLINA_NAO_ENCONTRADA`, `ALUNO_NAO_ENCONTRADO`). Entrou um novo:
+  `UNIFOR_INDISPONIVEL` (502), quando o portal da UNIFOR não responde no login.

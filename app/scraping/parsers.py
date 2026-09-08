@@ -1,0 +1,344 @@
+"""
+Parsing e normalizacao dos dados crus do UnifOR Online.
+
+Duas camadas:
+
+1. `parse_dwr_graph` - interpreta a resposta DWR (JS executavel que reconstroi
+   um grafo de objetos) e devolve a estrutura Python equivalente.
+2. `linhas_*` - traduzem o payload cru (nomes camelCase do sistema da UNIFOR,
+   numeros como string, "----" para nota nao lancada) nas linhas prontas para
+   as tabelas do banco.
+
+Nada aqui faz I/O: da para testar tudo com os JSONs capturados do portal.
+"""
+from __future__ import annotations
+
+import json
+import re
+from datetime import date
+from decimal import Decimal, InvalidOperation
+
+# --- parser DWR: interpreta o grafo completo (objetos aninhados, arrays de
+# arrays), nao so listas achatadas de objetos escalares ---
+
+_VAR_DECL_RE = re.compile(
+    r'^var\s+(s\d+)\s*=\s*(null|true|false|"(?:\\.|[^"\\])*"|-?\d+(?:\.\d+)?|\[\]|\{\})$'
+)
+_FIELD_RE = re.compile(r'^(s\d+)\.(\w+)\s*=\s*(s\d+)$')
+_ARRAY_RE = re.compile(r'^(s\d+)\[(\d+)\]\s*=\s*(s\d+)$')
+_CALLBACK_RE = re.compile(r"DWREngine\._handleResponse\('[^']*'\s*,\s*(s\d+)\)")
+
+
+def _decode_string(literal: str) -> str:
+    """Decodifica o literal de string do JS.
+
+    Usa json.loads, que trata \\uXXXX e aspas escapadas do jeito certo. O
+    codigo original usava .encode("utf-8").decode("unicode_escape"), que
+    corrompe acento quando o corpo ja vem em UTF-8 - era de onde saiam nomes
+    como "CIBERESPA\ufffdO" nos JSONs exportados.
+    """
+    try:
+        return json.loads(literal)
+    except ValueError:
+        return literal[1:-1]
+
+
+def _decode_scalar(raw: str):
+    if raw == "null":
+        return None
+    if raw == "true":
+        return True
+    if raw == "false":
+        return False
+    if raw == "[]":
+        return []
+    if raw == "{}":
+        return {}
+    if raw.startswith('"'):
+        return _decode_string(raw)
+    return float(raw) if "." in raw else int(raw)
+
+
+def parse_dwr_graph(text: str):
+    """Interpreta a resposta DWR inteira e devolve a estrutura Python
+    equivalente, a partir da variavel usada em DWREngine._handleResponse."""
+    env: dict[str, object] = {}
+
+    for stmt in text.split(";"):
+        stmt = stmt.strip()
+        if not stmt:
+            continue
+
+        m = _VAR_DECL_RE.match(stmt)
+        if m:
+            name, raw = m.groups()
+            env[name] = _decode_scalar(raw)
+            continue
+
+        m = _ARRAY_RE.match(stmt)
+        if m:
+            arrvar, idx, valvar = m.groups()
+            idx = int(idx)
+            arr = env.setdefault(arrvar, [])
+            while len(arr) <= idx:
+                arr.append(None)
+            arr[idx] = env.get(valvar)
+            continue
+
+        m = _FIELD_RE.match(stmt)
+        if m:
+            objvar, field, valvar = m.groups()
+            obj = env.setdefault(objvar, {})
+            obj[field] = env.get(valvar)
+            continue
+        # ignora o resto (ex: a propria chamada DWREngine._handleResponse)
+
+    cb = _CALLBACK_RE.search(text)
+    root_var = cb.group(1) if cb else "s0"
+    return env.get(root_var)
+
+
+# --- conversores de campo ---
+
+_NOTA_VAZIA = {"", "-", "--", "---", "----", "-----", "N/A"}
+
+
+def parse_nota(valor) -> Decimal | None:
+    """'----' -> None, 'ZERO' -> 0, '  8.0' -> Decimal('8.0')."""
+    if valor is None:
+        return None
+    texto = str(valor).strip().upper()
+    if texto in _NOTA_VAZIA:
+        return None
+    if texto == "ZERO":
+        return Decimal("0")
+    try:
+        return Decimal(texto.replace(",", "."))
+    except InvalidOperation:
+        return None
+
+
+def parse_inteiro(valor) -> int | None:
+    """Numero que pode vir como int, string ('95') ou vazio."""
+    if valor is None:
+        return None
+    texto = str(valor).strip()
+    if texto == "" or texto in _NOTA_VAZIA:
+        return None
+    try:
+        return int(float(texto.replace(",", ".")))
+    except ValueError:
+        return None
+
+
+def parse_data(valor) -> date | None:
+    """Datas do Financeiro vem como 'YYYY-MM-DD'."""
+    if not valor:
+        return None
+    try:
+        return date.fromisoformat(str(valor)[:10])
+    except ValueError:
+        return None
+
+
+def parse_decimal(valor) -> Decimal | None:
+    if valor is None:
+        return None
+    try:
+        return Decimal(str(valor))
+    except InvalidOperation:
+        return None
+
+
+def _texto(valor) -> str | None:
+    if valor is None:
+        return None
+    texto = str(valor).strip()
+    return texto or None
+
+
+# --- normalizacao: payload cru -> linhas das tabelas ---
+
+
+def dados_aluno(pessoa: dict, nr_matricula: int) -> dict:
+    """Linha da tabela `aluno` a partir do retorno de get_id_pessoa().
+
+    O CPF vem quebrado em base (nrCpf) e digito verificador (dvCpf); o curso
+    sai da entrada de `matriculas` que corresponde a matricula usada no login
+    (a mesma pessoa pode ter mais de uma matricula).
+    """
+    dados = pessoa.get("pessoa") or pessoa
+    cpf_base = _texto(dados.get("nrCpf")) or ""
+    cpf_dv = _texto(dados.get("dvCpf")) or ""
+    cpf = (cpf_base + cpf_dv) or None
+
+    nm_curso = None
+    for matricula in dados.get("matriculas") or []:
+        if parse_inteiro(matricula.get("matricula")) == nr_matricula:
+            nm_curso = _texto(matricula.get("nmCurso"))
+            break
+
+    return {
+        "nr_matricula": nr_matricula,
+        "id_pessoa": parse_inteiro(dados.get("idPessoa")),
+        "nm_pessoa": _texto(dados.get("nmPessoa")) or str(nr_matricula),
+        "cpf": cpf[:11] if cpf else None,
+        "sexo": _texto(dados.get("sexo")),
+        "nm_curso": nm_curso,
+    }
+
+
+def linhas_historico(payload: list[dict], nr_matricula: int) -> tuple[list[dict], list[dict]]:
+    """Devolve (disciplinas, desempenhos) a partir do Historico.
+
+    O Historico traz uma linha por disciplina/periodo cursado, ja com nota,
+    frequencia e situacao (APR/REF/REP/TRC).
+    """
+    disciplinas: dict[str, dict] = {}
+    desempenhos: list[dict] = []
+
+    for item in payload or []:
+        cd_disciplina = _texto(item.get("cdDisciplina"))
+        cd_periodo = parse_inteiro(item.get("cdPeriodo"))
+        if not cd_disciplina or cd_periodo is None:
+            continue
+
+        disciplinas.setdefault(cd_disciplina, {
+            "cd_disciplina": cd_disciplina,
+            "nm_disciplina": _texto(item.get("nmDisciplina")) or cd_disciplina,
+            "carga_horaria": parse_inteiro(item.get("vlCargaHorariaDisc")) or parse_inteiro(item.get("vlCargaHoraria")),
+            "nr_creditos_teoricos": parse_inteiro(item.get("nrCreditosTeoricos")),
+            "nr_creditos_praticos": parse_inteiro(item.get("nrCreditosPraticos")),
+        })
+
+        desempenhos.append({
+            "nr_matricula": nr_matricula,
+            "cd_disciplina": cd_disciplina,
+            "cd_periodo": cd_periodo,
+            "ds_periodo": _texto(item.get("dsPeriodo")) or str(cd_periodo),
+            "nota_parcial1_raw": _texto(item.get("notaParcial1")),
+            "nota_parcial2_raw": _texto(item.get("notaParcial2")),
+            "nota_final_raw": _texto(item.get("notaFinal")),
+            "nota_parcial1": parse_nota(item.get("notaParcial1")),
+            "nota_parcial2": parse_nota(item.get("notaParcial2")),
+            "nota_final": parse_nota(item.get("notaFinal")),
+            "media": parse_nota(item.get("vlMedia")),
+            "pc_frequencia": parse_inteiro(item.get("pcFrequencia")),
+            "st_historico": _texto(item.get("stHistorico")),
+            "nr_cred_validados": parse_inteiro(item.get("nrCredValidados")),
+            "qt_creditos_obtidos_periodo": parse_inteiro(item.get("qtCreditosObtidosPeriodo")),
+        })
+
+    return list(disciplinas.values()), desempenhos
+
+
+def linhas_fluxograma(payload: list[dict], cd_curso: str, cd_habilitacao: str) -> tuple[list[dict], list[dict]]:
+    """Devolve (disciplinas, grade_curricular) a partir do Fluxograma.
+
+    O Fluxograma e o curriculo do curso: toda disciplina prevista, com o
+    semestre sugerido (`semestre`/`dsSemestre`) e o tipo (1=obrigatoria,
+    3=optativa). Optativa vem com `semestre` nulo.
+    """
+    disciplinas: dict[str, dict] = {}
+    grade: dict[str, dict] = {}
+
+    for item in payload or []:
+        cd_disciplina = _texto(item.get("cdDisciplina"))
+        if not cd_disciplina:
+            continue
+
+        disciplinas.setdefault(cd_disciplina, {
+            "cd_disciplina": cd_disciplina,
+            "nm_disciplina": _texto(item.get("nmDisciplina")) or cd_disciplina,
+            "carga_horaria": parse_inteiro(item.get("vlCargaHoraria")) or parse_inteiro(item.get("vlCargaHorariaDisc")),
+            "nr_creditos_teoricos": parse_inteiro(item.get("nrCreditosTeoricos")),
+            "nr_creditos_praticos": parse_inteiro(item.get("nrCreditosPraticos")),
+        })
+
+        grade[cd_disciplina] = {
+            "cd_curso": cd_curso,
+            "cd_habilitacao": cd_habilitacao,
+            "cd_disciplina": cd_disciplina,
+            "semestre": parse_inteiro(item.get("semestre")),
+            "ds_semestre": _texto(item.get("dsSemestre")),
+            "tp_disciplina": parse_inteiro(item.get("tpDisciplina")),
+        }
+
+    return list(disciplinas.values()), list(grade.values())
+
+
+def linhas_frequencia(payload: list[dict], nr_matricula: int, ano: int) -> tuple[list[dict], list[dict]]:
+    """Devolve (disciplinas, frequencia_mensal) a partir da Frequencia.
+
+    Uma disciplina pode ter mais de uma turma (encontros semanais diferentes),
+    cada uma com sua propria contagem de faltas e presencas - por isso a
+    granularidade da tabela e (disciplina, turma, ano, mes). O `ano` nao vem no
+    payload: quem chama injeta.
+    """
+    disciplinas: dict[str, dict] = {}
+    linhas: list[dict] = []
+
+    for item in payload or []:
+        cd_disciplina = _texto(item.get("cdDisciplina"))
+        if not cd_disciplina:
+            continue
+
+        disciplinas.setdefault(cd_disciplina, {
+            "cd_disciplina": cd_disciplina,
+            "nm_disciplina": _texto(item.get("nmDisciplina")) or cd_disciplina,
+            "carga_horaria": None,
+            "nr_creditos_teoricos": None,
+            "nr_creditos_praticos": None,
+        })
+
+        for turma in item.get("turmas") or []:
+            nr_turma = parse_inteiro(turma.get("nrTurma"))
+            if nr_turma is None:
+                continue
+            for mes in turma.get("frequencia") or []:
+                nr_mes = parse_inteiro(mes.get("nrMesFrequencia"))
+                if nr_mes is None:
+                    continue
+                linhas.append({
+                    "nr_matricula": nr_matricula,
+                    "cd_disciplina": cd_disciplina,
+                    "nr_turma": nr_turma,
+                    "ano": ano,
+                    "nr_mes": nr_mes,
+                    "nr_faltas": parse_inteiro(mes.get("nrFaltas")),
+                    "nr_presencas": parse_inteiro(mes.get("nrPresencas")),
+                    "pc_frequencia": parse_inteiro(mes.get("nrPercentualFrequencia")),
+                    "mes_disponivel": bool(mes.get("fgMesDisponivel")),
+                })
+
+    return list(disciplinas.values()), linhas
+
+
+def linhas_financeiro(bucket: dict | None, nr_matricula: int, id_pessoa: int) -> list[dict]:
+    """Linhas da tabela `financeiro` a partir de um bucket do extrato.
+
+    O `id` do titulo no UnifOR e reaproveitado como PK, entao rodar o sync de
+    novo atualiza a mesma linha em vez de duplicar.
+    """
+    linhas = []
+    for titulo in (bucket or {}).get("content") or []:
+        id_titulo = parse_inteiro(titulo.get("id"))
+        competencia = parse_data(titulo.get("competencia"))
+        vencimento = parse_data(titulo.get("vencimento"))
+        if id_titulo is None or competencia is None or vencimento is None:
+            continue
+        linhas.append({
+            "id": id_titulo,
+            "nr_matricula": nr_matricula,
+            "id_pessoa": id_pessoa,
+            "competencia": competencia,
+            "vencimento": vencimento,
+            "especie": _texto(titulo.get("especie")) or "Nao informado",
+            "situacao": _texto(titulo.get("situacao")) or "Desconhecido",
+            "vl_titulo": parse_decimal(titulo.get("vlTitulo")) or Decimal("0"),
+            "vl_a_pagar": parse_decimal(titulo.get("vlAPagar")) or Decimal("0"),
+            "nm_modalidade_cobranca": _texto(titulo.get("nmModalidadeCobranca")),
+            "has_checkout": bool(titulo.get("hasCheckout")),
+            "bordero": parse_inteiro(titulo.get("bordero")),
+        })
+    return linhas

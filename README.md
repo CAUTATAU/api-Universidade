@@ -8,8 +8,8 @@ O frontend foi separado para outro repositorio: `FrontApiUnifor`. A aplicacao fr
 
 - FastAPI
 - SQLAlchemy
-- MySQL
-- JWT
+- MySQL + Alembic
+- JWT (emitido pela API; a credencial e validada no UnifOR Online)
 - Pydantic v2
 - boto3
 - DynamoDB
@@ -29,7 +29,8 @@ app/
   models/
   schemas/
   services/
-database/
+  scraping/         cliente do UnifOR, parsers e sincronizacao
+alembic/            migracoes
 ```
 
 Este projeto nao possui tela, build Vite, React, `index.html`, `package.json` de frontend ou componentes de UI internos.
@@ -111,24 +112,20 @@ pip install -r requirements.txt
 
 ### 3. Configurar banco
 
-Crie o banco MySQL:
+Crie o banco vazio:
 
 ```sql
 CREATE DATABASE tcc_universidade CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 ```
 
-Popule dados de teste:
+As tabelas sao criadas pelo Alembic, a partir dos models:
 
 ```bash
-python seed.py
+alembic upgrade head
 ```
 
-Para carga completa em RDS ou banco vazio:
-
-```bash
-mysql -h SEU_ENDPOINT_RDS -P 3306 -u SEU_USUARIO -p < database/init.sql
-mysql -h SEU_ENDPOINT_RDS -P 3306 -u SEU_USUARIO -p tcc_universidade < insert_rds.sql
-```
+Nao existe seed: o banco e populado com dados reais do UnifOR Online no primeiro
+login de cada aluno (ver **Autenticacao e sincronizacao**).
 
 ### 4. Subir API
 
@@ -141,6 +138,30 @@ Swagger:
 ```text
 http://localhost:8000/docs
 ```
+
+## Autenticacao e sincronizacao
+
+Nao existe senha nesta API. `/auth/login` recebe `{matricula, senha}` e valida a
+credencial **no UnifOR Online**; se o portal aceitar, a API cria/atualiza o aluno,
+emite o proprio JWT e dispara em segundo plano a sincronizacao dos dados.
+
+```text
+POST /auth/login
+  -> unifor_client.login(matricula, senha)        credencial recusada = 401
+  -> get_id_pessoa()                              upsert na tabela aluno
+  -> JWT da aplicacao (sub = matricula)           resposta imediata
+  -> background: historico + fluxograma +         popula o cache local
+                 frequencia + financeiro
+```
+
+O agente de IA e o frontend leem sempre o cache local; o UnifOR nunca e chamado ao
+vivo por pergunta. Cada tentativa de sincronizacao vira uma linha em
+`sincronizacao_log`, exposta em `/aluno/sincronizacoes`.
+
+`/auth/register` foi desativado (410 `CADASTRO_DESATIVADO`): o cadastro vem do UnifOR
+no primeiro login.
+
+Ver `schema-novo-banco.md` para o desenho do banco e a origem de cada campo.
 
 ## Endpoints principais
 
@@ -155,16 +176,19 @@ http://localhost:8000/docs
 
 Requer `Authorization: Bearer <access_token>`.
 
-| Metodo | Rota |
-| --- | --- |
-| GET | `/aluno/perfil` |
-| GET | `/aluno/historico` |
-| GET | `/aluno/disciplinas` |
-| GET | `/aluno/disciplinas/{codigo}` |
-| GET | `/aluno/desempenho` |
-| GET | `/aluno/horarios` |
-| GET | `/aluno/calendario-avaliacoes` |
-| GET | `/aluno/situacao-academica` |
+| Metodo | Rota | Descricao |
+| --- | --- | --- |
+| GET | `/aluno/perfil` | Cadastro do aluno + periodo letivo mais recente |
+| GET | `/aluno/historico` | Todas as disciplinas cursadas, agrupadas por periodo |
+| GET | `/aluno/disciplinas` | Disciplinas do periodo atual (cadastro, sem notas) |
+| GET | `/aluno/disciplinas/{codigo}` | Desempenho do aluno numa disciplina |
+| GET | `/aluno/desempenho` | Notas, frequencia e risco no periodo atual |
+| GET | `/aluno/frequencia` | Faltas e presencas do semestre corrente, mes a mes |
+| GET | `/aluno/situacao-academica` | Carga obrigatoria obtida vs exigida, aprovadas e pendentes |
+| GET | `/aluno/sincronizacoes` | Estado da ultima sincronizacao com o UnifOR |
+
+As rotas `/aluno/horarios` e `/aluno/calendario-avaliacoes` foram removidas: horario de
+aula e data de prova nao existem em nenhuma das telas do UnifOR que conseguimos raspar.
 
 ### Respostas de erro
 
@@ -202,12 +226,15 @@ por item invalido.
 
 Requer `Authorization: Bearer <access_token>`.
 
-| Metodo | Rota |
-| --- | --- |
-| GET | `/financeiro/mensalidades` |
-| GET | `/financeiro/mensalidades/pendentes` |
-| GET | `/financeiro/proximo-vencimento` |
-| GET | `/financeiro/resumo` |
+| Metodo | Rota | Descricao |
+| --- | --- | --- |
+| GET | `/financeiro/mensalidades` | Todos os titulos do extrato (abertos e baixados) |
+| GET | `/financeiro/mensalidades/pendentes` | Apenas os titulos em aberto |
+| GET | `/financeiro/proximo-vencimento` | Titulo em aberto com vencimento mais proximo |
+| GET | `/financeiro/resumo` | Totais e a lista completa |
+
+O extrato do UnifOR so tem duas situacoes: `Aberto` e `Baixado`. Titulo vencido e um
+`Aberto` com `vencimento` no passado -- nao existe status `Atrasado`.
 
 ### Webhook WhatsApp
 
