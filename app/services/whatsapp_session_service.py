@@ -19,8 +19,16 @@ def _get_table():
 
 
 def save_session(phone: str, matricula: str, access_token: str) -> dict:
+    """Grava a sessao telefone -> matricula + token, com validade de um dia.
+
+    O TTL do DynamoDB apaga o item sozinho depois de WHATSAPP_SESSION_TTL_HORAS
+    (24h por padrao), e o `expires_at` deixa a data explicita para quem le antes
+    da varredura do TTL acontecer. Expirar todo dia forca o aluno a refazer o
+    login pelo link, e cada login ressincroniza os dados do UnifOR - o cache
+    nunca fica mais de um dia velho para quem usa o WhatsApp.
+    """
     now = datetime.now(timezone.utc)
-    expires_at = int((now + timedelta(days=2)).timestamp())
+    expires_at = int((now + timedelta(hours=settings.WHATSAPP_SESSION_TTL_HORAS)).timestamp())
     now_iso = now.isoformat()
 
     item = {
@@ -31,6 +39,7 @@ def save_session(phone: str, matricula: str, access_token: str) -> dict:
         "created_at": now_iso,
         "updated_at": now_iso,
         "expires_at": expires_at,
+        "ttl_horas": settings.WHATSAPP_SESSION_TTL_HORAS,
     }
 
     try:

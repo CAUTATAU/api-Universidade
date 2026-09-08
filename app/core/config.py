@@ -10,6 +10,10 @@ class Settings(BaseSettings):
     WEBHOOK_SECRET: str = ""
     AWS_REGION: str = "us-east-1"
     DYNAMODB_TABLE_NAME: str = "Unifor-users"
+    # Sessao do WhatsApp expira todo dia: o aluno refaz o login e, com ele, os
+    # dados sao ressincronizados do UnifOR. Tambem limita a janela de uso de um
+    # token vazado a 24h.
+    WHATSAPP_SESSION_TTL_HORAS: int = 24
     FRONTEND_ORIGIN: str = ""
     # Gap conhecido (schema-novo-banco.md): so sabemos os codigos do curso do
     # Pedro (Ciencia da Computacao = 10/7). Enquanto nao descobrirmos de onde a
