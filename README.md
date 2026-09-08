@@ -178,14 +178,25 @@ Requer `Authorization: Bearer <access_token>`.
 
 | Metodo | Rota | Descricao |
 | --- | --- | --- |
-| GET | `/aluno/perfil` | Cadastro do aluno + periodo letivo mais recente |
+| GET | `/aluno/perfil` | Cadastro + semestre corrente e ultimo periodo lancado |
 | GET | `/aluno/historico` | Todas as disciplinas cursadas, agrupadas por periodo |
-| GET | `/aluno/disciplinas` | Disciplinas do periodo atual (cadastro, sem notas) |
+| GET | `/aluno/disciplinas` | Disciplinas do semestre corrente (vem da frequencia) |
 | GET | `/aluno/disciplinas/{codigo}` | Desempenho do aluno numa disciplina |
-| GET | `/aluno/desempenho` | Notas, frequencia e risco no periodo atual |
+| GET | `/aluno/desempenho` | Notas do ultimo periodo lancado (nao o semestre em curso) |
 | GET | `/aluno/frequencia` | Faltas e presencas do semestre corrente, mes a mes |
-| GET | `/aluno/situacao-academica` | Carga obrigatoria obtida vs exigida, aprovadas e pendentes |
+| GET | `/aluno/situacao-academica` | Progresso por disciplina obrigatoria, aprovadas e pendentes |
 | GET | `/aluno/sincronizacoes` | Estado da ultima sincronizacao com o UnifOR |
+
+**Semestre corrente x ultimo periodo lancado:** o Historico do UnifOR so recebe a
+linha de uma disciplina quando o periodo fecha. Enquanto o semestre corre, o unico
+dado dele e a frequencia. Por isso `/aluno/disciplinas` (o que voce cursa agora) sai
+da frequencia e `/aluno/desempenho` (as notas) devolve o ultimo periodo ja lancado --
+os dois respondem sobre semestres diferentes, e cada item traz `ds_periodo`.
+
+Na situacao academica, a carga horaria exigida vem `null`: o fluxograma so informa
+carga de disciplina ja cursada, entao somar o que existe daria um total menor que o
+curso inteiro (e um falso 100%). O progresso publicado e por numero de disciplinas
+obrigatorias aprovadas.
 
 As rotas `/aluno/horarios` e `/aluno/calendario-avaliacoes` foram removidas: horario de
 aula e data de prova nao existem em nenhuma das telas do UnifOR que conseguimos raspar.

@@ -32,7 +32,10 @@ ERRO_ALUNO = {
     response_model=AlunoOutput,
     responses=ERRO_ALUNO,
     summary="Perfil do aluno autenticado",
-    description="Dados cadastrais vindos do UnifOR, mais o período letivo mais recente do histórico.",
+    description=(
+        "Dados cadastrais vindos do UnifOR, o último período com notas no histórico e o "
+        "semestre em andamento (deduzido da frequência)."
+    ),
 )
 def perfil(db: Session = Depends(get_db), current_user: dict = Depends(get_current_user)):
     return aluno_service.get_perfil(db, int(current_user["sub"]))
@@ -57,14 +60,17 @@ def historico(db: Session = Depends(get_db), current_user: dict = Depends(get_cu
     "/disciplinas",
     response_model=List[DisciplinaOutput],
     responses=ERRO_ALUNO,
-    summary="Disciplinas do período atual",
+    summary="Disciplinas do semestre corrente",
     description=(
-        "Cadastro das disciplinas do período mais recente do aluno (código, nome, carga "
-        "horária, créditos). Para as notas, use `/aluno/desempenho`."
+        "Disciplinas em que o aluno está matriculado **agora**. Vêm da frequência, que é o "
+        "único dado do UnifOR sobre o semestre em andamento — o histórico só ganha a linha "
+        "da disciplina quando o período fecha.\n\n"
+        "Por isso estas disciplinas ainda não têm nota: para notas, use `/aluno/desempenho`, "
+        "que devolve o último período já lançado."
     ),
 )
 def disciplinas(db: Session = Depends(get_db), current_user: dict = Depends(get_current_user)):
-    return aluno_service.get_disciplinas_periodo_atual(db, int(current_user["sub"]))
+    return aluno_service.get_disciplinas_semestre_corrente(db, int(current_user["sub"]))
 
 
 @router.get(
@@ -98,14 +104,17 @@ def disciplina_por_codigo(
     "/desempenho",
     response_model=List[DesempenhoOutput],
     responses=ERRO_ALUNO,
-    summary="Desempenho no período atual",
+    summary="Desempenho no último período lançado",
     description=(
-        "Notas, média, percentual de frequência, situação e risco de reprovação de cada "
-        "disciplina do período letivo mais recente. [RF03]"
+        "Notas, média, frequência, situação e risco de cada disciplina do **último período "
+        "com notas no histórico** — que normalmente é o semestre anterior, não o que está em "
+        "curso. O período de cada item vem em `ds_periodo`.\n\n"
+        "Enquanto o semestre corrente não fecha, o UnifOR não lança nada dele no histórico; "
+        "o que existe é a frequência (`/aluno/frequencia`). [RF03]"
     ),
 )
 def desempenho(db: Session = Depends(get_db), current_user: dict = Depends(get_current_user)):
-    return aluno_service.get_desempenho_periodo_atual(db, int(current_user["sub"]))
+    return aluno_service.get_desempenho_ultimo_periodo(db, int(current_user["sub"]))
 
 
 @router.get(

@@ -20,7 +20,7 @@ que a API passa a devolver.
 | `desempenho_adapter` | `disciplina.codDisciplina`, `disciplina.nome` | `disciplina.cd_disciplina`, `disciplina.nm_disciplina` |
 | `disciplinas_adapter` | `codDisciplina`, `nome`, `professor`, `horario` | `cd_disciplina`, `nm_disciplina` — **`professor` e `horario` não existem mais** |
 | `historico_academico_adapter` | `semestre_data["semestre_letivo"]` | `ds_periodo` (a resposta agora é uma lista de períodos) |
-| `situacao_academica_adapter` | os 6 campos de carga | mesmos nomes; `carga_horaria_optativa_exigida` e `progresso_optativa_pct` agora vêm `null` |
+| `situacao_academica_adapter` | os 6 campos de carga | mesmos nomes, mas `carga_horaria_obrigatoria_exigida`, `carga_horaria_optativa_exigida` e `progresso_optativa_pct` vêm `null`; `progresso_obrigatoria_pct` passa a ser % de **disciplinas**, e entram `disciplinas_obrigatorias_total`/`_aprovadas` |
 
 ## Tools que perdem a fonte de dados
 
@@ -30,6 +30,14 @@ que a API passa a devolver.
   que existiam antes eram sintéticos. As tools precisam ser removidas do
   `agent_factory`, ou o agente vai chamar rota que não existe.
 - **`student_disciplines_unique`**: continua funcionando, mas sem `professor`/`horario`.
+
+## Cuidado ao responder sobre "este semestre"
+
+`/aluno/desempenho` devolve o **último período lançado** (ex: 2026.1), não o semestre em
+curso — o UnifOR só lança nota no histórico quando o período fecha. As disciplinas do
+semestre atual estão em `/aluno/disciplinas` e `/aluno/frequencia`, ainda sem nota. O
+prompt do agente precisa dessa distinção, senão ele responde nota velha como se fosse
+da prova que o aluno ainda vai fazer. Cada item traz `ds_periodo` — use no texto.
 
 ## Tool nova recomendada
 

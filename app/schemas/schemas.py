@@ -68,8 +68,12 @@ class AlunoOutput(BaseModel):
     curso: Optional[str] = None
     cd_curso: Optional[str] = None
     cd_habilitacao: Optional[str] = None
-    periodo_atual: Optional[str] = Field(
-        None, examples=["2026.2"], description="Período mais recente encontrado no histórico")
+    ultimo_periodo_com_notas: Optional[str] = Field(
+        None, examples=["2026.1"],
+        description="Período mais recente do histórico — o último já encerrado e lançado")
+    semestre_corrente: Optional[str] = Field(
+        None, examples=["2026.2"],
+        description="Semestre em andamento, deduzido da frequência (ainda sem notas no histórico)")
 
 
 # ─── DISCIPLINA ──────────────────────────────────────────────────────────────
@@ -130,15 +134,24 @@ class FrequenciaDisciplinaOutput(BaseModel):
 # ─── SITUAÇÃO ACADÊMICA ──────────────────────────────────────────────────────
 
 class SituacaoAcademicaOutput(BaseModel):
-    carga_horaria_obrigatoria_obtida: int
-    carga_horaria_obrigatoria_exigida: int
-    progresso_obrigatoria_pct: Optional[float] = None
+    carga_horaria_obrigatoria_obtida: int = Field(
+        ..., description="Soma da carga das obrigatórias já aprovadas")
+    carga_horaria_obrigatoria_exigida: Optional[int] = Field(
+        None,
+        description="Carga total do currículo. Vem `null` quando o fluxograma não informa a "
+                    "carga de alguma disciplina ainda não cursada — o UnifOR só preenche esse "
+                    "campo para disciplina já cursada")
+    progresso_obrigatoria_pct: Optional[float] = Field(
+        None, examples=[88.9],
+        description="Percentual **de disciplinas** obrigatórias aprovadas (não de carga horária)")
     carga_horaria_optativa_obtida: int
     carga_horaria_optativa_exigida: Optional[int] = Field(
-        None, description="Não disponível no UnifOR ainda (gap 2 do schema); vem null")
+        None, description="Não disponível no UnifOR (gap 2 do schema); vem null")
     progresso_optativa_pct: Optional[float] = None
-    disciplinas_aprovadas: int
-    disciplinas_pendentes: int
+    disciplinas_obrigatorias_total: int = Field(..., description="Obrigatórias previstas no currículo")
+    disciplinas_obrigatorias_aprovadas: int
+    disciplinas_aprovadas: int = Field(..., description="Total aprovado, incluindo optativas")
+    disciplinas_pendentes: int = Field(..., description="Obrigatórias que faltam")
 
     model_config = {"from_attributes": True}
 

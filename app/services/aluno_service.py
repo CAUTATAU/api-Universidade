@@ -51,10 +51,32 @@ def _get_aluno(db: Session, nr_matricula: int) -> Aluno:
     return aluno
 
 
-def _periodo_atual(db: Session, nr_matricula: int) -> Optional[int]:
+def _ultimo_periodo_com_notas(db: Session, nr_matricula: int) -> Optional[int]:
+    """Maior cd_periodo do historico - o ultimo semestre ja encerrado e lancado.
+
+    Nao confundir com o semestre corrente: enquanto o periodo esta em andamento,
+    o Historico do UnifOR nao traz nenhuma linha dele. O que existe do semestre
+    atual e a frequencia (ver _semestre_corrente).
+    """
     return db.execute(
         select(func.max(Desempenho.cd_periodo)).where(Desempenho.nr_matricula == nr_matricula)
     ).scalar()
+
+
+def _semestre_corrente(db: Session, nr_matricula: int) -> Optional[str]:
+    """Semestre em andamento, deduzido da frequencia: ano do dado + metade do ano.
+
+    O payload da Frequencia nao traz o periodo letivo, traz o mes. Meses a partir
+    de julho sao do segundo semestre.
+    """
+    linha = db.execute(
+        select(func.max(FrequenciaMensal.ano), func.max(FrequenciaMensal.nr_mes))
+        .where(FrequenciaMensal.nr_matricula == nr_matricula)
+    ).first()
+    if not linha or linha[0] is None:
+        return None
+    ano, mes = linha
+    return f"{ano}.{2 if (mes or 1) >= 7 else 1}"
 
 
 def _calcular_risco(d: Desempenho) -> Optional[str]:
@@ -114,7 +136,7 @@ def _desempenhos(db: Session, nr_matricula: int, cd_periodo: Optional[int] = Non
 
 def get_perfil(db: Session, nr_matricula: int) -> AlunoOutput:
     aluno = _get_aluno(db, nr_matricula)
-    cd_periodo = _periodo_atual(db, nr_matricula)
+    cd_periodo = _ultimo_periodo_com_notas(db, nr_matricula)
     ds_periodo = None
     if cd_periodo is not None:
         ds_periodo = db.execute(
@@ -132,7 +154,8 @@ def get_perfil(db: Session, nr_matricula: int) -> AlunoOutput:
         curso=aluno.nm_curso,
         cd_curso=aluno.cd_curso,
         cd_habilitacao=aluno.cd_habilitacao,
-        periodo_atual=ds_periodo,
+        ultimo_periodo_com_notas=ds_periodo,
+        semestre_corrente=_semestre_corrente(db, nr_matricula),
     )
 
 
@@ -155,23 +178,36 @@ def get_historico(db: Session, nr_matricula: int) -> list[HistoricoPeriodoOutput
     ]
 
 
-def get_desempenho_periodo_atual(db: Session, nr_matricula: int) -> list[DesempenhoOutput]:
+def get_desempenho_ultimo_periodo(db: Session, nr_matricula: int) -> list[DesempenhoOutput]:
     _get_aluno(db, nr_matricula)
-    cd_periodo = _periodo_atual(db, nr_matricula)
+    cd_periodo = _ultimo_periodo_com_notas(db, nr_matricula)
     if cd_periodo is None:
         return []
     return [_to_desempenho_output(d) for d in _desempenhos(db, nr_matricula, cd_periodo)]
 
 
-def get_disciplinas_periodo_atual(db: Session, nr_matricula: int) -> list[DisciplinaOutput]:
+def get_disciplinas_semestre_corrente(db: Session, nr_matricula: int) -> list[DisciplinaOutput]:
+    """Disciplinas em que o aluno esta matriculado agora.
+
+    Sai da frequencia, nao do historico: o Historico so ganha a linha da
+    disciplina quando o periodo fecha, entao ele descreve o passado. A frequencia
+    e o unico dado do UnifOR sobre o semestre em andamento.
+    """
     _get_aluno(db, nr_matricula)
-    cd_periodo = _periodo_atual(db, nr_matricula)
-    if cd_periodo is None:
+    ano = db.execute(
+        select(func.max(FrequenciaMensal.ano)).where(FrequenciaMensal.nr_matricula == nr_matricula)
+    ).scalar()
+    if ano is None:
         return []
-    return [
-        DisciplinaOutput.model_validate(d.disciplina)
-        for d in _desempenhos(db, nr_matricula, cd_periodo)
-    ]
+
+    disciplinas = db.execute(
+        select(Disciplina)
+        .join(FrequenciaMensal, FrequenciaMensal.cd_disciplina == Disciplina.cd_disciplina)
+        .where(FrequenciaMensal.nr_matricula == nr_matricula, FrequenciaMensal.ano == ano)
+        .distinct()
+        .order_by(Disciplina.cd_disciplina)
+    ).scalars().all()
+    return [DisciplinaOutput.model_validate(d) for d in disciplinas]
 
 
 def get_disciplina_por_codigo(db: Session, nr_matricula: int, codigo: str) -> DesempenhoOutput:
@@ -293,29 +329,43 @@ def get_situacao_academica(db: Session, nr_matricula: int) -> SituacaoAcademicaO
         if d.st_historico == "APR"
     }
 
-    obrig_exigida = obrig_obtida = optativa_obtida = 0
-    pendentes = 0
-    for item, disciplina in grade:
-        carga = disciplina.carga_horaria or 0
-        obrigatoria = item.tp_disciplina == 1
-        if obrigatoria:
-            obrig_exigida += carga
-            if disciplina.cd_disciplina in aprovadas:
-                obrig_obtida += carga
-            else:
-                pendentes += 1
-        elif disciplina.cd_disciplina in aprovadas:
-            optativa_obtida += carga
+    obrig_obtida = optativa_obtida = 0
+    obrig_total = obrig_aprovadas = 0
+    carga_desconhecida = False
 
-    progresso = round(obrig_obtida / obrig_exigida * 100, 1) if obrig_exigida else None
+    for item, disciplina in grade:
+        carga = disciplina.carga_horaria
+        cursada = disciplina.cd_disciplina in aprovadas
+
+        if item.tp_disciplina == 1:
+            obrig_total += 1
+            if cursada:
+                obrig_aprovadas += 1
+                obrig_obtida += carga or 0
+            elif carga is None:
+                # o fluxograma so preenche carga horaria de disciplina ja cursada;
+                # sem ela nao da para somar o total exigido do curso
+                carga_desconhecida = True
+        elif cursada:
+            optativa_obtida += carga or 0
+
+    pendentes = obrig_total - obrig_aprovadas
+    # so publica a carga exigida se ela for conhecida para todas as obrigatorias
+    exigida = None if carga_desconhecida else obrig_obtida + sum(
+        (d.carga_horaria or 0) for i, d in grade
+        if i.tp_disciplina == 1 and d.cd_disciplina not in aprovadas
+    )
+    progresso = round(obrig_aprovadas / obrig_total * 100, 1) if obrig_total else None
 
     return SituacaoAcademicaOutput(
         carga_horaria_obrigatoria_obtida=obrig_obtida,
-        carga_horaria_obrigatoria_exigida=obrig_exigida,
+        carga_horaria_obrigatoria_exigida=exigida,
         progresso_obrigatoria_pct=progresso,
         carga_horaria_optativa_obtida=optativa_obtida,
         carga_horaria_optativa_exigida=None,
         progresso_optativa_pct=None,
+        disciplinas_obrigatorias_total=obrig_total,
+        disciplinas_obrigatorias_aprovadas=obrig_aprovadas,
         disciplinas_aprovadas=len(aprovadas),
         disciplinas_pendentes=pendentes,
     )
