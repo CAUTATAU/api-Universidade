@@ -89,6 +89,7 @@ o agente recebe a mensagem mas não sabe de quem é.
 | GET | `/aluno/disciplinas/{codigo}` | Bearer |
 | GET | `/aluno/desempenho` | Bearer |
 | GET | `/aluno/frequencia` | Bearer |
+| GET | `/aluno/horarios` | Bearer |
 | GET | `/aluno/situacao-academica` | Bearer |
 | GET | `/aluno/sincronizacoes` | Bearer |
 | GET | `/financeiro/mensalidades` | Bearer |
@@ -102,8 +103,9 @@ Login é por **matrícula + senha do UnifOR Online**: a API não guarda senha, e
 chama `unifor_client.login()` e, se o portal aceitar, emite o próprio JWT (matrícula
 no claim `sub`) e dispara a sincronização dos dados em segundo plano.
 
-As rotas `/aluno/horarios` e `/aluno/calendario-avaliacoes` foram removidas: horário
-de aula e data de prova não existem nas telas do UnifOR raspadas.
+A rota `/aluno/calendario-avaliacoes` foi removida: data de prova não existe nas
+telas do UnifOR raspadas. O horário de aula voltou (`/aluno/horarios`), agora
+vindo do Mapa de Disciplinas.
 
 ---
 

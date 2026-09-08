@@ -147,6 +147,39 @@ class FrequenciaMensal(Base):
     disciplina: Mapped["Disciplina"] = relationship()
 
 
+class AulaHorario(Base):
+    """Uma aula na grade semanal: disciplina/turma num dia e slot de horario.
+
+    Vem do Mapa de Disciplinas. Disciplina sem horario fixo (EAD, atividade
+    complementar) entra com dia e horario nulos e `sem_horario_fixo=True`, para
+    nao sumir de "quais aulas eu tenho" nem poluir a grade visual.
+    """
+
+    __tablename__ = "aula_horario"
+    __table_args__ = (
+        UniqueConstraint(
+            "nr_matricula", "cd_disciplina", "nr_turma", "nr_dia_semana", "turno_hora",
+            name="uq_aula_horario",
+        ),
+    )
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
+    nr_matricula: Mapped[int] = mapped_column(ForeignKey("aluno.nr_matricula"), nullable=False)
+    cd_disciplina: Mapped[str] = mapped_column(ForeignKey("disciplina.cd_disciplina"), nullable=False)
+    nr_turma: Mapped[int | None] = mapped_column(Integer)
+
+    nr_dia_semana: Mapped[int | None] = mapped_column(Integer)  # 1=segunda ... 6=sabado
+    dia_semana: Mapped[str | None] = mapped_column(String(10))
+    turno_hora: Mapped[str | None] = mapped_column(String(4))   # "NA", "MB", ...
+    hr_inicio: Mapped[str | None] = mapped_column(String(5))    # "19:00"
+    hr_fim: Mapped[str | None] = mapped_column(String(5))
+    cd_sala: Mapped[str | None] = mapped_column(String(20))
+    sem_horario_fixo: Mapped[bool] = mapped_column(Boolean, default=False)
+
+    aluno: Mapped["Aluno"] = relationship()
+    disciplina: Mapped["Disciplina"] = relationship()
+
+
 class Financeiro(Base):
     """Titulo financeiro (mensalidade, processo, negociacao...) do aluno."""
 

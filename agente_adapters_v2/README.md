@@ -24,11 +24,16 @@ que a API passa a devolver.
 
 ## Tools que perdem a fonte de dados
 
-- **`disciplines_schedule`** e **`exam_dates`** (rotas `/aluno/horarios` e
-  `/aluno/calendario-avaliacoes`, ambas removidas da API): horário de aula e
-  data de prova não aparecem em nenhuma tela do UnifOR que foi raspada — os valores
-  que existiam antes eram sintéticos. As tools precisam ser removidas do
-  `agent_factory`, ou o agente vai chamar rota que não existe.
+- **`exam_dates`** (rota `/aluno/calendario-avaliacoes`, removida da API): data de
+  prova não aparece em nenhuma tela do UnifOR raspada até agora — os valores que
+  existiam antes eram sintéticos. A tool precisa sair do `agent_factory`, ou o
+  agente vai chamar rota que não existe.
+- **`disciplines_schedule`** (`/aluno/horarios`): **voltou**, agora com dado real do
+  Mapa de Disciplinas. Mudou o formato: em vez de um código tipo `"N3AB"` para
+  decodificar, cada item já vem com `dia_semana`, `nr_dia_semana` (1=segunda),
+  `hr_inicio`, `hr_fim`, `cd_sala`, `nr_turma` e `sem_horario_fixo`. O
+  `decodificar_horarios()` do `academic_rules` não serve mais para esta rota —
+  o texto já vem pronto.
 - **`student_disciplines_unique`**: continua funcionando, mas sem `professor`/`horario`.
 
 ## Cuidado ao responder sobre "este semestre"

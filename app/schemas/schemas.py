@@ -131,6 +131,24 @@ class FrequenciaDisciplinaOutput(BaseModel):
     meses: List[FrequenciaMesOutput]
 
 
+# --- HORARIO DE AULA ---
+
+class AulaOutput(BaseModel):
+    cd_disciplina: str
+    nm_disciplina: str
+    nr_turma: Optional[int] = None
+    nr_dia_semana: Optional[int] = Field(None, ge=1, le=6, description="1 = segunda ... 6 = sabado")
+    dia_semana: Optional[str] = Field(None, examples=["quinta"])
+    turno_hora: Optional[str] = Field(None, examples=["NA"], description="Slot do UnifOR: turno + letra")
+    hr_inicio: Optional[str] = Field(None, examples=["19:00"])
+    hr_fim: Optional[str] = Field(None, examples=["19:50"])
+    cd_sala: Optional[str] = None
+    sem_horario_fixo: bool = Field(
+        False, description="Disciplina EAD ou atividade: nao ocupa lugar na grade semanal")
+
+    model_config = {"from_attributes": True}
+
+
 # ─── SITUAÇÃO ACADÊMICA ──────────────────────────────────────────────────────
 
 class SituacaoAcademicaOutput(BaseModel):

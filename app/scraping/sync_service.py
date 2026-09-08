@@ -22,6 +22,7 @@ from app.core.config import settings
 from app.db.session import SessionLocal
 from app.models.models import (
     Aluno,
+    AulaHorario,
     Desempenho,
     Disciplina,
     Financeiro,
@@ -32,6 +33,7 @@ from app.models.models import (
 from app.scraping import unifor_client
 from app.scraping.parsers import (
     dados_aluno,
+    linhas_aulas,
     linhas_financeiro,
     linhas_fluxograma,
     linhas_frequencia,
@@ -40,7 +42,7 @@ from app.scraping.parsers import (
 
 logger = logging.getLogger(__name__)
 
-TIPOS = ("financeiro", "historico", "fluxograma", "frequencia")
+TIPOS = ("financeiro", "historico", "fluxograma", "frequencia", "horario")
 
 # situacoes do extrato financeiro: 1 = Aberto, 3 = Baixado (pago)
 _SITUACOES_EXTRATO = (1, 3)
@@ -149,6 +151,27 @@ def sincronizar_fluxograma(db: Session, sessao, aluno: Aluno) -> int:
     return len(grade)
 
 
+def sincronizar_horario(db: Session, sessao, aluno: Aluno) -> int:
+    """Grade semanal de aulas (com sala) + disciplinas sem horario fixo.
+
+    Substitui a grade sintetica que existia no modelo antigo: aqui dia, horario
+    e sala vem do Mapa de Disciplinas do proprio UnifOR.
+    """
+    matricula = str(aluno.nr_matricula)
+    mapa = unifor_client.get_mapa_disciplinas(sessao, matricula)
+    sem_horario = unifor_client.get_disciplinas_sem_horario(sessao, matricula)
+
+    disciplinas, aulas = linhas_aulas(mapa, sem_horario, aluno.nr_matricula)
+    _upsert_disciplinas(db, disciplinas)
+    db.flush()
+
+    # a grade e substituida inteira: aula que saiu do mapa nao pode ficar para tras
+    db.query(AulaHorario).filter(AulaHorario.nr_matricula == aluno.nr_matricula).delete()
+    for linha in aulas:
+        db.add(AulaHorario(**linha))
+    return len(aulas)
+
+
 def sincronizar_frequencia(db: Session, sessao, aluno: Aluno, ano: int | None = None) -> int:
     """O payload nao traz o ano - injetamos o ano corrente (ver gap 3 do schema)."""
     ano = ano or datetime.now(timezone.utc).year
@@ -200,6 +223,7 @@ def sincronizar_aluno(db: Session, sessao, aluno: Aluno, ano: int | None = None)
         "historico": lambda: sincronizar_historico(db, sessao, aluno),
         "fluxograma": lambda: sincronizar_fluxograma(db, sessao, aluno),
         "frequencia": lambda: sincronizar_frequencia(db, sessao, aluno, ano=ano),
+        "horario": lambda: sincronizar_horario(db, sessao, aluno),
     }
 
     resultado: dict[str, object] = {}

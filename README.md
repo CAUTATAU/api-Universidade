@@ -184,8 +184,15 @@ Requer `Authorization: Bearer <access_token>`.
 | GET | `/aluno/disciplinas/{codigo}` | Desempenho do aluno numa disciplina |
 | GET | `/aluno/desempenho` | Notas do ultimo periodo lancado (nao o semestre em curso) |
 | GET | `/aluno/frequencia` | Faltas e presencas do semestre corrente, mes a mes |
+| GET | `/aluno/horarios` | Grade semanal: dia, horario, turma e sala |
 | GET | `/aluno/situacao-academica` | Progresso por disciplina obrigatoria, aprovadas e pendentes |
 | GET | `/aluno/sincronizacoes` | Estado da ultima sincronizacao com o UnifOR |
+
+A grade de horarios vem do Mapa de Disciplinas (facade
+`MapaDisciplinasCursoVOFacade`), com dia, slot de horario, sala e turma reais.
+Disciplina sem horario fixo (EAD, atividade complementar) aparece com
+`sem_horario_fixo: true` e dia/horario nulos. `/aluno/calendario-avaliacoes`
+continua fora: data de prova nao aparece em nenhuma tela raspada ate agora.
 
 **Semestre corrente x ultimo periodo lancado:** o Historico do UnifOR so recebe a
 linha de uma disciplina quando o periodo fecha. Enquanto o semestre corre, o unico
@@ -198,8 +205,8 @@ carga de disciplina ja cursada, entao somar o que existe daria um total menor qu
 curso inteiro (e um falso 100%). O progresso publicado e por numero de disciplinas
 obrigatorias aprovadas.
 
-As rotas `/aluno/horarios` e `/aluno/calendario-avaliacoes` foram removidas: horario de
-aula e data de prova nao existem em nenhuma das telas do UnifOR que conseguimos raspar.
+A rota `/aluno/calendario-avaliacoes` foi removida: data de prova nao existe em
+nenhuma das telas do UnifOR que conseguimos raspar.
 
 ### Respostas de erro
 

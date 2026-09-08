@@ -314,6 +314,131 @@ def linhas_frequencia(payload: list[dict], nr_matricula: int, ano: int) -> tuple
     return list(disciplinas.values()), linhas
 
 
+
+# --- Horario de aula (MapaDisciplinasCursoVOFacade) ---
+
+# Tabela mestre de slots do UnifOR: fixa, nao depende de aluno (confirmada via
+# trazerInicioFimHorarios em 2026-09). Fica hardcoded para nao gastar uma
+# chamada de rede por sincronizacao; unifor_client.get_inicio_fim_horarios()
+# existe so para revalidar isto de tempos em tempos.
+TABELA_HORARIOS: dict[str, tuple[str, str]] = {
+    "MA": ("07:30", "08:20"),
+    "MB": ("08:20", "09:10"),
+    "MC": ("09:30", "10:20"),
+    "MD": ("10:20", "11:10"),
+    "ME": ("11:20", "12:10"),
+    "MF": ("12:10", "13:00"),
+    "TA": ("13:30", "14:20"),
+    "TB": ("14:20", "15:10"),
+    "TC": ("15:30", "16:20"),
+    "TD": ("16:20", "17:10"),
+    "TE": ("17:20", "18:10"),
+    "TF": ("18:10", "19:00"),
+    "NA": ("19:00", "19:50"),
+    "NB": ("19:50", "20:40"),
+    "NC": ("21:00", "21:50"),
+    "ND": ("21:50", "22:40"),
+    "NE": ("22:40", "23:30"),
+    "NF": ("23:30", "23:59"),
+}
+
+# ordem das colunas do grid; o indice+1 vira nr_dia_semana (1 = segunda)
+DIAS_SEMANA = ["segunda", "terca", "quarta", "quinta", "sexta", "sabado"]
+
+
+def montar_aulas(mapa_rows: list[dict], tabela_horarios: dict | None = None) -> list[dict]:
+    """Achata o grid do mapa de disciplinas em uma aula por (dia, slot ocupado).
+
+    Cada linha do grid e um slot de horario e pode ter mais de um dia
+    preenchido (a mesma disciplina em dias diferentes, ou disciplinas
+    diferentes no mesmo horario), entao percorre as seis colunas de dia em vez
+    de assumir 1:1. O codigo da turma vem como "T338-40": disciplina e turma
+    separadas por hifen.
+    """
+    tabela = tabela_horarios or TABELA_HORARIOS
+    aulas = []
+    for row in mapa_rows or []:
+        turno_hora = _texto(row.get("dsTurnoHora"))
+        hr_inicio, hr_fim = tabela.get(turno_hora or "", (None, None))
+        for indice, dia in enumerate(DIAS_SEMANA, start=1):
+            cd_turma = _texto(row.get(dia))
+            if not cd_turma:
+                continue
+            cd_disciplina, _, nr_turma = cd_turma.partition("-")
+            aulas.append({
+                "dia_semana": dia,
+                "nr_dia_semana": indice,
+                "turno_hora": turno_hora,
+                "hr_inicio": hr_inicio,
+                "hr_fim": hr_fim,
+                "cd_disciplina": _texto(cd_disciplina),
+                "nr_turma": parse_inteiro(nr_turma),
+                "nm_disciplina": _texto(row.get(f"nmDisciplina{dia.capitalize()}")),
+                "cd_sala": _texto(row.get(f"cdSala{dia.capitalize()}")),
+            })
+    return aulas
+
+
+def linhas_aulas(
+    mapa_rows: list[dict],
+    sem_horario_rows: list[dict],
+    nr_matricula: int,
+) -> tuple[list[dict], list[dict]]:
+    """Devolve (disciplinas, aulas) prontas para o banco.
+
+    As disciplinas sem horario fixo (EAD, atividades) entram como aula com
+    `turno_hora`/`hr_inicio`/`nr_dia_semana` nulos e `sem_horario_fixo=True` -
+    assim uma pergunta do tipo "quais aulas eu tenho?" nao perde essas
+    disciplinas, e quem monta a grade visual sabe que elas nao tem lugar nela.
+    """
+    disciplinas: dict[str, dict] = {}
+    aulas: list[dict] = []
+
+    def registra_disciplina(cd, nome):
+        if cd:
+            disciplinas.setdefault(cd, {
+                "cd_disciplina": cd,
+                "nm_disciplina": nome or cd,
+                "carga_horaria": None,
+                "nr_creditos_teoricos": None,
+                "nr_creditos_praticos": None,
+            })
+
+    for aula in montar_aulas(mapa_rows):
+        registra_disciplina(aula["cd_disciplina"], aula["nm_disciplina"])
+        aulas.append({
+            "nr_matricula": nr_matricula,
+            "cd_disciplina": aula["cd_disciplina"],
+            "nr_turma": aula["nr_turma"],
+            "nr_dia_semana": aula["nr_dia_semana"],
+            "dia_semana": aula["dia_semana"],
+            "turno_hora": aula["turno_hora"],
+            "hr_inicio": aula["hr_inicio"],
+            "hr_fim": aula["hr_fim"],
+            "cd_sala": aula["cd_sala"],
+            "sem_horario_fixo": False,
+        })
+
+    for item in sem_horario_rows or []:
+        cd_disciplina = _texto(item.get("cdDisciplina"))
+        if not cd_disciplina:
+            continue
+        registra_disciplina(cd_disciplina, _texto(item.get("nmDisciplina")))
+        aulas.append({
+            "nr_matricula": nr_matricula,
+            "cd_disciplina": cd_disciplina,
+            "nr_turma": parse_inteiro(item.get("nrTurma")),
+            "nr_dia_semana": None,
+            "dia_semana": None,
+            "turno_hora": None,
+            "hr_inicio": None,
+            "hr_fim": None,
+            "cd_sala": None,
+            "sem_horario_fixo": True,
+        })
+
+    return list(disciplinas.values()), aulas
+
 def linhas_financeiro(bucket: dict | None, nr_matricula: int, id_pessoa: int) -> list[dict]:
     """Linhas da tabela `financeiro` a partir de um bucket do extrato.
 

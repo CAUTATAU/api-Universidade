@@ -1,0 +1,28 @@
+﻿{
+    "rds":  {
+                "id":  "agente-academico-db",
+                "status":  "available"
+            },
+    "desligadoEm":  "2026-09-08 00:13",
+    "alb":  {
+                "estado":  "active",
+                "dns":  "agente-academico-alb-1773861184.us-east-1.elb.amazonaws.com"
+            },
+    "ec2":  {
+                "eip":  "3.226.119.5",
+                "id":  "i-0a912387b31dfb831",
+                "estado":  "running"
+            },
+    "ecs":  [
+                {
+                    "cluster":  "agente-academico-cluster",
+                    "desiredCount":  1,
+                    "servico":  "agente-academico-service"
+                },
+                {
+                    "cluster":  "agente-academico-cluster",
+                    "desiredCount":  1,
+                    "servico":  "agente-strands-service"
+                }
+            ]
+}

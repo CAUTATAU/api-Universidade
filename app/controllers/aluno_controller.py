@@ -6,6 +6,7 @@ from app.db.session import get_db
 from app.core.security import get_current_user
 from app.schemas.schemas import (
     AlunoOutput,
+    AulaOutput,
     DesempenhoOutput,
     DisciplinaOutput,
     ErroOutput,
@@ -130,6 +131,23 @@ def desempenho(db: Session = Depends(get_db), current_user: dict = Depends(get_c
 )
 def frequencia(db: Session = Depends(get_db), current_user: dict = Depends(get_current_user)):
     return aluno_service.get_frequencia(db, int(current_user["sub"]))
+
+
+@router.get(
+    "/horarios",
+    response_model=List[AulaOutput],
+    responses=ERRO_ALUNO,
+    summary="Grade de horários do semestre corrente",
+    description=(
+        "Aulas da semana com dia, horário de início e fim, turma e sala, vindas do Mapa de "
+        "Disciplinas do UnifOR.\n\n"
+        "Disciplinas sem horário fixo (EAD, atividades complementares) aparecem no fim da "
+        "lista com `sem_horario_fixo: true` e dia/horário nulos — elas contam como matrícula, "
+        "mas não ocupam lugar na grade."
+    ),
+)
+def horarios(db: Session = Depends(get_db), current_user: dict = Depends(get_current_user)):
+    return aluno_service.get_horarios(db, int(current_user["sub"]))
 
 
 @router.get(

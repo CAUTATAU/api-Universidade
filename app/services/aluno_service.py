@@ -16,6 +16,7 @@ from sqlalchemy.orm import Session, joinedload
 from app.core.errors import ApiError
 from app.models.models import (
     Aluno,
+    AulaHorario,
     Desempenho,
     Disciplina,
     FrequenciaMensal,
@@ -24,6 +25,7 @@ from app.models.models import (
 )
 from app.schemas.schemas import (
     AlunoOutput,
+    AulaOutput,
     DesempenhoOutput,
     DisciplinaOutput,
     FrequenciaDisciplinaOutput,
@@ -292,6 +294,42 @@ def get_frequencia(db: Session, nr_matricula: int, ano: Optional[int] = None) ->
             ],
         )
         for cd_disciplina, dados in sorted(por_disciplina.items())
+    ]
+
+
+def get_horarios(db: Session, nr_matricula: int) -> list[AulaOutput]:
+    """Grade semanal de aulas do semestre corrente, com sala e horário real.
+
+    Ordena pelo dia da semana e pelo início da aula; as disciplinas sem horário
+    fixo (EAD, atividades) vêm por último, com `sem_horario_fixo=True`.
+    """
+    _get_aluno(db, nr_matricula)
+    aulas = db.execute(
+        select(AulaHorario, Disciplina)
+        .join(Disciplina, Disciplina.cd_disciplina == AulaHorario.cd_disciplina)
+        .where(AulaHorario.nr_matricula == nr_matricula)
+        .order_by(
+            AulaHorario.sem_horario_fixo,
+            AulaHorario.nr_dia_semana,
+            AulaHorario.hr_inicio,
+            AulaHorario.cd_disciplina,
+        )
+    ).all()
+
+    return [
+        AulaOutput(
+            cd_disciplina=aula.cd_disciplina,
+            nm_disciplina=disciplina.nm_disciplina,
+            nr_turma=aula.nr_turma,
+            nr_dia_semana=aula.nr_dia_semana,
+            dia_semana=aula.dia_semana,
+            turno_hora=aula.turno_hora,
+            hr_inicio=aula.hr_inicio,
+            hr_fim=aula.hr_fim,
+            cd_sala=aula.cd_sala,
+            sem_horario_fixo=aula.sem_horario_fixo,
+        )
+        for aula, disciplina in aulas
     ]
 
 

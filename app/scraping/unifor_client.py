@@ -15,9 +15,10 @@ Fluxo reproduzido via DevTools:
    página .do populou na sessão antes de disparar o DWR.
 
 3. Chamada DWR: POST texto puro (Content-Type: text/plain, NÃO é JSON).
-   Duas facades diferentes descobertas até agora, em paths DWR diferentes:
-     - HistoricoAlunoVOFacade   em /oul/dwr/exec/
-     - PaginaDisciplinaFacade   em /oul/dwrpaginadisciplina/exec/
+   Três facades descobertas até agora, em paths DWR diferentes:
+     - HistoricoAlunoVOFacade        em /oul/dwr/exec/   (histórico, fluxograma)
+     - MapaDisciplinasCursoVOFacade  em /oul/dwr/exec/   (horário de aula)
+     - PaginaDisciplinaFacade        em /oul/dwrpaginadisciplina/exec/ (frequência)
 
 A resposta do DWR não é JSON - é JS executável reconstruindo objetos
 (inclusive aninhados: objeto dentro de objeto, array dentro de objeto
@@ -29,6 +30,7 @@ Uso:
     historico = get_historico(sess, "2013702")
     fluxograma = get_fluxograma(sess, "2013702")
     frequencia = get_frequencia(sess)
+    horarios = get_mapa_disciplinas(sess, "2013702")
 
 NÃO TESTADO contra o servidor real por mim (este ambiente não tem rede
 pra unifor.br) - só a parte de parsing foi validada com dados reais.
@@ -210,6 +212,69 @@ def get_frequencia(session: requests.Session) -> list[dict]:
             "c0-param3=null:null",
         ],
         FREQUENCIA_PAGE_URL,
+    )
+
+
+# --- Horario de aula: MapaDisciplinasCursoVOFacade, em /oul/dwr/exec/ (mesmo
+# path do Historico/Fluxograma, facade diferente). O codigo de horario AQUI E
+# DIFERENTE do dsHorario da PaginaDisciplinaFacade (ex: "N3AB"): aqui
+# dsTurnoHora e turno + UMA letra ("NA"), e o dia da semana vem de qual coluna
+# do grid esta preenchida, nao embutido no codigo. Nao reaproveitar
+# decodificador feito para o outro formato.
+
+MAPA_HORARIO_PAGE_URL = "https://uol.unifor.br/oul/MapaDisciplinasCurso.do?method=exibirHorario"
+DWR_MAPA_DISCIPLINAS_URL = (
+    "https://uol.unifor.br/oul/dwr/exec/MapaDisciplinasCursoVOFacade.trazerMapaDisciplinas.dwr"
+)
+DWR_DISCIPLINAS_SEM_HORARIO_URL = (
+    "https://uol.unifor.br/oul/dwr/exec/"
+    "MapaDisciplinasCursoVOFacade.trazerDisciplinasSemHorario.dwr"
+)
+DWR_INICIO_FIM_HORARIOS_URL = (
+    "https://uol.unifor.br/oul/dwr/exec/MapaDisciplinasCursoVOFacade.trazerInicioFimHorarios.dwr"
+)
+
+
+def get_mapa_disciplinas(session: requests.Session, matricula: str) -> list[dict]:
+    """Grid semanal de horarios do aluno, ainda em formato de grid (um dia por
+    coluna). Use parsers.montar_aulas() para achatar em registros de aula.
+    """
+    return _dwr_call(
+        session,
+        DWR_MAPA_DISCIPLINAS_URL,
+        "MapaDisciplinasCursoVOFacade",
+        "trazerMapaDisciplinas",
+        ["c0-param0=boolean:false", f"c0-param1=string:{matricula}"],
+        MAPA_HORARIO_PAGE_URL,
+    )
+
+
+def get_disciplinas_sem_horario(session: requests.Session, matricula: str) -> list[dict]:
+    """Disciplinas sem horario fixo (EAD/atividades) - nao aparecem no grid."""
+    return _dwr_call(
+        session,
+        DWR_DISCIPLINAS_SEM_HORARIO_URL,
+        "MapaDisciplinasCursoVOFacade",
+        "trazerDisciplinasSemHorario",
+        ["c0-param0=boolean:false", f"c0-param1=string:{matricula}"],
+        MAPA_HORARIO_PAGE_URL,
+    )
+
+
+def get_inicio_fim_horarios(session: requests.Session) -> list[dict]:
+    """Revalida a tabela mestre de slots (parsers.TABELA_HORARIOS) contra o servidor.
+
+    Nao depende de matricula e nao entra na sincronizacao: os slots sao fixos,
+    entao isto serve so para conferir de tempos em tempos se a UNIFOR mudou os
+    horarios.
+    """
+    return _dwr_call(
+        session,
+        DWR_INICIO_FIM_HORARIOS_URL,
+        "MapaDisciplinasCursoVOFacade",
+        "trazerInicioFimHorarios",
+        ["c0-param0=boolean:false"],
+        MAPA_HORARIO_PAGE_URL,
     )
 
 
