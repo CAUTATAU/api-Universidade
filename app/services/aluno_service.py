@@ -106,8 +106,23 @@ def _calcular_risco(d: Desempenho) -> Optional[str]:
     return "BAIXO"
 
 
+def _horario_legivel(dia: Optional[str], inicio: Optional[str], fim: Optional[str],
+                     sala: Optional[str]) -> Optional[str]:
+    """"terca 19:00-20:40 sala:K09".
+
+    Sem espaco depois de "sala:" de proposito: o agente passa esta string por um
+    decodificador que quebra em espacos e junta com virgula, entao cada pedaco
+    precisa se sustentar sozinho.
+    """
+    if not dia or not inicio:
+        return f"sala:{sala}" if sala else None
+    texto = f"{dia} {inicio}-{fim}" if fim else f"{dia} {inicio}"
+    return f"{texto} sala:{sala}" if sala else texto
+
+
 def _to_disciplina_output(disciplina: Disciplina, tipo: Optional[str] = None,
-                          matricula: Optional[DisciplinaEmCurso] = None) -> DisciplinaOutput:
+                          matricula: Optional[DisciplinaEmCurso] = None,
+                          horario_legivel: Optional[str] = None) -> DisciplinaOutput:
     """Cadastro da disciplina, com os nomes novos e os que o agente le hoje.
 
     `matricula` traz sala, horario e status quando a disciplina e do semestre
@@ -122,7 +137,7 @@ def _to_disciplina_output(disciplina: Disciplina, tipo: Optional[str] = None,
         codDisciplina=disciplina.cd_disciplina,
         nome=disciplina.nm_disciplina,
         tipo_disciplina=tipo,
-        horario=matricula.horario if matricula else None,
+        horario=horario_legivel if horario_legivel else (matricula.horario if matricula else None),
         cd_sala=matricula.cd_sala if matricula else None,
         st_matricula=matricula.st_matricula if matricula else None,
     )
@@ -281,13 +296,26 @@ def get_disciplinas_semestre_corrente(db: Session, nr_matricula: int) -> list[Di
         .order_by(DisciplinaEmCurso.cd_disciplina, DisciplinaEmCurso.nr_turma)
     ).all()
     if em_curso:
+        # a grade de cada disciplina, para o campo horario sair legivel e com sala
+        aulas = db.execute(
+            select(AulaHorario).where(AulaHorario.nr_matricula == nr_matricula)
+            .order_by(AulaHorario.nr_dia_semana, AulaHorario.hr_inicio)
+        ).scalars().all()
+        grade: dict[str, list[str]] = defaultdict(list)
+        for aula in aulas:
+            texto = _horario_legivel(aula.dia_semana, aula.hr_inicio, aula.hr_fim, aula.cd_sala)
+            if texto and texto not in grade[aula.cd_disciplina]:
+                grade[aula.cd_disciplina].append(texto)
+
         vistas: set[str] = set()
         saida = []
         for matricula, disciplina in em_curso:
             if disciplina.cd_disciplina in vistas:
                 continue          # uma linha por disciplina, nao por turma
             vistas.add(disciplina.cd_disciplina)
-            saida.append(_to_disciplina_output(disciplina, tipos.get(disciplina.cd_disciplina), matricula))
+            saida.append(_to_disciplina_output(
+                disciplina, tipos.get(disciplina.cd_disciplina), matricula,
+                ", ".join(grade.get(disciplina.cd_disciplina, [])) or None))
         return saida
 
     # fallback: quem esta na frequencia do ano corrente
@@ -419,8 +447,7 @@ def get_horarios(db: Session, nr_matricula: int) -> list[AulaOutput]:
             # compatibilidade com o agente: nome, codigo e horario ja legivel
             disciplina=disciplina.nm_disciplina,
             codigo=aula.cd_disciplina,
-            horario=(f"{aula.dia_semana} {aula.hr_inicio}-{aula.hr_fim}"
-                     if aula.dia_semana and aula.hr_inicio else None),
+            horario=_horario_legivel(aula.dia_semana, aula.hr_inicio, aula.hr_fim, aula.cd_sala),
             nr_turma=aula.nr_turma,
             nr_dia_semana=aula.nr_dia_semana,
             dia_semana=aula.dia_semana,
