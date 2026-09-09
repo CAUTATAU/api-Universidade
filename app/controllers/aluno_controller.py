@@ -7,6 +7,7 @@ from app.core.security import get_current_user
 from app.schemas.schemas import (
     AlunoOutput,
     AulaOutput,
+    AvaliacaoOutput,
     DesempenhoOutput,
     DisciplinaOutput,
     ErroOutput,
@@ -148,6 +149,24 @@ def frequencia(db: Session = Depends(get_db), current_user: dict = Depends(get_c
 )
 def horarios(db: Session = Depends(get_db), current_user: dict = Depends(get_current_user)):
     return aluno_service.get_horarios(db, int(current_user["sub"]))
+
+
+@router.get(
+    "/calendario-avaliacoes",
+    response_model=List[AvaliacaoOutput],
+    responses=ERRO_ALUNO,
+    summary="Calendário de avaliações (sempre vazio)",
+    description=(
+        "**Devolve sempre lista vazia.** Data de prova não aparece em nenhuma tela do UnifOR "
+        "que conseguimos raspar — no modelo fictício antigo esses valores eram sintéticos.\n\n"
+        "A rota existe para não quebrar quem já a chamava; se as datas passarem a existir em "
+        "alguma tela, ela volta a ter conteúdo sem mudar de contrato. Para horário de aula, "
+        "use `/aluno/horarios`."
+    ),
+)
+def calendario_avaliacoes(db: Session = Depends(get_db), current_user: dict = Depends(get_current_user)):
+    aluno_service.get_perfil(db, int(current_user["sub"]))  # valida aluno e token
+    return []
 
 
 @router.get(

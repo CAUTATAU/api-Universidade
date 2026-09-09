@@ -105,9 +105,56 @@ def _calcular_risco(d: Desempenho) -> Optional[str]:
     return "BAIXO"
 
 
-def _to_desempenho_output(d: Desempenho) -> DesempenhoOutput:
+def _to_disciplina_output(disciplina: Disciplina, tipo: Optional[str] = None) -> DisciplinaOutput:
+    """Cadastro da disciplina, com os nomes novos e os que o agente le hoje."""
+    return DisciplinaOutput(
+        cd_disciplina=disciplina.cd_disciplina,
+        nm_disciplina=disciplina.nm_disciplina,
+        carga_horaria=disciplina.carga_horaria,
+        nr_creditos_teoricos=disciplina.nr_creditos_teoricos,
+        nr_creditos_praticos=disciplina.nr_creditos_praticos,
+        codDisciplina=disciplina.cd_disciplina,
+        nome=disciplina.nm_disciplina,
+        tipo_disciplina=tipo,
+    )
+
+
+def _faltas_por_disciplina(db: Session, nr_matricula: int) -> dict[str, int]:
+    """Faltas do semestre corrente por disciplina, somando as turmas.
+
+    So existe para o semestre em andamento: o Historico do UnifOR nao traz
+    numero de faltas, so o percentual de frequencia.
+    """
+    ano = db.execute(
+        select(func.max(FrequenciaMensal.ano)).where(FrequenciaMensal.nr_matricula == nr_matricula)
+    ).scalar()
+    if ano is None:
+        return {}
+    linhas = db.execute(
+        select(FrequenciaMensal.cd_disciplina, func.sum(FrequenciaMensal.nr_faltas))
+        .where(FrequenciaMensal.nr_matricula == nr_matricula, FrequenciaMensal.ano == ano)
+        .group_by(FrequenciaMensal.cd_disciplina)
+    ).all()
+    return {cd: int(total) for cd, total in linhas if total is not None}
+
+
+def _tipos_da_grade(db: Session, aluno: Aluno) -> dict[str, str]:
+    """cd_disciplina -> "Obrigatoria"/"Optativa", quando a grade ja foi sincronizada."""
+    if not (aluno.cd_curso and aluno.cd_habilitacao):
+        return {}
+    linhas = db.execute(
+        select(GradeCurricular.cd_disciplina, GradeCurricular.tp_disciplina).where(
+            GradeCurricular.cd_curso == aluno.cd_curso,
+            GradeCurricular.cd_habilitacao == aluno.cd_habilitacao,
+        )
+    ).all()
+    return {cd: ("Obrigatoria" if tp == 1 else "Optativa") for cd, tp in linhas if tp is not None}
+
+
+def _to_desempenho_output(d: Desempenho, faltas: Optional[dict[str, int]] = None,
+                          tipos: Optional[dict[str, str]] = None) -> DesempenhoOutput:
     return DesempenhoOutput(
-        disciplina=DisciplinaOutput.model_validate(d.disciplina),
+        disciplina=_to_disciplina_output(d.disciplina, (tipos or {}).get(d.cd_disciplina)),
         cd_periodo=d.cd_periodo,
         ds_periodo=d.ds_periodo,
         nota_parcial1=d.nota_parcial1,
@@ -118,6 +165,13 @@ def _to_desempenho_output(d: Desempenho) -> DesempenhoOutput:
         st_historico=d.st_historico,
         situacao=SITUACAO_POR_STATUS.get(d.st_historico or "", d.st_historico),
         risco_reprovacao=_calcular_risco(d),
+        # compatibilidade: no UnifOR, parcial1/parcial2/final sao AV1/AV2/AV3
+        nota_av1=float(d.nota_parcial1) if d.nota_parcial1 is not None else None,
+        nota_av2=float(d.nota_parcial2) if d.nota_parcial2 is not None else None,
+        nota_av3=float(d.nota_final) if d.nota_final is not None else None,
+        frequencia=float(d.pc_frequencia) if d.pc_frequencia is not None else None,
+        num_faltas=(faltas or {}).get(d.cd_disciplina),
+        semestre_letivo=d.cd_periodo,
     )
 
 
@@ -148,6 +202,7 @@ def get_perfil(db: Session, nr_matricula: int) -> AlunoOutput:
             ).limit(1)
         ).scalar()
 
+    semestre_corrente = _semestre_corrente(db, nr_matricula)
     return AlunoOutput(
         matricula=aluno.nr_matricula,
         nome=aluno.nm_pessoa,
@@ -157,23 +212,30 @@ def get_perfil(db: Session, nr_matricula: int) -> AlunoOutput:
         cd_curso=aluno.cd_curso,
         cd_habilitacao=aluno.cd_habilitacao,
         ultimo_periodo_com_notas=ds_periodo,
-        semestre_corrente=_semestre_corrente(db, nr_matricula),
+        semestre_corrente=semestre_corrente,
+        semestre_atual=semestre_corrente,   # compatibilidade com o agente
+        status_aluno=None,                  # nao existe no UnifOR raspado
     )
 
 
 def get_historico(db: Session, nr_matricula: int) -> list[HistoricoPeriodoOutput]:
     _get_aluno(db, nr_matricula)
 
+    aluno = _get_aluno(db, nr_matricula)
+    faltas = _faltas_por_disciplina(db, nr_matricula)
+    tipos = _tipos_da_grade(db, aluno)
+
     periodos: dict[int, list[DesempenhoOutput]] = defaultdict(list)
     descricoes: dict[int, str] = {}
     for d in _desempenhos(db, nr_matricula):
-        periodos[d.cd_periodo].append(_to_desempenho_output(d))
+        periodos[d.cd_periodo].append(_to_desempenho_output(d, faltas, tipos))
         descricoes.setdefault(d.cd_periodo, d.ds_periodo)
 
     return [
         HistoricoPeriodoOutput(
             cd_periodo=cd_periodo,
             ds_periodo=descricoes[cd_periodo],
+            semestre_letivo=cd_periodo,     # compatibilidade com o agente
             disciplinas=itens,
         )
         for cd_periodo, itens in sorted(periodos.items())
@@ -182,10 +244,13 @@ def get_historico(db: Session, nr_matricula: int) -> list[HistoricoPeriodoOutput
 
 def get_desempenho_ultimo_periodo(db: Session, nr_matricula: int) -> list[DesempenhoOutput]:
     _get_aluno(db, nr_matricula)
+    aluno = _get_aluno(db, nr_matricula)
     cd_periodo = _ultimo_periodo_com_notas(db, nr_matricula)
     if cd_periodo is None:
         return []
-    return [_to_desempenho_output(d) for d in _desempenhos(db, nr_matricula, cd_periodo)]
+    faltas = _faltas_por_disciplina(db, nr_matricula)
+    tipos = _tipos_da_grade(db, aluno)
+    return [_to_desempenho_output(d, faltas, tipos) for d in _desempenhos(db, nr_matricula, cd_periodo)]
 
 
 def get_disciplinas_semestre_corrente(db: Session, nr_matricula: int) -> list[DisciplinaOutput]:
@@ -209,7 +274,8 @@ def get_disciplinas_semestre_corrente(db: Session, nr_matricula: int) -> list[Di
         .distinct()
         .order_by(Disciplina.cd_disciplina)
     ).scalars().all()
-    return [DisciplinaOutput.model_validate(d) for d in disciplinas]
+    tipos = _tipos_da_grade(db, _get_aluno(db, nr_matricula))
+    return [_to_disciplina_output(d, tipos.get(d.cd_disciplina)) for d in disciplinas]
 
 
 def get_disciplina_por_codigo(db: Session, nr_matricula: int, codigo: str) -> DesempenhoOutput:
@@ -232,7 +298,8 @@ def get_disciplina_por_codigo(db: Session, nr_matricula: int, codigo: str) -> De
             "DISCIPLINA_NAO_ENCONTRADA",
             f"Disciplina {codigo} não encontrada para este aluno",
         )
-    return _to_desempenho_output(d)
+    aluno = _get_aluno(db, nr_matricula)
+    return _to_desempenho_output(d, _faltas_por_disciplina(db, nr_matricula), _tipos_da_grade(db, aluno))
 
 
 def get_frequencia(db: Session, nr_matricula: int, ano: Optional[int] = None) -> list[FrequenciaDisciplinaOutput]:
@@ -320,6 +387,11 @@ def get_horarios(db: Session, nr_matricula: int) -> list[AulaOutput]:
         AulaOutput(
             cd_disciplina=aula.cd_disciplina,
             nm_disciplina=disciplina.nm_disciplina,
+            # compatibilidade com o agente: nome, codigo e horario ja legivel
+            disciplina=disciplina.nm_disciplina,
+            codigo=aula.cd_disciplina,
+            horario=(f"{aula.dia_semana} {aula.hr_inicio}-{aula.hr_fim}"
+                     if aula.dia_semana and aula.hr_inicio else None),
             nr_turma=aula.nr_turma,
             nr_dia_semana=aula.nr_dia_semana,
             dia_semana=aula.dia_semana,

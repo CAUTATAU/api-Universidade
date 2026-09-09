@@ -68,6 +68,11 @@ class AlunoOutput(BaseModel):
     curso: Optional[str] = None
     cd_curso: Optional[str] = None
     cd_habilitacao: Optional[str] = None
+    # compatibilidade: nomes que o agente (agente-strands) le hoje
+    semestre_atual: Optional[str] = Field(
+        None, examples=["2026.2"], description="Espelha `semestre_corrente` (compatibilidade)")
+    status_aluno: Optional[str] = Field(
+        None, description="Nao existe no UnifOR raspado; sempre null (compatibilidade)")
     ultimo_periodo_com_notas: Optional[str] = Field(
         None, examples=["2026.1"],
         description="Período mais recente do histórico — o último já encerrado e lançado")
@@ -85,7 +90,20 @@ class DisciplinaOutput(BaseModel):
     nr_creditos_teoricos: Optional[int] = None
     nr_creditos_praticos: Optional[int] = None
 
+    # compatibilidade com o agente: mesmos valores, nomes antigos
+    codDisciplina: Optional[str] = Field(None, description="Espelha `cd_disciplina` (compatibilidade)")
+    nome: Optional[str] = Field(None, description="Espelha `nm_disciplina` (compatibilidade)")
+    tipo_disciplina: Optional[str] = Field(
+        None, examples=["Obrigatoria"], description="Vem da grade curricular quando conhecida")
+    professor: Optional[str] = Field(None, description="Nao existe no UnifOR raspado; sempre null")
+    horario: Optional[str] = Field(None, description="Use /aluno/horarios; aqui vem null")
+    tipo_avaliacao: Optional[str] = Field(None, description="Nao existe no UnifOR raspado; sempre null")
+    data_prova_av1: Optional[date] = Field(None, description="Nao existe no UnifOR raspado; sempre null")
+    data_prova_av2: Optional[date] = Field(None, description="Nao existe no UnifOR raspado; sempre null")
+    data_prova_av3: Optional[date] = Field(None, description="Nao existe no UnifOR raspado; sempre null")
+
     model_config = {"from_attributes": True}
+
 
 
 # ─── DESEMPENHO ──────────────────────────────────────────────────────────────
@@ -94,14 +112,26 @@ class DesempenhoOutput(BaseModel):
     disciplina: DisciplinaOutput
     cd_periodo: int = Field(..., examples=[261], description="Código do período no UnifOR")
     ds_periodo: str = Field(..., examples=["2026.1"])
-    nota_parcial1: Optional[Decimal] = None
-    nota_parcial2: Optional[Decimal] = None
-    nota_final: Optional[Decimal] = None
-    media: Optional[Decimal] = None
+    # float, nao Decimal: o Pydantic serializa Decimal como string no JSON, e quem
+    # consome (o agente, por exemplo) faz conta com estes campos
+    nota_parcial1: Optional[float] = None
+    nota_parcial2: Optional[float] = None
+    nota_final: Optional[float] = None
+    media: Optional[float] = None
     pc_frequencia: Optional[int] = Field(None, description="Percentual de frequência (0-100)")
     st_historico: Optional[str] = Field(None, examples=["APR"], description="APR/REF/REP/TRC")
     situacao: Optional[str] = Field(None, examples=["Aprovado"], description="st_historico por extenso")
     risco_reprovacao: Optional[str] = Field(None, examples=["BAIXO"], description="ALTO/MÉDIO/BAIXO")
+
+    # compatibilidade com o agente. No UnifOR, notaParcial1/notaParcial2/notaFinal sao
+    # exatamente AV1/AV2/AV3: a media do portal confere com ((AV1+AV2)/2 + AV3)/2.
+    nota_av1: Optional[float] = Field(None, description="Espelha `nota_parcial1`")
+    nota_av2: Optional[float] = Field(None, description="Espelha `nota_parcial2`")
+    nota_av3: Optional[float] = Field(None, description="Espelha `nota_final` (a AV3 do UnifOR)")
+    frequencia: Optional[float] = Field(None, description="Espelha `pc_frequencia`")
+    num_faltas: Optional[int] = Field(
+        None, description="Faltas do semestre corrente; null para periodos ja encerrados")
+    semestre_letivo: Optional[int] = Field(None, examples=[261], description="Espelha `cd_periodo`")
 
     model_config = {"from_attributes": True}
 
@@ -109,6 +139,7 @@ class DesempenhoOutput(BaseModel):
 class HistoricoPeriodoOutput(BaseModel):
     cd_periodo: int
     ds_periodo: str
+    semestre_letivo: Optional[int] = Field(None, description="Espelha `cd_periodo` (compatibilidade)")
     disciplinas: List[DesempenhoOutput]
 
 
@@ -131,6 +162,17 @@ class FrequenciaDisciplinaOutput(BaseModel):
     meses: List[FrequenciaMesOutput]
 
 
+class AvaliacaoOutput(BaseModel):
+    """Calendario de provas. O UnifOR nao expoe data de prova em nenhuma tela
+    raspada, entao a rota existe para compatibilidade e devolve lista vazia."""
+    disciplina: str
+    codigo: str
+    tipo_avaliacao: Optional[str] = None
+    data_prova_av1: Optional[date] = None
+    data_prova_av2: Optional[date] = None
+    data_prova_av3: Optional[date] = None
+
+
 # --- HORARIO DE AULA ---
 
 class AulaOutput(BaseModel):
@@ -145,6 +187,12 @@ class AulaOutput(BaseModel):
     cd_sala: Optional[str] = None
     sem_horario_fixo: bool = Field(
         False, description="Disciplina EAD ou atividade: nao ocupa lugar na grade semanal")
+
+    # compatibilidade com o agente
+    disciplina: Optional[str] = Field(None, description="Espelha `nm_disciplina`")
+    codigo: Optional[str] = Field(None, description="Espelha `cd_disciplina`")
+    horario: Optional[str] = Field(
+        None, examples=["segunda 19:00-19:50"], description="Dia e faixa ja legiveis")
 
     model_config = {"from_attributes": True}
 
@@ -189,15 +237,30 @@ class FinanceiroOutput(BaseModel):
     has_checkout: bool = False
     bordero: Optional[int] = None
 
+    # compatibilidade com o agente
+    mes_referencia: Optional[str] = Field(None, examples=["08/2026"], description="Competencia em MM/AAAA")
+    valor_integral: Optional[float] = Field(None, description="Espelha `vl_titulo` (float, contrato antigo)")
+    valor_desconto: Optional[float] = Field(None, description="`vl_titulo` - `vl_a_pagar`")
+    valor_final: Optional[float] = Field(None, description="Espelha `vl_a_pagar` (float, contrato antigo)")
+    data_vencimento: Optional[date] = Field(None, description="Espelha `vencimento`")
+    status_pagamento: Optional[str] = Field(
+        None, examples=["Em aberto"],
+        description="Pago (baixado), Atrasado (aberto e vencido) ou Em aberto")
+
     model_config = {"from_attributes": True}
 
 
 class ResumoFinanceiroOutput(BaseModel):
-    total_aberto: Decimal = Field(..., description="Soma de vl_a_pagar dos títulos em aberto")
-    total_pago: Decimal = Field(..., description="Soma de vl_titulo dos títulos baixados")
+    total_aberto: float = Field(..., description="Soma de vl_a_pagar dos títulos em aberto")
+    total_pago: float = Field(..., description="Soma de vl_titulo dos títulos baixados")
     qtd_titulos: int
     qtd_em_aberto: int
     titulos: List[FinanceiroOutput]
+
+    # compatibilidade com o agente
+    total_atrasado: float = Field(..., description="Soma dos titulos abertos ja vencidos")
+    qtd_mensalidades: int = Field(..., description="Espelha `qtd_titulos`")
+    mensalidades: List[FinanceiroOutput] = Field(..., description="Espelha `titulos`")
 
 
 # ─── SINCRONIZAÇÃO ───────────────────────────────────────────────────────────
