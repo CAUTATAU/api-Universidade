@@ -219,6 +219,18 @@ class SituacaoAcademicaOutput(BaseModel):
     carga_horaria_optativa_exigida: Optional[int] = Field(
         None, description="Não disponível no UnifOR (gap 2 do schema); vem null")
     progresso_optativa_pct: Optional[float] = None
+    # numeros oficiais da tela "Situacao academica" do UnifOR
+    carga_horaria_cursando: Optional[int] = Field(
+        None, examples=[504], description="Carga das disciplinas do semestre corrente")
+    carga_horaria_total: Optional[int] = Field(None, examples=[3204])
+    semestre_aluno: Optional[int] = Field(None, examples=[8], description="Semestre em que o aluno está")
+    semestre_referencia: Optional[int] = Field(
+        None, examples=[8],
+        description="Semestre de enquadramento, pelas obrigatórias que faltam (regra da UNIFOR)")
+    performance_media_global: Optional[float] = Field(None, examples=[7.95], description="PMG do curso")
+    fonte: str = Field(
+        "unifor", examples=["unifor"],
+        description="`unifor` = números oficiais da tela; `calculado` = derivado da grade (aproximação)")
     disciplinas_obrigatorias_total: int = Field(..., description="Obrigatórias previstas no currículo")
     disciplinas_obrigatorias_aprovadas: int
     disciplinas_aprovadas: int = Field(..., description="Total aprovado, incluindo optativas")

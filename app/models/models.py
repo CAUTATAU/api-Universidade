@@ -232,6 +232,30 @@ class Financeiro(Base):
         return self.situacao == "Aberto"
 
 
+class SituacaoAcademica(Base):
+    """Numeros oficiais do curso, da tela "Situacao academica" do UnifOR.
+
+    Uma linha por aluno. Substitui o calculo que a API fazia a partir do
+    fluxograma - aquele dava 2628/2952 onde o portal diz 2700/3204, porque a
+    regua da UNIFOR nao e uma soma simples da carga das disciplinas.
+    """
+
+    __tablename__ = "situacao_academica"
+
+    nr_matricula: Mapped[int] = mapped_column(
+        ForeignKey("aluno.nr_matricula"), primary_key=True, autoincrement=False)
+    carga_horaria_obtida: Mapped[int | None] = mapped_column(Integer)
+    carga_horaria_cursando: Mapped[int | None] = mapped_column(Integer)
+    carga_horaria_total: Mapped[int | None] = mapped_column(Integer)
+    carga_horaria_minima_exigida: Mapped[int | None] = mapped_column(Integer)
+    semestre_aluno: Mapped[int | None] = mapped_column(Integer)
+    semestre_referencia: Mapped[int | None] = mapped_column(Integer)
+    performance_media_global: Mapped[float | None] = mapped_column(Numeric(4, 2))
+    atualizado_em: Mapped[datetime | None] = mapped_column(DateTime, server_default=func.now(), onupdate=func.now())
+
+    aluno: Mapped["Aluno"] = relationship()
+
+
 class SincronizacaoLog(Base):
     """Uma linha por tentativa de sincronizacao, para debug e para saber a idade do cache."""
 

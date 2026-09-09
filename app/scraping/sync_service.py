@@ -13,7 +13,7 @@ entao o Financeiro vai primeiro.
 from __future__ import annotations
 
 import logging
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 
 from sqlalchemy import select
 from sqlalchemy.orm import Session
@@ -30,11 +30,13 @@ from app.models.models import (
     FrequenciaMensal,
     GradeCurricular,
     SincronizacaoLog,
+    SituacaoAcademica,
 )
 from app.scraping import unifor_client
 from app.scraping.parsers import (
     aulas_de_disciplinas_em_curso,
     dados_aluno,
+    dados_situacao_academica,
     linhas_aulas,
     linhas_disciplinas_em_curso,
     linhas_financeiro,
@@ -45,7 +47,8 @@ from app.scraping.parsers import (
 
 logger = logging.getLogger(__name__)
 
-TIPOS = ("financeiro", "historico", "fluxograma", "frequencia", "horario", "disciplinas_em_curso")
+TIPOS = ("financeiro", "historico", "fluxograma", "frequencia", "horario",
+         "disciplinas_em_curso", "situacao_academica")
 
 # situacoes do extrato financeiro: 1 = Aberto, 3 = Baixado (pago)
 _SITUACOES_EXTRATO = (1, 3)
@@ -81,6 +84,21 @@ def _upsert_disciplinas(db: Session, disciplinas: list[dict]) -> None:
                 setattr(existente, campo, valor)
         if dados.get("nm_disciplina"):
             existente.nm_disciplina = dados["nm_disciplina"]
+
+
+def _limpar_log_antigo(db: Session, nr_matricula: int) -> None:
+    """Mantem so a janela recente do log deste aluno.
+
+    Cada login grava uma linha por etapa (hoje sete). Todo o resto do banco e
+    upsert - aluno, disciplina, desempenho, frequencia e financeiro tem chave
+    unica, e grade/aulas/disciplinas em curso sao substituidas inteiras -, entao
+    esta e a unica tabela que cresceria sem limite.
+    """
+    corte = datetime.now(timezone.utc) - timedelta(days=settings.SINCRONIZACAO_LOG_DIAS)
+    db.query(SincronizacaoLog).filter(
+        SincronizacaoLog.nr_matricula == nr_matricula,
+        SincronizacaoLog.executado_em < corte,
+    ).delete(synchronize_session=False)
 
 
 def _registrar(db: Session, nr_matricula: int, tipo: str, sucesso: bool, erro: str | None = None) -> None:
@@ -231,6 +249,16 @@ def sincronizar_disciplinas_em_curso(db: Session, sessao, aluno: Aluno) -> int:
     return len(matriculas)
 
 
+def sincronizar_situacao_academica(db: Session, sessao, aluno: Aluno) -> int:
+    """Numeros oficiais do curso (carga obtida, exigida, PMG, semestre)."""
+    html = unifor_client.get_situacao_academica(sessao)
+    dados = dados_situacao_academica(html)
+    if not dados:
+        return 0
+    _upsert(db, SituacaoAcademica, {"nr_matricula": aluno.nr_matricula}, dados)
+    return len(dados)
+
+
 # --- orquestracao ---
 
 
@@ -264,7 +292,10 @@ def sincronizar_aluno(db: Session, sessao, aluno: Aluno, ano: int | None = None)
         "frequencia": lambda: sincronizar_frequencia(db, sessao, aluno, ano=ano),
         "horario": lambda: sincronizar_horario(db, sessao, aluno),
         "disciplinas_em_curso": lambda: sincronizar_disciplinas_em_curso(db, sessao, aluno),
+        "situacao_academica": lambda: sincronizar_situacao_academica(db, sessao, aluno),
     }
+
+    _limpar_log_antigo(db, aluno.nr_matricula)
 
     resultado: dict[str, object] = {}
     for tipo, executar in etapas.items():

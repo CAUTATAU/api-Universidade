@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import json
 import re
+import unicodedata
 from datetime import date
 from html.parser import HTMLParser
 from decimal import Decimal, InvalidOperation
@@ -450,11 +451,12 @@ class _TabelaHTML(HTMLParser):
     inserir outra tabela antes, ou trocar a ordem das colunas, continua achando.
     """
 
-    def __init__(self, colunas_esperadas: set[str]):
+    def __init__(self, colunas_esperadas: set[str] | None = None):
         super().__init__(convert_charrefs=True)
-        self.colunas_esperadas = colunas_esperadas
+        self.colunas_esperadas = colunas_esperadas or set()
         self.cabecalho: list[str] = []
         self.linhas: list[list[str]] = []
+        self.todas_as_linhas: list[list[str]] = []
         self._celula: list[str] | None = None
         self._linha: list[str] = []
         self._eh_cabecalho = False
@@ -481,6 +483,8 @@ class _TabelaHTML(HTMLParser):
                     self.cabecalho = titulos
             elif self.cabecalho and len(self._linha) == len(self.cabecalho):
                 self.linhas.append(list(self._linha))
+            if self._linha:
+                self.todas_as_linhas.append(list(self._linha))
             self._linha = []
 
 
@@ -603,6 +607,48 @@ def aulas_de_disciplinas_em_curso(matriculas: list[dict]) -> list[dict]:
                 **horario,
             })
     return aulas
+
+_ROTULOS_SITUACAO = {
+    "carga horaria obtida": "carga_horaria_obtida",
+    "carga horaria cursando": "carga_horaria_cursando",
+    "total da carga horaria": "carga_horaria_total",
+    "carga horaria minima exigida": "carga_horaria_minima_exigida",
+    "semestre do aluno": "semestre_aluno",
+    "performance media global": "performance_media_global",
+    "semestre de referencia": "semestre_referencia",
+}
+
+
+def _sem_acento(texto: str) -> str:
+    return "".join(
+        c for c in unicodedata.normalize("NFD", texto.lower())
+        if unicodedata.category(c) != "Mn"
+    ).strip(" .:	")
+
+
+def dados_situacao_academica(html: str) -> dict:
+    """Numeros oficiais da tela "Situacao academica" (rotulo -> valor).
+
+    A tabela nao tem cabecalho: e uma lista de pares. Os rotulos sao casados
+    sem acento e sem pontuacao, para sobreviver a mudanca de grafia.
+    """
+    parser = _TabelaHTML()
+    parser.feed(html or "")
+
+    dados: dict = {}
+    for linha in parser.todas_as_linhas:
+        if len(linha) != 2:
+            continue
+        campo = _ROTULOS_SITUACAO.get(_sem_acento(linha[0]))
+        if not campo:
+            continue
+        if campo == "performance_media_global":
+            valor = parse_nota(linha[1])
+            dados[campo] = float(valor) if valor is not None else None
+        else:
+            dados[campo] = parse_inteiro(linha[1])
+    return dados
+
 
 def linhas_financeiro(bucket: dict | None, nr_matricula: int, id_pessoa: int) -> list[dict]:
     """Linhas da tabela `financeiro` a partir de um bucket do extrato.

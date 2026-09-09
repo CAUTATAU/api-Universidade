@@ -23,6 +23,7 @@ from app.models.models import (
     FrequenciaMensal,
     GradeCurricular,
     SincronizacaoLog,
+    SituacaoAcademica as SituacaoAcademicaModel,
 )
 from app.schemas.schemas import (
     AlunoOutput,
@@ -471,6 +472,8 @@ def get_situacao_academica(db: Session, nr_matricula: int) -> SituacaoAcademicaO
     """
     aluno = _get_aluno(db, nr_matricula)
 
+    oficial = db.get(SituacaoAcademicaModel, nr_matricula)
+
     cd_curso = aluno.cd_curso
     cd_habilitacao = aluno.cd_habilitacao
     grade = list(db.execute(
@@ -523,6 +526,33 @@ def get_situacao_academica(db: Session, nr_matricula: int) -> SituacaoAcademicaO
     )
     progresso = round(obrig_aprovadas / obrig_total * 100, 1) if obrig_total else None
 
+    # os numeros do portal mandam: derivar da grade dava 2628/2952 onde a tela
+    # do UnifOR diz 2700/3204 - a regua da UNIFOR nao e a soma das cargas
+    if oficial and oficial.carga_horaria_obtida:
+        obtida_oficial = oficial.carga_horaria_obtida
+        exigida_oficial = oficial.carga_horaria_minima_exigida or oficial.carga_horaria_total
+        return SituacaoAcademicaOutput(
+            carga_horaria_obrigatoria_obtida=obtida_oficial,
+            carga_horaria_obrigatoria_exigida=exigida_oficial,
+            progresso_obrigatoria_pct=(
+                round(obtida_oficial / exigida_oficial * 100, 1) if exigida_oficial else None),
+            carga_horaria_optativa_obtida=optativa_obtida,
+            carga_horaria_optativa_exigida=None,
+            progresso_optativa_pct=None,
+            carga_horaria_cursando=oficial.carga_horaria_cursando,
+            carga_horaria_total=oficial.carga_horaria_total,
+            semestre_aluno=oficial.semestre_aluno,
+            semestre_referencia=oficial.semestre_referencia,
+            performance_media_global=(
+                float(oficial.performance_media_global)
+                if oficial.performance_media_global is not None else None),
+            fonte="unifor",
+            disciplinas_obrigatorias_total=obrig_total,
+            disciplinas_obrigatorias_aprovadas=obrig_aprovadas,
+            disciplinas_aprovadas=len(aprovadas),
+            disciplinas_pendentes=pendentes,
+        )
+
     return SituacaoAcademicaOutput(
         carga_horaria_obrigatoria_obtida=obrig_obtida,
         carga_horaria_obrigatoria_exigida=exigida,
@@ -530,6 +560,7 @@ def get_situacao_academica(db: Session, nr_matricula: int) -> SituacaoAcademicaO
         carga_horaria_optativa_obtida=optativa_obtida,
         carga_horaria_optativa_exigida=None,
         progresso_optativa_pct=None,
+        fonte="calculado",
         disciplinas_obrigatorias_total=obrig_total,
         disciplinas_obrigatorias_aprovadas=obrig_aprovadas,
         disciplinas_aprovadas=len(aprovadas),

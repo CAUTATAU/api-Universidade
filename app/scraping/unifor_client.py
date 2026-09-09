@@ -285,6 +285,7 @@ def get_inicio_fim_horarios(session: requests.Session) -> list[dict]:
 # preenche carga de disciplina ja cursada.
 
 DISCIPLINAS_EM_CURSO_URL = "https://uol.unifor.br/oul/Acesso.do?method=parse&objetoCodigo=23308"
+SITUACAO_ACADEMICA_URL = "https://uol.unifor.br/oul/Acesso.do?method=parse&objetoCodigo=23305"
 
 
 def get_disciplinas_em_curso(session: requests.Session) -> str:
@@ -295,6 +296,24 @@ def get_disciplinas_em_curso(session: requests.Session) -> str:
     """
     resp = session.get(
         DISCIPLINAS_EM_CURSO_URL,
+        headers={**COMMON_HEADERS, "Referer": "https://uol.unifor.br/"},
+        timeout=DEFAULT_TIMEOUT,
+    )
+    resp.raise_for_status()
+    resp.encoding = "windows-1252"
+    return resp.text
+
+
+def get_situacao_academica(session: requests.Session) -> str:
+    """HTML da tela "Situacao academica".
+
+    Traz os numeros oficiais do curso - carga obtida, cursando, total, minima
+    exigida, semestre do aluno, performance media global e semestre de
+    referencia. Sao os valores da regua da UNIFOR: derivar isso do fluxograma
+    dava numero diferente.
+    """
+    resp = session.get(
+        SITUACAO_ACADEMICA_URL,
         headers={**COMMON_HEADERS, "Referer": "https://uol.unifor.br/"},
         timeout=DEFAULT_TIMEOUT,
     )

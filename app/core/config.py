@@ -14,6 +14,9 @@ class Settings(BaseSettings):
     # dados sao ressincronizados do UnifOR. Tambem limita a janela de uso de um
     # token vazado a 24h.
     WHATSAPP_SESSION_TTL_HORAS: int = 24
+    # sincronizacao_log e a unica tabela que cresce a cada login (uma linha por
+    # etapa); as demais sao upsert. Aqui fica a janela que vale a pena guardar.
+    SINCRONIZACAO_LOG_DIAS: int = 90
     FRONTEND_ORIGIN: str = ""
     # Gap conhecido (schema-novo-banco.md): so sabemos os codigos do curso do
     # Pedro (Ciencia da Computacao = 10/7). Enquanto nao descobrirmos de onde a

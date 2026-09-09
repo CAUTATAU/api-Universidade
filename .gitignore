@@ -233,3 +233,4 @@ financeiro.json
 tcc_dev.db
 uvicorn.*.log
 disciplinas_em_curso.html
+situacao_academica.html
