@@ -19,6 +19,7 @@ from app.models.models import (
     AulaHorario,
     Desempenho,
     Disciplina,
+    DisciplinaEmCurso,
     FrequenciaMensal,
     GradeCurricular,
     SincronizacaoLog,
@@ -105,8 +106,13 @@ def _calcular_risco(d: Desempenho) -> Optional[str]:
     return "BAIXO"
 
 
-def _to_disciplina_output(disciplina: Disciplina, tipo: Optional[str] = None) -> DisciplinaOutput:
-    """Cadastro da disciplina, com os nomes novos e os que o agente le hoje."""
+def _to_disciplina_output(disciplina: Disciplina, tipo: Optional[str] = None,
+                          matricula: Optional[DisciplinaEmCurso] = None) -> DisciplinaOutput:
+    """Cadastro da disciplina, com os nomes novos e os que o agente le hoje.
+
+    `matricula` traz sala, horario e status quando a disciplina e do semestre
+    corrente (tela "Disciplinas em curso").
+    """
     return DisciplinaOutput(
         cd_disciplina=disciplina.cd_disciplina,
         nm_disciplina=disciplina.nm_disciplina,
@@ -116,6 +122,9 @@ def _to_disciplina_output(disciplina: Disciplina, tipo: Optional[str] = None) ->
         codDisciplina=disciplina.cd_disciplina,
         nome=disciplina.nm_disciplina,
         tipo_disciplina=tipo,
+        horario=matricula.horario if matricula else None,
+        cd_sala=matricula.cd_sala if matricula else None,
+        st_matricula=matricula.st_matricula if matricula else None,
     )
 
 
@@ -260,7 +269,28 @@ def get_disciplinas_semestre_corrente(db: Session, nr_matricula: int) -> list[Di
     disciplina quando o periodo fecha, entao ele descreve o passado. A frequencia
     e o unico dado do UnifOR sobre o semestre em andamento.
     """
-    _get_aluno(db, nr_matricula)
+    aluno = _get_aluno(db, nr_matricula)
+    tipos = _tipos_da_grade(db, aluno)
+
+    # fonte preferida: a tela "Disciplinas em curso", que traz sala, horario,
+    # status da matricula e a carga horaria do semestre corrente
+    em_curso = db.execute(
+        select(DisciplinaEmCurso, Disciplina)
+        .join(Disciplina, Disciplina.cd_disciplina == DisciplinaEmCurso.cd_disciplina)
+        .where(DisciplinaEmCurso.nr_matricula == nr_matricula)
+        .order_by(DisciplinaEmCurso.cd_disciplina, DisciplinaEmCurso.nr_turma)
+    ).all()
+    if em_curso:
+        vistas: set[str] = set()
+        saida = []
+        for matricula, disciplina in em_curso:
+            if disciplina.cd_disciplina in vistas:
+                continue          # uma linha por disciplina, nao por turma
+            vistas.add(disciplina.cd_disciplina)
+            saida.append(_to_disciplina_output(disciplina, tipos.get(disciplina.cd_disciplina), matricula))
+        return saida
+
+    # fallback: quem esta na frequencia do ano corrente
     ano = db.execute(
         select(func.max(FrequenciaMensal.ano)).where(FrequenciaMensal.nr_matricula == nr_matricula)
     ).scalar()
@@ -274,7 +304,6 @@ def get_disciplinas_semestre_corrente(db: Session, nr_matricula: int) -> list[Di
         .distinct()
         .order_by(Disciplina.cd_disciplina)
     ).scalars().all()
-    tipos = _tipos_da_grade(db, _get_aluno(db, nr_matricula))
     return [_to_disciplina_output(d, tipos.get(d.cd_disciplina)) for d in disciplinas]
 
 

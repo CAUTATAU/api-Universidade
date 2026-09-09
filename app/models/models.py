@@ -147,6 +147,32 @@ class FrequenciaMensal(Base):
     disciplina: Mapped["Disciplina"] = relationship()
 
 
+class DisciplinaEmCurso(Base):
+    """Matricula do aluno numa turma no semestre corrente.
+
+    Vem da tela "Disciplinas em curso" (HTML, sem DWR) - a unica fonte
+    confirmada da carga horaria do semestre em andamento, e a unica que diz se
+    a disciplina foi retirada ou trancada (st_matricula).
+    """
+
+    __tablename__ = "disciplina_em_curso"
+    __table_args__ = (
+        UniqueConstraint("nr_matricula", "cd_disciplina", "nr_turma", name="uq_disciplina_em_curso"),
+    )
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
+    nr_matricula: Mapped[int] = mapped_column(ForeignKey("aluno.nr_matricula"), nullable=False)
+    cd_disciplina: Mapped[str] = mapped_column(ForeignKey("disciplina.cd_disciplina"), nullable=False)
+    nr_turma: Mapped[int | None] = mapped_column(Integer)
+    cd_sala: Mapped[str | None] = mapped_column(String(20))
+    horario: Mapped[str | None] = mapped_column(String(20))          # "N24AB" ou "A FIXAR"
+    st_matricula: Mapped[str | None] = mapped_column(String(5))      # NOR / RET / TRC
+    tipo_aula: Mapped[str | None] = mapped_column(String(30))
+
+    aluno: Mapped["Aluno"] = relationship()
+    disciplina: Mapped["Disciplina"] = relationship()
+
+
 class AulaHorario(Base):
     """Uma aula na grade semanal: disciplina/turma num dia e slot de horario.
 

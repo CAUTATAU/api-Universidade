@@ -16,6 +16,7 @@ from __future__ import annotations
 import json
 import re
 from datetime import date
+from html.parser import HTMLParser
 from decimal import Decimal, InvalidOperation
 
 # --- parser DWR: interpreta o grafo completo (objetos aninhados, arrays de
@@ -438,6 +439,170 @@ def linhas_aulas(
         })
 
     return list(disciplinas.values()), aulas
+
+
+# --- Disciplinas em curso (tela HTML, sem DWR) ---
+
+class _TabelaHTML(HTMLParser):
+    """Extrai as linhas da tabela cujo cabecalho contem as colunas esperadas.
+
+    Procura pelos titulos, nao pela posicao da tabela na pagina: se a UNIFOR
+    inserir outra tabela antes, ou trocar a ordem das colunas, continua achando.
+    """
+
+    def __init__(self, colunas_esperadas: set[str]):
+        super().__init__(convert_charrefs=True)
+        self.colunas_esperadas = colunas_esperadas
+        self.cabecalho: list[str] = []
+        self.linhas: list[list[str]] = []
+        self._celula: list[str] | None = None
+        self._linha: list[str] = []
+        self._eh_cabecalho = False
+
+    def handle_starttag(self, tag, attrs):
+        if tag == "tr":
+            self._linha, self._eh_cabecalho = [], False
+        elif tag in ("td", "th"):
+            self._celula = []
+            self._eh_cabecalho = self._eh_cabecalho or tag == "th"
+
+    def handle_data(self, data):
+        if self._celula is not None:
+            self._celula.append(data)
+
+    def handle_endtag(self, tag):
+        if tag in ("td", "th") and self._celula is not None:
+            self._linha.append(" ".join("".join(self._celula).split()))
+            self._celula = None
+        elif tag == "tr":
+            if self._eh_cabecalho:
+                titulos = [c.lower() for c in self._linha]
+                if self.colunas_esperadas <= set(titulos):
+                    self.cabecalho = titulos
+            elif self.cabecalho and len(self._linha) == len(self.cabecalho):
+                self.linhas.append(list(self._linha))
+            self._linha = []
+
+
+def _horario_para_aulas(codigo: str | None) -> list[dict]:
+    """"N24AB" -> duas aulas (dias 2 e 4), turno N, bloco AB.
+
+    Formato desta tela: turno (M/T/N) + um ou mais digitos de dia + bloco de
+    duas letras. Diferente do formato do Mapa de Disciplinas, que traz um slot
+    por linha. "A FIXAR" e horario indefinido: nao vira aula.
+    """
+    if not codigo:
+        return []
+    texto = codigo.strip().upper()
+    casado = re.fullmatch(r"([MTN])(\d+)([A-F]{2})", texto)
+    if not casado:
+        return []
+
+    turno, dias, bloco = casado.groups()
+    inicio = TABELA_HORARIOS.get(turno + bloco[0], (None, None))[0]
+    fim = TABELA_HORARIOS.get(turno + bloco[1], (None, None))[1]
+
+    aulas = []
+    for digito in dias:
+        indice = int(digito) - 1          # dia 2 = segunda = indice 1 da lista
+        if 1 <= indice <= len(DIAS_SEMANA):
+            aulas.append({
+                "nr_dia_semana": indice,
+                "dia_semana": DIAS_SEMANA[indice - 1],
+                "turno_hora": turno + bloco,
+                "hr_inicio": inicio,
+                "hr_fim": fim,
+            })
+    return aulas
+
+
+def linhas_disciplinas_em_curso(html: str, nr_matricula: int) -> tuple[list[dict], list[dict]]:
+    """Devolve (disciplinas, matriculas) da tela "Disciplinas em curso".
+
+    A carga horaria aparece so na primeira turma de cada disciplina (as demais
+    vem em branco), entao ela e propagada para as outras turmas da mesma
+    disciplina.
+    """
+    parser = _TabelaHTML({"turma", "disciplina", "sala", "chor"})
+    parser.feed(html or "")
+    if not parser.cabecalho:
+        return [], []
+
+    indice = {nome: i for i, nome in enumerate(parser.cabecalho)}
+
+    def campo(linha, nome):
+        pos = indice.get(nome)
+        return _texto(linha[pos]) if pos is not None and pos < len(linha) else None
+
+    disciplinas: dict[str, dict] = {}
+    matriculas: list[dict] = []
+    carga_por_disciplina: dict[str, int] = {}
+
+    for linha in parser.linhas:
+        turma = campo(linha, "turma")
+        if not turma:
+            continue
+        cd_disciplina, _, nr_turma = turma.partition("-")
+        cd_disciplina = cd_disciplina.strip()
+        carga = parse_inteiro(campo(linha, "chor"))
+        if carga:
+            carga_por_disciplina.setdefault(cd_disciplina, carga)
+
+        nm_disciplina = campo(linha, "disciplina")
+        disciplinas.setdefault(cd_disciplina, {
+            "cd_disciplina": cd_disciplina,
+            "nm_disciplina": nm_disciplina or cd_disciplina,
+            "carga_horaria": None,
+            "nr_creditos_teoricos": None,
+            "nr_creditos_praticos": None,
+        })
+
+        matriculas.append({
+            "nr_matricula": nr_matricula,
+            "cd_disciplina": cd_disciplina,
+            "nr_turma": parse_inteiro(nr_turma),
+            "cd_sala": campo(linha, "sala"),
+            "horario": campo(linha, "horário") or campo(linha, "horario"),
+            "st_matricula": campo(linha, "st"),
+            "tipo_aula": campo(linha, "tipo aula"),
+        })
+
+    for cd_disciplina, dados in disciplinas.items():
+        dados["carga_horaria"] = carga_por_disciplina.get(cd_disciplina)
+
+    return list(disciplinas.values()), matriculas
+
+
+def aulas_de_disciplinas_em_curso(matriculas: list[dict]) -> list[dict]:
+    """Aulas derivadas do codigo de horario desta tela, no mesmo formato que o
+    Mapa de Disciplinas produz - serve de fonte quando o mapa nao responde."""
+    aulas = []
+    for matricula in matriculas:
+        horarios = _horario_para_aulas(matricula.get("horario"))
+        if not horarios:
+            aulas.append({
+                "nr_matricula": matricula["nr_matricula"],
+                "cd_disciplina": matricula["cd_disciplina"],
+                "nr_turma": matricula.get("nr_turma"),
+                "nr_dia_semana": None,
+                "dia_semana": None,
+                "turno_hora": None,
+                "hr_inicio": None,
+                "hr_fim": None,
+                "cd_sala": matricula.get("cd_sala"),
+                "sem_horario_fixo": True,
+            })
+            continue
+        for horario in horarios:
+            aulas.append({
+                "nr_matricula": matricula["nr_matricula"],
+                "cd_disciplina": matricula["cd_disciplina"],
+                "nr_turma": matricula.get("nr_turma"),
+                "cd_sala": matricula.get("cd_sala"),
+                "sem_horario_fixo": False,
+                **horario,
+            })
+    return aulas
 
 def linhas_financeiro(bucket: dict | None, nr_matricula: int, id_pessoa: int) -> list[dict]:
     """Linhas da tabela `financeiro` a partir de um bucket do extrato.

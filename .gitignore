@@ -232,3 +232,4 @@ frequencia.json
 financeiro.json
 tcc_dev.db
 uvicorn.*.log
+disciplinas_em_curso.html

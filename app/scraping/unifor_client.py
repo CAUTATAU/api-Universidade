@@ -278,6 +278,31 @@ def get_inicio_fim_horarios(session: requests.Session) -> list[dict]:
     )
 
 
+# --- Disciplinas em curso: tela Struts renderizada no servidor (nao tem DWR).
+# A tabela vem no HTML da propria pagina; o parsing fica em parsers.py. E a
+# unica fonte confirmada da carga horaria das disciplinas do semestre corrente:
+# o Historico so ganha a linha quando o periodo fecha, e o Fluxograma so
+# preenche carga de disciplina ja cursada.
+
+DISCIPLINAS_EM_CURSO_URL = "https://uol.unifor.br/oul/Acesso.do?method=parse&objetoCodigo=23308"
+
+
+def get_disciplinas_em_curso(session: requests.Session) -> str:
+    """HTML da tela "Disciplinas em curso" (turma, sala, horario, CHor, status).
+
+    Nao recebe matricula: a sessao ja identifica o aluno. A pagina declara
+    charset windows-1252, entao o encoding e fixado antes de ler o texto.
+    """
+    resp = session.get(
+        DISCIPLINAS_EM_CURSO_URL,
+        headers={**COMMON_HEADERS, "Referer": "https://uol.unifor.br/"},
+        timeout=DEFAULT_TIMEOUT,
+    )
+    resp.raise_for_status()
+    resp.encoding = "windows-1252"
+    return resp.text
+
+
 # --- Financeiro: API REST em apis.unifor.br, mundo completamente separado do
 # DWR acima. Usa Authorization: Bearer com o accessToken do login (não
 # cookie), e as respostas já são JSON de verdade - não precisa do parser. ---

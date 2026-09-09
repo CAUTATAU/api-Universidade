@@ -96,7 +96,12 @@ class DisciplinaOutput(BaseModel):
     tipo_disciplina: Optional[str] = Field(
         None, examples=["Obrigatoria"], description="Vem da grade curricular quando conhecida")
     professor: Optional[str] = Field(None, description="Nao existe no UnifOR raspado; sempre null")
-    horario: Optional[str] = Field(None, description="Use /aluno/horarios; aqui vem null")
+    horario: Optional[str] = Field(
+        None, examples=["N24AB"],
+        description="Codigo do portal (turno + dias + bloco) no semestre corrente; /aluno/horarios traz a grade legivel")
+    cd_sala: Optional[str] = Field(None, examples=["C28"], description="Sala no semestre corrente")
+    st_matricula: Optional[str] = Field(
+        None, examples=["NOR"], description="NOR (normal), RET (retirada) ou TRC (trancada)")
     tipo_avaliacao: Optional[str] = Field(None, description="Nao existe no UnifOR raspado; sempre null")
     data_prova_av1: Optional[date] = Field(None, description="Nao existe no UnifOR raspado; sempre null")
     data_prova_av2: Optional[date] = Field(None, description="Nao existe no UnifOR raspado; sempre null")

@@ -25,6 +25,7 @@ from app.models.models import (
     AulaHorario,
     Desempenho,
     Disciplina,
+    DisciplinaEmCurso,
     Financeiro,
     FrequenciaMensal,
     GradeCurricular,
@@ -32,8 +33,10 @@ from app.models.models import (
 )
 from app.scraping import unifor_client
 from app.scraping.parsers import (
+    aulas_de_disciplinas_em_curso,
     dados_aluno,
     linhas_aulas,
+    linhas_disciplinas_em_curso,
     linhas_financeiro,
     linhas_fluxograma,
     linhas_frequencia,
@@ -42,7 +45,7 @@ from app.scraping.parsers import (
 
 logger = logging.getLogger(__name__)
 
-TIPOS = ("financeiro", "historico", "fluxograma", "frequencia", "horario")
+TIPOS = ("financeiro", "historico", "fluxograma", "frequencia", "horario", "disciplinas_em_curso")
 
 # situacoes do extrato financeiro: 1 = Aberto, 3 = Baixado (pago)
 _SITUACOES_EXTRATO = (1, 3)
@@ -192,6 +195,42 @@ def sincronizar_frequencia(db: Session, sessao, aluno: Aluno, ano: int | None = 
     return len(frequencias)
 
 
+def sincronizar_disciplinas_em_curso(db: Session, sessao, aluno: Aluno) -> int:
+    """Tela "Disciplinas em curso": carga horaria, sala, turma e status.
+
+    Roda depois do mapa de horarios de proposito: os dois descrevem a grade do
+    semestre, e esta tela e a fonte confirmada contra o portal - quando ela
+    devolve aulas, elas substituem as do mapa.
+    """
+    html = unifor_client.get_disciplinas_em_curso(sessao)
+    disciplinas, matriculas = linhas_disciplinas_em_curso(html, aluno.nr_matricula)
+    if not matriculas:
+        return 0
+
+    _upsert_disciplinas(db, disciplinas)
+    db.flush()
+
+    # a carga horaria daqui e mais confiavel que a ausencia de dado das outras
+    # telas: o Historico so tem a das disciplinas ja cursadas
+    for dados in disciplinas:
+        if dados.get("carga_horaria"):
+            disciplina = db.get(Disciplina, dados["cd_disciplina"])
+            if disciplina is not None:
+                disciplina.carga_horaria = dados["carga_horaria"]
+
+    db.query(DisciplinaEmCurso).filter(DisciplinaEmCurso.nr_matricula == aluno.nr_matricula).delete()
+    for linha in matriculas:
+        db.add(DisciplinaEmCurso(**linha))
+
+    aulas = aulas_de_disciplinas_em_curso(matriculas)
+    if aulas:
+        db.query(AulaHorario).filter(AulaHorario.nr_matricula == aluno.nr_matricula).delete()
+        for aula in aulas:
+            db.add(AulaHorario(**aula))
+
+    return len(matriculas)
+
+
 # --- orquestracao ---
 
 
@@ -224,6 +263,7 @@ def sincronizar_aluno(db: Session, sessao, aluno: Aluno, ano: int | None = None)
         "fluxograma": lambda: sincronizar_fluxograma(db, sessao, aluno),
         "frequencia": lambda: sincronizar_frequencia(db, sessao, aluno, ano=ano),
         "horario": lambda: sincronizar_horario(db, sessao, aluno),
+        "disciplinas_em_curso": lambda: sincronizar_disciplinas_em_curso(db, sessao, aluno),
     }
 
     resultado: dict[str, object] = {}
