@@ -5,12 +5,14 @@ from app.controllers import auth_controller, aluno_controller, financeiro_contro
 from app.core.config import settings
 from app.core.errors import registrar_handlers_de_erro
 
-frontend_origins = [
+# So as origens configuradas. O localhost do desenvolvimento entra pelo .env
+# (FRONTEND_ORIGIN=http://localhost:5173), nao fixo no codigo - em producao ele
+# autorizava qualquer pagina servida na maquina do aluno a falar com a API.
+allowed_origins = [
     origin.strip()
     for origin in settings.FRONTEND_ORIGIN.split(",")
     if origin.strip()
 ]
-allowed_origins = ["http://localhost:5173", *frontend_origins]
 
 app = FastAPI(
     title="Agente Universitário — API",
@@ -30,8 +32,8 @@ app.add_middleware(
     CORSMiddleware,
     allow_origins=allowed_origins,
     allow_credentials=True,
-    allow_methods=["*"],
-    allow_headers=["*"],
+    allow_methods=["GET", "POST", "OPTIONS"],
+    allow_headers=["Authorization", "Content-Type"],
 )
 
 app.include_router(webhook_controller.router)

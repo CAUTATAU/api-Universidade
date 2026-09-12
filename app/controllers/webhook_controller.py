@@ -2,17 +2,27 @@ import hmac
 import logging
 from typing import Any, Dict
 
-from fastapi import APIRouter, Header, Body
+from fastapi import APIRouter, Body, Header, Request
 
 from app.core.errors import ApiError
 
 from app.core.config import settings
+from app.core.seguranca_http import (
+    LimitadorDeTaxa,
+    exigir_dentro_do_limite,
+    exigir_origem_permitida,
+)
 from app.schemas.webhook_schemas import WhatsappMessageEvent
 from app.services import sqs_service
 
 logger = logging.getLogger(__name__)
 
 router = APIRouter(prefix="/webhook")
+
+# uma mensagem no webhook custa uma chamada ao agente (e ao Bedrock); o teto
+# existe para o caso de o segredo vazar, nao para limitar o uso normal - o pico
+# medido em uso real foi 6 por minuto
+_limite_webhook = LimitadorDeTaxa(settings.WEBHOOK_REQUISICOES_POR_MINUTO, 60)
 
 
 @router.post(
@@ -22,9 +32,19 @@ router = APIRouter(prefix="/webhook")
     tags=["Webhook"],
 )
 def whatsapp_webhook(
+    request: Request,
     body: Dict[str, Any] = Body(...),
     x_webhook_secret: str = Header(default=""),
 ):
+    # quem nao vem da maquina da Evolution nem chega a ser autenticado: o
+    # segredo e compartilhado e ja circulou em arquivo, a origem nao
+    exigir_origem_permitida(request, settings.WEBHOOK_IPS_PERMITIDOS, "ORIGEM_NAO_AUTORIZADA")
+    exigir_dentro_do_limite(
+        [(_limite_webhook, "webhook")],
+        "MUITAS_REQUISICOES",
+        "Requisicoes demais no webhook",
+    )
+
     if not x_webhook_secret or not hmac.compare_digest(
         x_webhook_secret, settings.WEBHOOK_SECRET
     ):

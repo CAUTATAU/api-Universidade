@@ -208,6 +208,21 @@ obrigatorias aprovadas.
 A rota `/aluno/calendario-avaliacoes` foi removida: data de prova nao existe em
 nenhuma das telas do UnifOR que conseguimos raspar.
 
+### Seguranca de borda
+
+| Protecao | Onde | Como configurar |
+| --- | --- | --- |
+| Origem fixa | `/webhook/whatsapp` | `WEBHOOK_IPS_PERMITIDOS` (lista por virgula). So a maquina da Evolution fala ali; vazio desliga a checagem, para desenvolvimento |
+| Limite de tentativas | `/auth/login` | `LOGIN_TENTATIVAS_POR_MATRICULA` (5/min) e `LOGIN_TENTATIVAS_POR_IP` (30/min). Cada login vira um login real no portal da UNIFOR |
+| Limite de requisicoes | `/webhook/whatsapp` | `WEBHOOK_REQUISICOES_POR_MINUTO` (120). O pico medido em uso real foi 6/min |
+| CORS | toda a API | `FRONTEND_ORIGIN` (lista por virgula). Nao ha mais localhost fixo no codigo: em desenvolvimento, ponha o localhost no `.env` |
+
+O IP do chamador e lido da **ultima** posicao do `X-Forwarded-For` - a que o ALB
+observou. As posicoes anteriores podem ser forjadas pelo cliente.
+
+Os contadores de taxa vivem na memoria do processo. Com uma task no ECS isso e
+o limite real; com N tasks, o teto efetivo e N vezes o configurado.
+
 ### Respostas de erro
 
 Todo erro sai no mesmo envelope, em qualquer rota:

@@ -3,7 +3,7 @@
                 "id":  "agente-academico-db",
                 "status":  "available"
             },
-    "desligadoEm":  "2026-09-08 00:13",
+    "desligadoEm":  "2026-09-09 00:13",
     "alb":  {
                 "estado":  "active",
                 "dns":  "agente-academico-alb-1773861184.us-east-1.elb.amazonaws.com"
