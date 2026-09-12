@@ -34,7 +34,7 @@
         },
         {
           "name": "ACCESS_TOKEN_EXPIRE_MINUTES",
-          "value": "4320"
+          "value": "1440"
         },
         {
           "name": "SQS_QUEUE_URL",

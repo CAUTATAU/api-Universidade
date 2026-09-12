@@ -51,6 +51,13 @@ class WhatsappSessionInput(BaseModel):
     phone: str = Field(..., examples=["558582136179"], min_length=8)
 
 
+class WhatsappSessionRemovidaOutput(BaseModel):
+    message: str
+    matricula: str
+    telefones_removidos: List[str] = Field(
+        ..., description="Telefones que estavam vinculados a esta matricula")
+
+
 class WhatsappSessionOutput(BaseModel):
     message: str
     phone: str

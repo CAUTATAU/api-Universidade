@@ -214,6 +214,7 @@ nenhuma das telas do UnifOR que conseguimos raspar.
 | --- | --- | --- |
 | Origem fixa | `/webhook/whatsapp` | `WEBHOOK_IPS_PERMITIDOS` (lista por virgula). So a maquina da Evolution fala ali; vazio desliga a checagem, para desenvolvimento |
 | Limite de tentativas | `/auth/login` | `LOGIN_TENTATIVAS_POR_MATRICULA` (5/min) e `LOGIN_TENTATIVAS_POR_IP` (30/min). Cada login vira um login real no portal da UNIFOR |
+| Desvinculacao | `DELETE /whatsapp/session` | Remove todas as vinculacoes telefone -> matricula do aluno do token. E a revogacao que importa: com um token vazado, o unico dano possivel e vincular outro telefone a matricula |
 | Limite de requisicoes | `/webhook/whatsapp` | `WEBHOOK_REQUISICOES_POR_MINUTO` (120). O pico medido em uso real foi 6/min |
 | CORS | toda a API | `FRONTEND_ORIGIN` (lista por virgula). Nao ha mais localhost fixo no codigo: em desenvolvimento, ponha o localhost no `.env` |
 

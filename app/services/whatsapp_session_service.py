@@ -18,6 +18,38 @@ def _get_table():
     return _dynamodb_resource.Table(settings.DYNAMODB_TABLE_NAME)
 
 
+def remover_sessoes(matricula: str) -> list[str]:
+    """Apaga toda vinculacao telefone -> matricula deste aluno.
+
+    Sem parametro de telefone de proposito: quem perdeu o aparelho ou trocou de
+    numero nao sabe sob qual telefone a vinculacao ficou, e o caso perigoso e
+    justamente alguem ter vinculado outro numero a matricula dele.
+
+    A tabela tem `phone` como unica chave, entao a busca por matricula e um
+    scan com filtro. Ela guarda uma linha por aluno logado - dezenas, nao
+    milhares -, entao isso e barato; se um dia crescer, o certo e um indice
+    secundario por matricula.
+    """
+    tabela = _get_table()
+    try:
+        resposta = tabela.scan(
+            FilterExpression="matricula = :m",
+            ExpressionAttributeValues={":m": str(matricula)},
+            ProjectionExpression="phone",
+        )
+        telefones = [item["phone"] for item in resposta.get("Items", []) if item.get("phone")]
+        for phone in telefones:
+            tabela.delete_item(Key={"phone": phone})
+    except (BotoCoreError, ClientError) as exc:
+        raise ApiError(
+            status.HTTP_502_BAD_GATEWAY,
+            "DYNAMODB_INDISPONIVEL",
+            "Nao foi possivel remover a sessao do WhatsApp. Tente novamente.",
+        ) from exc
+
+    return telefones
+
+
 def save_session(phone: str, matricula: str, access_token: str) -> dict:
     """Grava a sessao telefone -> matricula + token, com validade de um dia.
 

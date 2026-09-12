@@ -5,7 +5,10 @@ class Settings(BaseSettings):
     DATABASE_URL: str = "mysql+pymysql://root:root@localhost:3306/tcc_universidade"
     SECRET_KEY: str = "chave-secreta-dev-troque-em-producao"
     ALGORITHM: str = "HS256"
-    ACCESS_TOKEN_EXPIRE_MINUTES: int = 4320
+    # 24h, alinhado com o TTL da sessao do WhatsApp: o aluno reloga uma vez por
+    # dia e isso ressincroniza os dados. Antes eram 3 dias, o que so aumentava a
+    # janela de uso de um token vazado sem beneficio nenhum.
+    ACCESS_TOKEN_EXPIRE_MINUTES: int = 1440
     SQS_QUEUE_URL: str = ""
     WEBHOOK_SECRET: str = ""
     AWS_REGION: str = "us-east-1"
