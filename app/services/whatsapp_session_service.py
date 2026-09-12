@@ -1,3 +1,4 @@
+import logging
 from datetime import datetime, timedelta, timezone
 
 import boto3
@@ -7,6 +8,8 @@ from fastapi import status
 from app.core.errors import ApiError
 
 from app.core.config import settings
+
+logger = logging.getLogger(__name__)
 
 _dynamodb_resource = None
 
@@ -41,6 +44,9 @@ def remover_sessoes(matricula: str) -> list[str]:
         for phone in telefones:
             tabela.delete_item(Key={"phone": phone})
     except (BotoCoreError, ClientError) as exc:
+        # sem isto, um AccessDenied da role vira a mesma mensagem generica de um
+        # timeout - e diagnosticar exige reproduzir a chamada por fora
+        logger.error("falha ao remover sessao da matricula %s: %s", matricula, exc)
         raise ApiError(
             status.HTTP_502_BAD_GATEWAY,
             "DYNAMODB_INDISPONIVEL",
@@ -77,6 +83,7 @@ def save_session(phone: str, matricula: str, access_token: str) -> dict:
     try:
         _get_table().put_item(Item=item)
     except (BotoCoreError, ClientError) as exc:
+        logger.error("falha ao salvar sessao do telefone %s: %s", phone, exc)
         raise ApiError(
             status.HTTP_502_BAD_GATEWAY,
             "DYNAMODB_INDISPONIVEL",
