@@ -18,12 +18,15 @@ contador compartilhado (Redis/DynamoDB) - hoje seria complexidade sem retorno.
 """
 from __future__ import annotations
 
+import logging
 import time
 from collections import deque
 
 from fastapi import Request, status
 
 from app.core.errors import ApiError
+
+logger = logging.getLogger(__name__)
 
 
 def ip_do_cliente(request: Request) -> str:
@@ -54,6 +57,12 @@ def exigir_origem_permitida(request: Request, ips_permitidos: str, codigo: str) 
 
     origem = ip_do_cliente(request)
     if origem not in permitidos:
+        # o IP observado vai para o log: sem ele, diagnosticar um 403 aqui vira
+        # adivinhacao (o caminho passa por ALB e pode passar por CloudFront)
+        logger.warning(
+            "origem %s recusada em %s; x-forwarded-for=%r; permitidos=%s",
+            origem, request.url.path, request.headers.get("x-forwarded-for"), sorted(permitidos),
+        )
         raise ApiError(
             status.HTTP_403_FORBIDDEN,
             codigo,
