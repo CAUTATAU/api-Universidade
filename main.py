@@ -32,7 +32,9 @@ app.add_middleware(
     CORSMiddleware,
     allow_origins=allowed_origins,
     allow_credentials=True,
-    allow_methods=["GET", "POST", "OPTIONS"],
+    # DELETE esta aqui por causa de DELETE /whatsapp/session: sem ele o preflight
+    # do navegador barra a desvinculacao feita pelo front
+    allow_methods=["GET", "POST", "DELETE", "OPTIONS"],
     allow_headers=["Authorization", "Content-Type"],
 )
 
