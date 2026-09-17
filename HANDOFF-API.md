@@ -66,7 +66,7 @@ Três arquivos, com responsabilidades separadas:
 - **`sync_service.py`** — orquestra login + as 7 etapas + `upsert` + grava o resultado
   em `sincronizacao_log`. Cada etapa é isolada (falha numa não derruba as outras).
 
-As **7 fontes** de dados (cada uma é uma etapa do sync):
+As **9 fontes** de dados (cada uma é uma etapa do sync):
 
 | Etapa | De onde | Observação |
 |---|---|---|
@@ -77,6 +77,13 @@ As **7 fontes** de dados (cada uma é uma etapa do sync):
 | `horario` | DWR `MapaDisciplinasCursoVOFacade.trazerMapaDisciplinas` | **formato inferido, NÃO validado contra dump real** |
 | `disciplinas_em_curso` | HTML `Acesso.do?objetoCodigo=23308` | **validado** contra a tela real; fonte confiável de carga/sala/horário/status |
 | `situacao_academica` | HTML `Acesso.do?objetoCodigo=23305` | **validado**; números oficiais (carga, PMG, semestre) |
+| `notas` | HTML `Acesso.do?objetoCodigo=23302` | **validado**; notas AV1/AV2/AV3 do semestre EM ANDAMENTO (o histórico só tem período fechado) |
+| `avaliacoes` | HTML `Acesso.do?objetoCodigo=23304` | tela "Data das avaliações"; datas de prova AV1/AV2/AV3. HTML **reconstruído do texto** (não do dump cru); parser acha por cabeçalho |
+
+**ATUALIZAÇÃO 16/09 (posterior à redação original deste handoff):** as duas últimas
+etapas (`notas` e `avaliacoes`) foram adicionadas depois. **Data de prova AGORA EXISTE**
+— vem da tela "Data das avaliações" (`objetoCodigo=23304`), que não tinha sido raspada
+quando este documento foi escrito. Ver seção 11, card #47.
 
 **Ponto importante sobre horário:** a etapa `horario` (Mapa de Disciplinas) usa um
 formato que eu **inferi** do código que o Pedro forneceu, sem dump real — o fixture de

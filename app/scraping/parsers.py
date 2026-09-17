@@ -738,6 +738,7 @@ def linhas_avaliacoes(html: str, nr_matricula: int, ano: int) -> tuple[list[dict
 
     disciplinas: dict[str, dict] = {}
     avaliacoes: list[dict] = []
+    vistas: set = set()
     for linha in parser.linhas:
         turma = campo(linha, "disciplina")
         if not turma:
@@ -752,7 +753,7 @@ def linhas_avaliacoes(html: str, nr_matricula: int, ano: int) -> tuple[list[dict
             "nr_creditos_teoricos": None,
             "nr_creditos_praticos": None,
         })
-        avaliacoes.append({
+        prova = {
             "nr_matricula": nr_matricula,
             "cd_disciplina": cd_disciplina,
             "nr_turma": parse_inteiro(nr_turma),
@@ -760,7 +761,15 @@ def linhas_avaliacoes(html: str, nr_matricula: int, ano: int) -> tuple[list[dict
             "nr_sequencia": parse_inteiro(campo(linha, "seq")),
             "data_prova": _data_dia_mes(campo(linha, "data"), ano),
             "situacao": campo(linha, "sit"),
-        })
+        }
+        # descarta so a linha identica repetida; datas distintas para a mesma
+        # (prova, seq) sao legitimas e ficam
+        chave = (prova["cd_disciplina"], prova["nr_turma"], prova["tipo_prova"],
+                 prova["nr_sequencia"], prova["data_prova"])
+        if chave in vistas:
+            continue
+        vistas.add(chave)
+        avaliacoes.append(prova)
     return list(disciplinas.values()), avaliacoes
 
 def linhas_financeiro(bucket: dict | None, nr_matricula: int, id_pessoa: int) -> list[dict]:

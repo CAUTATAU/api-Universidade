@@ -261,12 +261,9 @@ class Avaliacao(Base):
     "Data das avaliacoes". A data pode ser nula (prova ainda sem data marcada)."""
 
     __tablename__ = "avaliacao"
-    __table_args__ = (
-        UniqueConstraint(
-            "nr_matricula", "cd_disciplina", "nr_turma", "tipo_prova", "nr_sequencia",
-            name="uq_avaliacao",
-        ),
-    )
+    # sem unique: o portal traz varias datas para o mesmo (prova, sequencia) - ex.:
+    # duas AV2 seq 1 em datas diferentes. O sync apaga tudo do aluno e reinsere,
+    # entao nao ha risco de acumular entre execucoes.
 
     id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
     nr_matricula: Mapped[int] = mapped_column(ForeignKey("aluno.nr_matricula"), nullable=False)
