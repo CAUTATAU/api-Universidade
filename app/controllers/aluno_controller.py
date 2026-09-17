@@ -8,6 +8,7 @@ from app.schemas.schemas import (
     AlunoOutput,
     AulaOutput,
     AvaliacaoOutput,
+    NotaEmCursoOutput,
     DesempenhoOutput,
     DisciplinaOutput,
     ErroOutput,
@@ -152,21 +153,34 @@ def horarios(db: Session = Depends(get_db), current_user: dict = Depends(get_cur
 
 
 @router.get(
+    "/notas",
+    response_model=List[NotaEmCursoOutput],
+    responses=ERRO_ALUNO,
+    summary="Notas parciais do semestre corrente",
+    description=(
+        "Notas AV1/AV2/AV3 do semestre em andamento (tela \"Notas\" do UnifOR). É a fonte "
+        "para \"como estou nesse semestre\": `/aluno/desempenho` traz o último período já "
+        "fechado, não o atual. Avaliação ainda não lançada vem nula."
+    ),
+)
+def notas(db: Session = Depends(get_db), current_user: dict = Depends(get_current_user)):
+    return aluno_service.get_notas_em_curso(db, int(current_user["sub"]))
+
+
+@router.get(
     "/calendario-avaliacoes",
     response_model=List[AvaliacaoOutput],
     responses=ERRO_ALUNO,
-    summary="Calendário de avaliações (sempre vazio)",
+    summary="Datas de prova do semestre corrente",
     description=(
-        "**Devolve sempre lista vazia.** Data de prova não aparece em nenhuma tela do UnifOR "
-        "que conseguimos raspar — no modelo fictício antigo esses valores eram sintéticos.\n\n"
-        "A rota existe para não quebrar quem já a chamava; se as datas passarem a existir em "
-        "alguma tela, ela volta a ter conteúdo sem mudar de contrato. Para horário de aula, "
-        "use `/aluno/horarios`."
+        "Datas de AV1/AV2/AV3 do semestre em andamento (tela \"Data das avaliações\"), "
+        "ordenadas por data: as futuras primeiro (campo `futura=true`), depois as já "
+        "realizadas, e por último as sem data marcada (`data_prova` nula). Para \"minhas "
+        "próximas provas\", filtre `futura=true`; se nenhuma for futura, não há prova marcada."
     ),
 )
 def calendario_avaliacoes(db: Session = Depends(get_db), current_user: dict = Depends(get_current_user)):
-    aluno_service.get_perfil(db, int(current_user["sub"]))  # valida aluno e token
-    return []
+    return aluno_service.get_avaliacoes(db, int(current_user["sub"]))
 
 
 @router.get(

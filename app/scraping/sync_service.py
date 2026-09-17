@@ -30,6 +30,8 @@ from app.models.models import (
     FrequenciaMensal,
     GradeCurricular,
     SincronizacaoLog,
+    Avaliacao,
+    NotaEmCurso,
     SituacaoAcademica,
 )
 from app.scraping import unifor_client
@@ -37,6 +39,8 @@ from app.scraping.parsers import (
     aulas_de_disciplinas_em_curso,
     dados_aluno,
     dados_situacao_academica,
+    linhas_avaliacoes,
+    linhas_notas,
     linhas_aulas,
     linhas_disciplinas_em_curso,
     linhas_financeiro,
@@ -48,7 +52,7 @@ from app.scraping.parsers import (
 logger = logging.getLogger(__name__)
 
 TIPOS = ("financeiro", "historico", "fluxograma", "frequencia", "horario",
-         "disciplinas_em_curso", "situacao_academica")
+         "disciplinas_em_curso", "situacao_academica", "notas", "avaliacoes")
 
 # situacoes do extrato financeiro: 1 = Aberto, 3 = Baixado (pago)
 _SITUACOES_EXTRATO = (1, 3)
@@ -249,6 +253,31 @@ def sincronizar_disciplinas_em_curso(db: Session, sessao, aluno: Aluno) -> int:
     return len(matriculas)
 
 
+def sincronizar_notas(db: Session, sessao, aluno: Aluno) -> int:
+    """Notas parciais do semestre corrente (AV1/AV2/AV3), da tela "Notas"."""
+    html = unifor_client.get_notas(sessao)
+    disciplinas, notas = linhas_notas(html, aluno.nr_matricula)
+    _upsert_disciplinas(db, disciplinas)
+    db.flush()
+    db.query(NotaEmCurso).filter(NotaEmCurso.nr_matricula == aluno.nr_matricula).delete()
+    for linha in notas:
+        db.add(NotaEmCurso(**linha))
+    return len(notas)
+
+
+def sincronizar_avaliacoes(db: Session, sessao, aluno: Aluno, ano: int | None = None) -> int:
+    """Datas de prova do semestre corrente. A tela nao traz o ano; injetamos o corrente."""
+    ano = ano or datetime.now(timezone.utc).year
+    html = unifor_client.get_data_avaliacoes(sessao)
+    disciplinas, avaliacoes = linhas_avaliacoes(html, aluno.nr_matricula, ano)
+    _upsert_disciplinas(db, disciplinas)
+    db.flush()
+    db.query(Avaliacao).filter(Avaliacao.nr_matricula == aluno.nr_matricula).delete()
+    for linha in avaliacoes:
+        db.add(Avaliacao(**linha))
+    return len(avaliacoes)
+
+
 def sincronizar_situacao_academica(db: Session, sessao, aluno: Aluno) -> int:
     """Numeros oficiais do curso (carga obtida, exigida, PMG, semestre)."""
     html = unifor_client.get_situacao_academica(sessao)
@@ -293,6 +322,8 @@ def sincronizar_aluno(db: Session, sessao, aluno: Aluno, ano: int | None = None)
         "horario": lambda: sincronizar_horario(db, sessao, aluno),
         "disciplinas_em_curso": lambda: sincronizar_disciplinas_em_curso(db, sessao, aluno),
         "situacao_academica": lambda: sincronizar_situacao_academica(db, sessao, aluno),
+        "notas": lambda: sincronizar_notas(db, sessao, aluno),
+        "avaliacoes": lambda: sincronizar_avaliacoes(db, sessao, aluno),
     }
 
     _limpar_log_antigo(db, aluno.nr_matricula)

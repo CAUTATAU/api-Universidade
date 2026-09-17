@@ -17,7 +17,9 @@ from app.core.errors import ApiError
 from app.models.models import (
     Aluno,
     AulaHorario,
+    Avaliacao,
     Desempenho,
+    NotaEmCurso,
     Disciplina,
     DisciplinaEmCurso,
     FrequenciaMensal,
@@ -28,6 +30,8 @@ from app.models.models import (
 from app.schemas.schemas import (
     AlunoOutput,
     AulaOutput,
+    AvaliacaoOutput,
+    NotaEmCursoOutput,
     DesempenhoOutput,
     DisciplinaOutput,
     FrequenciaDisciplinaOutput,
@@ -460,6 +464,74 @@ def get_horarios(db: Session, nr_matricula: int) -> list[AulaOutput]:
         )
         for aula, disciplina in aulas
     ]
+
+
+def get_notas_em_curso(db: Session, nr_matricula: int) -> list[NotaEmCursoOutput]:
+    """Notas parciais (AV1/AV2/AV3) do semestre em andamento.
+
+    Vem da tela "Notas" - o Historico (/aluno/desempenho) so tem nota de periodo
+    ja fechado, entao esta e a fonte para "como estou nesse semestre".
+    """
+    _get_aluno(db, nr_matricula)
+    linhas = db.execute(
+        select(NotaEmCurso, Disciplina)
+        .join(Disciplina, Disciplina.cd_disciplina == NotaEmCurso.cd_disciplina)
+        .where(NotaEmCurso.nr_matricula == nr_matricula)
+        .order_by(NotaEmCurso.cd_disciplina)
+    ).all()
+    return [
+        NotaEmCursoOutput(
+            cd_disciplina=nota.cd_disciplina,
+            nm_disciplina=disciplina.nm_disciplina,
+            codigo=nota.cd_disciplina,
+            disciplina=disciplina.nm_disciplina,
+            nr_turma=nota.nr_turma,
+            nota_av1=float(nota.nota_av1) if nota.nota_av1 is not None else None,
+            nota_av2=float(nota.nota_av2) if nota.nota_av2 is not None else None,
+            nota_av3=float(nota.nota_av3) if nota.nota_av3 is not None else None,
+        )
+        for nota, disciplina in linhas
+    ]
+
+
+def get_avaliacoes(db: Session, nr_matricula: int) -> list[AvaliacaoOutput]:
+    """Datas de prova do semestre corrente, ordenadas por data.
+
+    Provas com data (hoje ou futuro) vem primeiro, em ordem; depois as ja
+    passadas; por ultimo as sem data marcada. O campo `futura` marca as que
+    ainda vao acontecer, para "minhas proximas provas".
+    """
+    from datetime import date as _date
+    _get_aluno(db, nr_matricula)
+    hoje = _date.today()
+    linhas = db.execute(
+        select(Avaliacao, Disciplina)
+        .join(Disciplina, Disciplina.cd_disciplina == Avaliacao.cd_disciplina)
+        .where(Avaliacao.nr_matricula == nr_matricula)
+    ).all()
+
+    def chave_ordem(par):
+        av, _ = par
+        if av.data_prova is None:
+            return (2, _date.max)          # sem data por ultimo
+        if av.data_prova >= hoje:
+            return (0, av.data_prova)      # futuras primeiro, em ordem
+        return (1, av.data_prova)          # passadas depois
+
+    saida = []
+    for av, disciplina in sorted(linhas, key=chave_ordem):
+        saida.append(AvaliacaoOutput(
+            cd_disciplina=av.cd_disciplina,
+            nm_disciplina=disciplina.nm_disciplina,
+            codigo=av.cd_disciplina,
+            disciplina=disciplina.nm_disciplina,
+            tipo_prova=av.tipo_prova,
+            nr_sequencia=av.nr_sequencia,
+            data_prova=av.data_prova,
+            futura=av.data_prova is not None and av.data_prova >= hoje,
+            situacao=av.situacao,
+        ))
+    return saida
 
 
 def get_situacao_academica(db: Session, nr_matricula: int) -> SituacaoAcademicaOutput:

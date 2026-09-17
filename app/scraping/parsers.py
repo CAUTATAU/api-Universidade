@@ -650,6 +650,119 @@ def dados_situacao_academica(html: str) -> dict:
     return dados
 
 
+
+# --- Notas do semestre corrente (tela "Notas", HTML) ---
+
+def linhas_notas(html: str, nr_matricula: int) -> tuple[list[dict], list[dict]]:
+    """Devolve (disciplinas, notas) da tela "Notas".
+
+    A nota parcial do semestre em andamento so existe aqui: o Historico so
+    recebe nota quando o periodo fecha. Colunas: Cod, Tur, Nome, AV1, AV2, AV3.
+    Celula vazia = avaliacao ainda nao lancada.
+    """
+    parser = _TabelaHTML({"cod", "tur", "nome", "av1"})
+    parser.feed(html or "")
+    if not parser.cabecalho:
+        return [], []
+
+    indice = {nome: i for i, nome in enumerate(parser.cabecalho)}
+
+    def campo(linha, nome):
+        pos = indice.get(nome)
+        return _texto(linha[pos]) if pos is not None and pos < len(linha) else None
+
+    disciplinas: dict[str, dict] = {}
+    notas: list[dict] = []
+    for linha in parser.linhas:
+        cd = campo(linha, "cod")
+        if not cd:
+            continue
+        nm = campo(linha, "nome")
+        disciplinas.setdefault(cd, {
+            "cd_disciplina": cd,
+            "nm_disciplina": nm or cd,
+            "carga_horaria": None,
+            "nr_creditos_teoricos": None,
+            "nr_creditos_praticos": None,
+        })
+        notas.append({
+            "nr_matricula": nr_matricula,
+            "cd_disciplina": cd,
+            "nr_turma": parse_inteiro(campo(linha, "tur")),
+            "nota_av1": parse_nota(campo(linha, "av1")),
+            "nota_av2": parse_nota(campo(linha, "av2")),
+            "nota_av3": parse_nota(campo(linha, "av3")),
+        })
+    return list(disciplinas.values()), notas
+
+
+# --- Datas de prova (tela "Data das avaliacoes", HTML) ---
+
+def _data_dia_mes(valor: str | None, ano: int) -> date | None:
+    """"07/12" + ano -> date. Sem ano na tela, entao quem chama injeta o ano."""
+    texto = _texto(valor)
+    if not texto:
+        return None
+    m = re.fullmatch(r"(\d{1,2})/(\d{1,2})", texto)
+    if not m:
+        return None
+    dia, mes = int(m.group(1)), int(m.group(2))
+    try:
+        return date(ano, mes, dia)
+    except ValueError:
+        return None
+
+
+def linhas_avaliacoes(html: str, nr_matricula: int, ano: int) -> tuple[list[dict], list[dict]]:
+    """Devolve (disciplinas, avaliacoes) da tela "Data das avaliacoes".
+
+    Uma linha por prova (AV1/AV2/AV3, com sequencia). A data vem como "dd/mm"
+    sem ano - o ano corrente e injetado por quem chama. Linha sem data e uma
+    prova ainda sem data marcada (situacao PRO/CRS).
+    """
+    parser = _TabelaHTML({"disciplina", "prova", "data"})
+    parser.feed(html or "")
+    if not parser.cabecalho:
+        return [], []
+
+    indice = {nome: i for i, nome in enumerate(parser.cabecalho)}
+
+    def campo(linha, *nomes):
+        for nome in nomes:
+            pos = indice.get(nome)
+            if pos is not None and pos < len(linha):
+                v = _texto(linha[pos])
+                if v is not None:
+                    return v
+        return None
+
+    disciplinas: dict[str, dict] = {}
+    avaliacoes: list[dict] = []
+    for linha in parser.linhas:
+        turma = campo(linha, "disciplina")
+        if not turma:
+            continue
+        cd_disciplina, _, nr_turma = turma.partition("-")
+        cd_disciplina = cd_disciplina.strip()
+        nome = campo(linha, "descricao", "descrição")
+        disciplinas.setdefault(cd_disciplina, {
+            "cd_disciplina": cd_disciplina,
+            "nm_disciplina": nome or cd_disciplina,
+            "carga_horaria": None,
+            "nr_creditos_teoricos": None,
+            "nr_creditos_praticos": None,
+        })
+        avaliacoes.append({
+            "nr_matricula": nr_matricula,
+            "cd_disciplina": cd_disciplina,
+            "nr_turma": parse_inteiro(nr_turma),
+            "tipo_prova": campo(linha, "prova"),
+            "nr_sequencia": parse_inteiro(campo(linha, "seq")),
+            "data_prova": _data_dia_mes(campo(linha, "data"), ano),
+            "situacao": campo(linha, "sit"),
+        })
+    return list(disciplinas.values()), avaliacoes
+
 def linhas_financeiro(bucket: dict | None, nr_matricula: int, id_pessoa: int) -> list[dict]:
     """Linhas da tabela `financeiro` a partir de um bucket do extrato.
 

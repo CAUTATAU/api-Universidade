@@ -175,14 +175,28 @@ class FrequenciaDisciplinaOutput(BaseModel):
 
 
 class AvaliacaoOutput(BaseModel):
-    """Calendario de provas. O UnifOR nao expoe data de prova em nenhuma tela
-    raspada, entao a rota existe para compatibilidade e devolve lista vazia."""
-    disciplina: str
-    codigo: str
-    tipo_avaliacao: Optional[str] = None
-    data_prova_av1: Optional[date] = None
-    data_prova_av2: Optional[date] = None
-    data_prova_av3: Optional[date] = None
+    """Uma prova do semestre corrente (tela "Data das avaliacoes")."""
+    cd_disciplina: str
+    nm_disciplina: str
+    codigo: str = Field(..., description="Espelha cd_disciplina (compatibilidade)")
+    disciplina: str = Field(..., description="Espelha nm_disciplina (compatibilidade)")
+    tipo_prova: Optional[str] = Field(None, examples=["AV2"], description="AV1, AV2 ou AV3")
+    nr_sequencia: Optional[int] = Field(None, examples=[1])
+    data_prova: Optional[date] = Field(None, description="Nula = prova ainda sem data marcada")
+    futura: bool = Field(False, description="Data hoje ou no futuro")
+    situacao: Optional[str] = Field(None, examples=["CRS"], description="CRS=cursando, PRO=vai p/ final ou nota unica")
+
+
+class NotaEmCursoOutput(BaseModel):
+    """Notas parciais do semestre em andamento (tela "Notas")."""
+    cd_disciplina: str
+    nm_disciplina: str
+    codigo: str = Field(..., description="Espelha cd_disciplina (compatibilidade)")
+    disciplina: str = Field(..., description="Espelha nm_disciplina (compatibilidade)")
+    nr_turma: Optional[int] = None
+    nota_av1: Optional[float] = None
+    nota_av2: Optional[float] = None
+    nota_av3: Optional[float] = None
 
 
 # --- HORARIO DE AULA ---

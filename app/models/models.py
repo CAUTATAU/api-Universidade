@@ -232,6 +232,55 @@ class Financeiro(Base):
         return self.situacao == "Aberto"
 
 
+class NotaEmCurso(Base):
+    """Notas parciais (AV1/AV2/AV3) do semestre em andamento, da tela "Notas".
+
+    E a unica fonte da nota do semestre corrente: o Historico (desempenho) so
+    recebe nota quando o periodo fecha. Substituida inteira a cada sync.
+    """
+
+    __tablename__ = "nota_em_curso"
+    __table_args__ = (
+        UniqueConstraint("nr_matricula", "cd_disciplina", "nr_turma", name="uq_nota_em_curso"),
+    )
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
+    nr_matricula: Mapped[int] = mapped_column(ForeignKey("aluno.nr_matricula"), nullable=False)
+    cd_disciplina: Mapped[str] = mapped_column(ForeignKey("disciplina.cd_disciplina"), nullable=False)
+    nr_turma: Mapped[int | None] = mapped_column(Integer)
+    nota_av1: Mapped[Decimal | None] = mapped_column(Numeric(4, 2))
+    nota_av2: Mapped[Decimal | None] = mapped_column(Numeric(4, 2))
+    nota_av3: Mapped[Decimal | None] = mapped_column(Numeric(4, 2))
+
+    aluno: Mapped["Aluno"] = relationship()
+    disciplina: Mapped["Disciplina"] = relationship()
+
+
+class Avaliacao(Base):
+    """Uma prova (AV1/AV2/AV3, com sequencia) do semestre corrente, da tela
+    "Data das avaliacoes". A data pode ser nula (prova ainda sem data marcada)."""
+
+    __tablename__ = "avaliacao"
+    __table_args__ = (
+        UniqueConstraint(
+            "nr_matricula", "cd_disciplina", "nr_turma", "tipo_prova", "nr_sequencia",
+            name="uq_avaliacao",
+        ),
+    )
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
+    nr_matricula: Mapped[int] = mapped_column(ForeignKey("aluno.nr_matricula"), nullable=False)
+    cd_disciplina: Mapped[str] = mapped_column(ForeignKey("disciplina.cd_disciplina"), nullable=False)
+    nr_turma: Mapped[int | None] = mapped_column(Integer)
+    tipo_prova: Mapped[str | None] = mapped_column(String(5))     # AV1 / AV2 / AV3
+    nr_sequencia: Mapped[int | None] = mapped_column(Integer)
+    data_prova: Mapped[date | None] = mapped_column(Date)
+    situacao: Mapped[str | None] = mapped_column(String(5))       # PRO / CRS / vazio
+
+    aluno: Mapped["Aluno"] = relationship()
+    disciplina: Mapped["Disciplina"] = relationship()
+
+
 class SituacaoAcademica(Base):
     """Numeros oficiais do curso, da tela "Situacao academica" do UnifOR.
 

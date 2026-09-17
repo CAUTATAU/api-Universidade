@@ -286,6 +286,8 @@ def get_inicio_fim_horarios(session: requests.Session) -> list[dict]:
 
 DISCIPLINAS_EM_CURSO_URL = "https://uol.unifor.br/oul/Acesso.do?method=parse&objetoCodigo=23308"
 SITUACAO_ACADEMICA_URL = "https://uol.unifor.br/oul/Acesso.do?method=parse&objetoCodigo=23305"
+NOTAS_URL = "https://uol.unifor.br/oul/Acesso.do?method=parse&objetoCodigo=23302"
+DATA_AVALIACOES_URL = "https://uol.unifor.br/oul/Acesso.do?method=parse&objetoCodigo=23304"
 
 
 def get_disciplinas_em_curso(session: requests.Session) -> str:
@@ -296,6 +298,34 @@ def get_disciplinas_em_curso(session: requests.Session) -> str:
     """
     resp = session.get(
         DISCIPLINAS_EM_CURSO_URL,
+        headers={**COMMON_HEADERS, "Referer": "https://uol.unifor.br/"},
+        timeout=DEFAULT_TIMEOUT,
+    )
+    resp.raise_for_status()
+    resp.encoding = "windows-1252"
+    return resp.text
+
+
+def get_notas(session: requests.Session) -> str:
+    """HTML da tela "Notas": AV1/AV2/AV3 do semestre CORRENTE.
+
+    E a unica fonte da nota parcial do semestre em andamento - o Historico so
+    recebe nota quando o periodo fecha.
+    """
+    resp = session.get(
+        NOTAS_URL,
+        headers={**COMMON_HEADERS, "Referer": "https://uol.unifor.br/"},
+        timeout=DEFAULT_TIMEOUT,
+    )
+    resp.raise_for_status()
+    resp.encoding = "windows-1252"
+    return resp.text
+
+
+def get_data_avaliacoes(session: requests.Session) -> str:
+    """HTML da tela "Data das avaliacoes": datas de prova do semestre corrente."""
+    resp = session.get(
+        DATA_AVALIACOES_URL,
         headers={**COMMON_HEADERS, "Referer": "https://uol.unifor.br/"},
         timeout=DEFAULT_TIMEOUT,
     )
