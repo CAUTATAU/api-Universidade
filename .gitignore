@@ -236,3 +236,5 @@ disciplinas_em_curso.html
 situacao_academica.html
 notas_em_curso.html
 data_avaliacoes.html
+tests/__pycache__/
+.pytest_cache/
