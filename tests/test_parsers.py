@@ -40,6 +40,32 @@ def test_historico_disciplina_aninhada():
     assert desemp[0]["st_historico"] == "APR"
 
 
+def test_fluxograma_concluidas_e_aproveitamento():
+    payload = [
+        # cursada normal
+        {"cdDisciplina": "T100", "nmDisciplina": "A", "tpDisciplina": "1",
+         "flVerificaCursada": "s", "vlCargaHoraria": "72"},
+        # aproveitada de outro curso: cursada, com carga aproveitada
+        {"cdDisciplina": "T200", "nmDisciplina": "B", "tpDisciplina": "1",
+         "flVerificaCursada": "s", "vlCargaHoraria": "72", "vlCargaHorariaAproveitada": "72"},
+        # ainda nao cursada
+        {"cdDisciplina": "T300", "nmDisciplina": "C", "tpDisciplina": "1",
+         "flVerificaCursada": "n"},
+    ]
+    _, grade, concluidas = P.linhas_fluxograma(payload, "10", "7", nr_matricula=9999999)
+    assert len(grade) == 3                     # a grade traz todas
+    feitas = {c["cd_disciplina"]: c for c in concluidas}
+    assert set(feitas) == {"T100", "T200"}     # so as flVerificaCursada='s'
+    assert feitas["T200"]["aproveitada"] is True
+    assert feitas["T100"]["aproveitada"] is False
+
+
+def test_fluxograma_sem_matricula_nao_gera_concluidas():
+    payload = [{"cdDisciplina": "T100", "tpDisciplina": "1", "flVerificaCursada": "s"}]
+    _, _, concluidas = P.linhas_fluxograma(payload, "10", "7")
+    assert concluidas == []
+
+
 def test_frequencia_soma_turmas():
     payload = [{
         "cdDisciplina": "T111", "nmDisciplina": "X",

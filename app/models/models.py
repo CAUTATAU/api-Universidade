@@ -173,6 +173,29 @@ class DisciplinaEmCurso(Base):
     disciplina: Mapped["Disciplina"] = relationship()
 
 
+class DisciplinaConcluida(Base):
+    """Disciplina que o fluxograma do aluno marca como cursada (flVerificaCursada='s').
+
+    E POR ALUNO - o fluxograma e pessoal, diferente da grade_curricular (por
+    curso). Captura o que o historico (st_historico='APR') nao ve: aproveitamento
+    de disciplina de OUTRO curso, que entra no fluxograma como concluida mas com
+    codigo/curso que nao casa com o desempenho do curso atual.
+    """
+
+    __tablename__ = "disciplina_concluida"
+    __table_args__ = (
+        UniqueConstraint("nr_matricula", "cd_disciplina", name="uq_disciplina_concluida"),
+    )
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
+    nr_matricula: Mapped[int] = mapped_column(ForeignKey("aluno.nr_matricula"), nullable=False)
+    cd_disciplina: Mapped[str] = mapped_column(ForeignKey("disciplina.cd_disciplina"), nullable=False)
+    aproveitada: Mapped[bool] = mapped_column(Boolean, default=False)   # aproveitamento (carga/creditos aproveitados)
+
+    aluno: Mapped["Aluno"] = relationship()
+    disciplina: Mapped["Disciplina"] = relationship()
+
+
 class AulaHorario(Base):
     """Uma aula na grade semanal: disciplina/turma num dia e slot de horario.
 

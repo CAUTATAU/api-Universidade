@@ -4,8 +4,8 @@ from datetime import date
 import pytest
 
 from app.models.models import (
-    Avaliacao, Desempenho, Disciplina, DisciplinaEmCurso, Financeiro,
-    FrequenciaMensal, NotaEmCurso, SituacaoAcademica,
+    Avaliacao, Desempenho, Disciplina, DisciplinaConcluida, DisciplinaEmCurso,
+    Financeiro, FrequenciaMensal, NotaEmCurso, SituacaoAcademica,
 )
 from tests.conftest import MATRICULA
 
@@ -100,12 +100,14 @@ def test_situacao_academica_oficial(client, auth, aluno, db_session):
         nr_matricula=MATRICULA, carga_horaria_obtida=2700, carga_horaria_minima_exigida=3204,
         carga_horaria_total=3204, carga_horaria_cursando=504, semestre_aluno=8,
         performance_media_global=7.95))
-    # grade: 3 obrigatorias - uma aprovada, uma em curso agora, uma nem comecada
-    for cd in ("Z1", "Z2", "Z3"):
+    # grade: 4 obrigatorias - Z1 aprovada (historico), Z4 aproveitada (fluxograma,
+    # SEM APR no historico), Z2 em curso agora, Z3 nem comecada
+    for cd in ("Z1", "Z2", "Z3", "Z4"):
         db_session.add(Disciplina(cd_disciplina=cd, nm_disciplina=cd))
         db_session.add(GradeCurricular(cd_curso="10", cd_habilitacao="7", cd_disciplina=cd, tp_disciplina=1))
     db_session.add(Desempenho(nr_matricula=MATRICULA, cd_disciplina="Z1", cd_periodo=252,
                               ds_periodo="2025.2", nota_final=8, media=8, st_historico="APR"))
+    db_session.add(DisciplinaConcluida(nr_matricula=MATRICULA, cd_disciplina="Z4", aproveitada=True))
     db_session.add(DisciplinaEmCurso(nr_matricula=MATRICULA, cd_disciplina="Z2", nr_turma=1,
                                      st_matricula="NOR"))
     db_session.commit()
@@ -115,9 +117,9 @@ def test_situacao_academica_oficial(client, auth, aluno, db_session):
     assert s["fonte"] == "unifor"
     assert s["carga_horaria_obrigatoria_obtida"] == 2700
     assert s["performance_media_global"] == 7.95
-    # Z2 esta em curso -> nao entra em "pendentes"; so Z3 falta comecar
-    assert s["disciplinas_obrigatorias_total"] == 3
-    assert s["disciplinas_obrigatorias_aprovadas"] == 1
+    # Z1 (historico) + Z4 (aproveitada) contam como feitas; Z2 em curso; so Z3 pendente
+    assert s["disciplinas_obrigatorias_total"] == 4
+    assert s["disciplinas_obrigatorias_aprovadas"] == 2
     assert s["disciplinas_obrigatorias_cursando"] == 1
     assert s["disciplinas_pendentes"] == 1
 

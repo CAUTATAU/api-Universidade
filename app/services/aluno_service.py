@@ -21,6 +21,7 @@ from app.models.models import (
     Desempenho,
     NotaEmCurso,
     Disciplina,
+    DisciplinaConcluida,
     DisciplinaEmCurso,
     FrequenciaMensal,
     GradeCurricular,
@@ -564,14 +565,24 @@ def get_situacao_academica(db: Session, nr_matricula: int) -> SituacaoAcademicaO
             "Grade curricular ainda não sincronizada para este aluno",
         )
 
-    aprovadas = {
+    aprovadas_hist = {
         d.cd_disciplina
         for d in _desempenhos(db, nr_matricula)
         if d.st_historico == "APR"
     }
+    # o fluxograma marca como cursada tudo que o aluno cumpriu, INCLUSIVE
+    # aproveitamento de outro curso - que o historico (APR) nao mostra
+    concluidas_fluxo = {
+        cd for (cd,) in db.execute(
+            select(DisciplinaConcluida.cd_disciplina).where(
+                DisciplinaConcluida.nr_matricula == nr_matricula)
+        ).all()
+    }
+    # "feitas" = concluidas por qualquer fonte (historico OU fluxograma/aproveitamento)
+    feitas = aprovadas_hist | concluidas_fluxo
 
     # disciplinas do semestre corrente que estao ativas (nao retiradas/trancadas):
-    # nao sao "aprovadas" ainda, mas tambem nao sao "pendentes" - o aluno ja esta cursando
+    # nao sao "feitas" ainda, mas tambem nao sao "pendentes" - o aluno ja esta cursando
     em_curso = {
         cd for (cd,) in db.execute(
             select(DisciplinaEmCurso.cd_disciplina).where(
@@ -587,7 +598,7 @@ def get_situacao_academica(db: Session, nr_matricula: int) -> SituacaoAcademicaO
 
     for item, disciplina in grade:
         carga = disciplina.carga_horaria
-        cursada = disciplina.cd_disciplina in aprovadas
+        cursada = disciplina.cd_disciplina in feitas
         cursando_agora = not cursada and disciplina.cd_disciplina in em_curso
 
         if item.tp_disciplina == 1:
@@ -604,12 +615,12 @@ def get_situacao_academica(db: Session, nr_matricula: int) -> SituacaoAcademicaO
         elif cursada:
             optativa_obtida += carga or 0
 
-    # "faltam" = obrigatorias que nao foram aprovadas E nao estao sendo cursadas agora
+    # "faltam" = obrigatorias que nao foram feitas E nao estao sendo cursadas agora
     pendentes = obrig_total - obrig_aprovadas - obrig_cursando
     # so publica a carga exigida se ela for conhecida para todas as obrigatorias
     exigida = None if carga_desconhecida else obrig_obtida + sum(
         (d.carga_horaria or 0) for i, d in grade
-        if i.tp_disciplina == 1 and d.cd_disciplina not in aprovadas
+        if i.tp_disciplina == 1 and d.cd_disciplina not in feitas
     )
     progresso = round(obrig_aprovadas / obrig_total * 100, 1) if obrig_total else None
 
@@ -637,7 +648,7 @@ def get_situacao_academica(db: Session, nr_matricula: int) -> SituacaoAcademicaO
             disciplinas_obrigatorias_total=obrig_total,
             disciplinas_obrigatorias_aprovadas=obrig_aprovadas,
             disciplinas_obrigatorias_cursando=obrig_cursando,
-            disciplinas_aprovadas=len(aprovadas),
+            disciplinas_aprovadas=len(feitas),
             disciplinas_pendentes=pendentes,
         )
 
@@ -652,7 +663,7 @@ def get_situacao_academica(db: Session, nr_matricula: int) -> SituacaoAcademicaO
         disciplinas_obrigatorias_total=obrig_total,
         disciplinas_obrigatorias_aprovadas=obrig_aprovadas,
         disciplinas_obrigatorias_cursando=obrig_cursando,
-        disciplinas_aprovadas=len(aprovadas),
+        disciplinas_aprovadas=len(feitas),
         disciplinas_pendentes=pendentes,
     )
 

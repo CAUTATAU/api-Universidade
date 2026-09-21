@@ -234,15 +234,22 @@ def linhas_historico(payload: list[dict], nr_matricula: int) -> tuple[list[dict]
     return list(disciplinas.values()), desempenhos
 
 
-def linhas_fluxograma(payload: list[dict], cd_curso: str, cd_habilitacao: str) -> tuple[list[dict], list[dict]]:
-    """Devolve (disciplinas, grade_curricular) a partir do Fluxograma.
+def linhas_fluxograma(
+    payload: list[dict], cd_curso: str, cd_habilitacao: str, nr_matricula: int | None = None
+) -> tuple[list[dict], list[dict], list[dict]]:
+    """Devolve (disciplinas, grade_curricular, concluidas) a partir do Fluxograma.
 
     O Fluxograma e o curriculo do curso: toda disciplina prevista, com o
     semestre sugerido (`semestre`/`dsSemestre`) e o tipo (1=obrigatoria,
     3=optativa). Optativa vem com `semestre` nulo.
+
+    `flVerificaCursada`='s' marca o que o ALUNO ja cumpriu - inclui aproveitamento
+    de outro curso, que o historico nao mostra como APR. Isso vira `concluidas`
+    (por aluno), so preenchido quando `nr_matricula` e informado.
     """
     disciplinas: dict[str, dict] = {}
     grade: dict[str, dict] = {}
+    concluidas: dict[str, dict] = {}
 
     for item in payload or []:
         cd_disciplina = _texto(item.get("cdDisciplina"))
@@ -266,7 +273,16 @@ def linhas_fluxograma(payload: list[dict], cd_curso: str, cd_habilitacao: str) -
             "tp_disciplina": parse_inteiro(item.get("tpDisciplina")),
         }
 
-    return list(disciplinas.values()), list(grade.values())
+        if nr_matricula is not None and _texto(item.get("flVerificaCursada")) == "s":
+            ch_aprov = parse_inteiro(item.get("vlCargaHorariaAproveitada")) or 0
+            cred_aprov = parse_inteiro(item.get("nrCreditosAproveitados")) or 0
+            concluidas[cd_disciplina] = {
+                "nr_matricula": nr_matricula,
+                "cd_disciplina": cd_disciplina,
+                "aproveitada": bool(ch_aprov or cred_aprov),
+            }
+
+    return list(disciplinas.values()), list(grade.values()), list(concluidas.values())
 
 
 def linhas_frequencia(payload: list[dict], nr_matricula: int, ano: int) -> tuple[list[dict], list[dict]]:

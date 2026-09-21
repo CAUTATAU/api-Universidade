@@ -25,6 +25,7 @@ from app.models.models import (
     AulaHorario,
     Desempenho,
     Disciplina,
+    DisciplinaConcluida,
     DisciplinaEmCurso,
     Financeiro,
     FrequenciaMensal,
@@ -158,7 +159,8 @@ def sincronizar_fluxograma(db: Session, sessao, aluno: Aluno) -> int:
     payload = unifor_client.get_fluxograma(
         sessao, str(aluno.nr_matricula), cd_curso=cd_curso, cd_habilitacao=cd_habilitacao
     )
-    disciplinas, grade = linhas_fluxograma(payload, cd_curso, cd_habilitacao)
+    disciplinas, grade, concluidas = linhas_fluxograma(
+        payload, cd_curso, cd_habilitacao, aluno.nr_matricula)
     _upsert_disciplinas(db, disciplinas)
     db.flush()
 
@@ -169,6 +171,12 @@ def sincronizar_fluxograma(db: Session, sessao, aluno: Aluno) -> int:
             "cd_disciplina": linha.pop("cd_disciplina"),
         }
         _upsert(db, GradeCurricular, chave, linha)
+
+    # concluidas do aluno (inclui aproveitamento) - por aluno, delete-all-then-insert
+    db.query(DisciplinaConcluida).filter(
+        DisciplinaConcluida.nr_matricula == aluno.nr_matricula).delete()
+    for linha in concluidas:
+        db.add(DisciplinaConcluida(**linha))
 
     # guarda o curso/habilitacao efetivamente usados
     aluno.cd_curso = cd_curso
