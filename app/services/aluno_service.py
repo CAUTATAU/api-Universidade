@@ -570,19 +570,33 @@ def get_situacao_academica(db: Session, nr_matricula: int) -> SituacaoAcademicaO
         if d.st_historico == "APR"
     }
 
+    # disciplinas do semestre corrente que estao ativas (nao retiradas/trancadas):
+    # nao sao "aprovadas" ainda, mas tambem nao sao "pendentes" - o aluno ja esta cursando
+    em_curso = {
+        cd for (cd,) in db.execute(
+            select(DisciplinaEmCurso.cd_disciplina).where(
+                DisciplinaEmCurso.nr_matricula == nr_matricula,
+                func.coalesce(DisciplinaEmCurso.st_matricula, "NOR").notin_(("RET", "TRC")),
+            )
+        ).all()
+    }
+
     obrig_obtida = optativa_obtida = 0
-    obrig_total = obrig_aprovadas = 0
+    obrig_total = obrig_aprovadas = obrig_cursando = 0
     carga_desconhecida = False
 
     for item, disciplina in grade:
         carga = disciplina.carga_horaria
         cursada = disciplina.cd_disciplina in aprovadas
+        cursando_agora = not cursada and disciplina.cd_disciplina in em_curso
 
         if item.tp_disciplina == 1:
             obrig_total += 1
             if cursada:
                 obrig_aprovadas += 1
                 obrig_obtida += carga or 0
+            elif cursando_agora:
+                obrig_cursando += 1
             elif carga is None:
                 # o fluxograma so preenche carga horaria de disciplina ja cursada;
                 # sem ela nao da para somar o total exigido do curso
@@ -590,7 +604,8 @@ def get_situacao_academica(db: Session, nr_matricula: int) -> SituacaoAcademicaO
         elif cursada:
             optativa_obtida += carga or 0
 
-    pendentes = obrig_total - obrig_aprovadas
+    # "faltam" = obrigatorias que nao foram aprovadas E nao estao sendo cursadas agora
+    pendentes = obrig_total - obrig_aprovadas - obrig_cursando
     # so publica a carga exigida se ela for conhecida para todas as obrigatorias
     exigida = None if carga_desconhecida else obrig_obtida + sum(
         (d.carga_horaria or 0) for i, d in grade
@@ -621,6 +636,7 @@ def get_situacao_academica(db: Session, nr_matricula: int) -> SituacaoAcademicaO
             fonte="unifor",
             disciplinas_obrigatorias_total=obrig_total,
             disciplinas_obrigatorias_aprovadas=obrig_aprovadas,
+            disciplinas_obrigatorias_cursando=obrig_cursando,
             disciplinas_aprovadas=len(aprovadas),
             disciplinas_pendentes=pendentes,
         )
@@ -635,6 +651,7 @@ def get_situacao_academica(db: Session, nr_matricula: int) -> SituacaoAcademicaO
         fonte="calculado",
         disciplinas_obrigatorias_total=obrig_total,
         disciplinas_obrigatorias_aprovadas=obrig_aprovadas,
+        disciplinas_obrigatorias_cursando=obrig_cursando,
         disciplinas_aprovadas=len(aprovadas),
         disciplinas_pendentes=pendentes,
     )

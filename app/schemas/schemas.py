@@ -254,8 +254,13 @@ class SituacaoAcademicaOutput(BaseModel):
         description="`unifor` = números oficiais da tela; `calculado` = derivado da grade (aproximação)")
     disciplinas_obrigatorias_total: int = Field(..., description="Obrigatórias previstas no currículo")
     disciplinas_obrigatorias_aprovadas: int
+    disciplinas_obrigatorias_cursando: int = Field(
+        0, description="Obrigatórias que o aluno está cursando agora (semestre corrente, "
+                       "matrícula ativa) — já iniciadas, ainda sem nota final")
     disciplinas_aprovadas: int = Field(..., description="Total aprovado, incluindo optativas")
-    disciplinas_pendentes: int = Field(..., description="Obrigatórias que faltam")
+    disciplinas_pendentes: int = Field(
+        ..., description="Obrigatórias que faltam começar: nem aprovadas nem em curso "
+                         "(= total − aprovadas − cursando)")
 
     model_config = {"from_attributes": True}
 
