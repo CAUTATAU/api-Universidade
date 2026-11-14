@@ -165,14 +165,12 @@ def _texto(valor) -> str | None:
 def dados_aluno(pessoa: dict, nr_matricula: int) -> dict:
     """Linha da tabela `aluno` a partir do retorno de get_id_pessoa().
 
-    O CPF vem quebrado em base (nrCpf) e digito verificador (dvCpf); o curso
-    sai da entrada de `matriculas` que corresponde a matricula usada no login
-    (a mesma pessoa pode ter mais de uma matricula).
+    O CPF (nrCpf/dvCpf) vem no payload mas NAO e coletado de proposito: e dado
+    sensivel e a API nao precisa dele. O curso sai da entrada de `matriculas`
+    que corresponde a matricula usada no login (a mesma pessoa pode ter mais
+    de uma matricula).
     """
     dados = pessoa.get("pessoa") or pessoa
-    cpf_base = _texto(dados.get("nrCpf")) or ""
-    cpf_dv = _texto(dados.get("dvCpf")) or ""
-    cpf = (cpf_base + cpf_dv) or None
 
     nm_curso = None
     for matricula in dados.get("matriculas") or []:
@@ -184,7 +182,6 @@ def dados_aluno(pessoa: dict, nr_matricula: int) -> dict:
         "nr_matricula": nr_matricula,
         "id_pessoa": parse_inteiro(dados.get("idPessoa")),
         "nm_pessoa": _texto(dados.get("nmPessoa")) or str(nr_matricula),
-        "cpf": cpf[:11] if cpf else None,
         "sexo": _texto(dados.get("sexo")),
         "nm_curso": nm_curso,
     }
