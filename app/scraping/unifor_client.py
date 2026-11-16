@@ -39,13 +39,23 @@ get_frequencia ainda não.
 """
 from __future__ import annotations
 
+import base64
+import hashlib
+import html
+import re
+import secrets
 import time
 
 import requests
 
 from app.scraping.parsers import parse_dwr_graph
 
-LOGIN_URL = "https://apis.unifor.br/sso/kc/auth"
+KEYCLOAK_TOKEN_URL = "https://sso.unifor.br/realms/Unifor/protocol/openid-connect/token"
+KEYCLOAK_AUTH_URL = "https://sso.unifor.br/realms/Unifor/protocol/openid-connect/auth"
+BROWSER_UA = (
+    "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
+    "(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
+)
 LOGIN_BASIC_AUTH = "Basic bG9naW4tY2xpOkprQnR4Ujc2R0lXVmZDU094R2xnaExKb1AwbTNLVVNq"
 
 HISTORICO_PAGE_URL = "https://uol.unifor.br/oul/HistoricoAluno.do?method=exibirHistoricoAluno"
@@ -79,27 +89,90 @@ def login(matricula: str, senha: str) -> requests.Session:
     ATENÇÃO: esse accessToken expira em ~420s (7 min) - chamadas no
     Financeiro precisam acontecer logo após o login, ou reautenticar.
     """
+    # Em nov/2026 a UNIFOR desligou o proxy apis.unifor.br/sso/kc/auth e passou
+    # o login para o Keycloak em sso.unifor.br. Duas etapas:
+    #   1. formulario de login do Keycloak (como o navegador faz): e o POST em
+    #      login-actions/authenticate que grava o cookie X-UNIFOR-API-Token
+    #      (Domain=.unifor.br) usado pelo UOL/DWR. O grant de senha NAO grava.
+    #   2. grant de senha no client "login-cli": da o access token (Bearer)
+    #      usado na API REST do Financeiro.
     session = requests.Session()
+    session.headers["User-Agent"] = BROWSER_UA
+    _login_formulario(session, matricula, senha)
+
     resp = session.post(
-        LOGIN_URL,
-        json={"user": matricula, "password": senha},
-        headers={
-            **COMMON_HEADERS,
-            "Accept": "application/json",
-            "Authorization": LOGIN_BASIC_AUTH,
-            "Referer": "https://uol.unifor.br/",
+        KEYCLOAK_TOKEN_URL,
+        data={
+            "grant_type": "password",
+            "username": matricula,
+            "password": senha,
+            "scope": "openid",
+        },
+        headers={"Accept": "application/json", "Authorization": LOGIN_BASIC_AUTH},
+        timeout=DEFAULT_TIMEOUT,
+    )
+    if resp.status_code >= 500:
+        resp.raise_for_status()  # vira UNIFOR_INDISPONIVEL no auth_service
+    try:
+        data = resp.json()
+    except ValueError:
+        data = {}
+    if resp.status_code != 200 or "access_token" not in data:
+        raise UniforAuthError(data.get("error_description") or "Falha na autenticação")
+
+    session.access_token = data["access_token"]
+    session.refresh_token = data.get("refresh_token")
+    session.token_expires_in = data.get("expires_in")
+    return session
+
+
+def _login_formulario(session: requests.Session, matricula: str, senha: str) -> None:
+    """Login pelo formulario HTML do Keycloak; deixa X-UNIFOR-API-Token na Session."""
+    verifier = secrets.token_urlsafe(64)
+    challenge = base64.urlsafe_b64encode(hashlib.sha256(verifier.encode()).digest()).rstrip(b"=").decode()
+    resp = session.get(
+        KEYCLOAK_AUTH_URL,
+        params={
+            "response_type": "code",
+            "client_id": "login-web",
+            "redirect_uri": "https://portaldesolucoes.unifor.br/auth/callback",
+            "scope": "openid profile email",
+            "state": secrets.token_urlsafe(16),
+            "nonce": secrets.token_urlsafe(16),
+            "code_challenge": challenge,
+            "code_challenge_method": "S256",
         },
         timeout=DEFAULT_TIMEOUT,
     )
-    data = resp.json()
-    if not data.get("success"):
-        raise UniforAuthError(data.get("msg", "Falha na autenticação"))
+    if resp.status_code >= 500:
+        resp.raise_for_status()
+    form = re.search(r'<form[^>]*id="kc-form-login"[^>]*>(.*?)</form>', resp.text, re.S) \
+        or re.search(r"<form[^>]*>(.*?)</form>", resp.text, re.S)
+    action = re.search(r'action="([^"]+)"', form.group(0)) if form else None
+    if not action:
+        raise requests.HTTPError("Formulario de login do Keycloak nao encontrado")
 
-    token_data = data.get("data", {})
-    session.access_token = token_data.get("accessToken")
-    session.refresh_token = token_data.get("refreshToken")
-    session.token_expires_in = token_data.get("expiresIn")
-    return session
+    campos = {}
+    for inp in re.finditer(r"<input[^>]*>", form.group(1)):
+        nome = re.search(r'name="([^"]+)"', inp.group(0))
+        valor = re.search(r'value="([^"]*)"', inp.group(0))
+        if nome:
+            campos[nome.group(1)] = html.unescape(valor.group(1)) if valor else ""
+    campos["username"] = matricula
+    campos["password"] = senha
+    campos.setdefault("acessar", "")  # botao de submit; o navegador manda vazio
+
+    resp = session.post(
+        html.unescape(action.group(1)),
+        data=campos,
+        allow_redirects=False,
+        timeout=DEFAULT_TIMEOUT,
+    )
+    if resp.status_code >= 500:
+        resp.raise_for_status()
+    if not session.cookies.get("X-UNIFOR-API-Token"):
+        erro = re.search(r'id="input-error[^"]*"[^>]*>\s*([^<]+)', resp.text or "")
+        raise UniforAuthError(html.unescape(erro.group(1).strip()) if erro else "Matrícula ou senha inválidas")
 
 
 def _dwr_call(
